@@ -783,6 +783,7 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
 <template id="tpl">
 <nav class="rail" id="rail">
   <button class="rail-logo" data-nav="home" title="escMedia" translate="no"><span class="logo">e</span></button>
+  <button class="rbtn" data-nav="pitch" id="rPitch" title="Pitch" aria-label="Pitch" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg></button>
   <button class="rbtn" data-nav="home" title="Rekod Kerja" aria-label="Rekod Kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1a1 1 0 01-1 1h-4a1 1 0 01-1-1z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></button>
   <button class="rbtn" data-nav="sched" title="Jadual" aria-label="Jadual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
   <button class="rbtn" data-nav="fin" id="rFin" title="Kewangan" aria-label="Kewangan" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></button>
@@ -809,6 +810,9 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
     </div>
     <section class="hstats" id="hStats" hidden><div class="gl-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hs-row" id="hStatsRow"></div></section>
     <div class="pgrid" id="hGrid"></div>
+  </section>
+  <section class="home pitch" id="pitch" hidden>
+    <div class="hhead"><div class="hleft"><h1>Pitch</h1></div></div>
   </section>
   <section class="home sched" id="sched" hidden>
     <div class="hhead">
@@ -1411,7 +1415,7 @@ const EN = {
   'ESC/RCPT/02/SEPT/2026 (kiraan ikut bulan)':'ESC/RCPT/02/SEPT/2026 (numbered by month)', 'INV-2026-001 (kiraan ikut tahun)':'INV-2026-001 (numbered by year)', 'Jadual dari PDF':'Schedule from PDF', 'Resit rasmi':'Official receipt',
   'beserta':'with', 'komen / catatan':'comments / notes', 'setiap item, dalam format PDF untuk diberi kepada editor.':'for each item, as a PDF to hand to your editors.', 'notes dan production feedback':'notes and production feedback',
   'Catatan':'Notes', 'Amaun Masuk':'Amount In', 'Amaun Keluar':'Amount Out', 'Waktu':'Time', 'Kewangan belum boleh dibaca':'Finance cannot be read yet',
-  'Dokumen dipadam':'Document deleted', 'Kewangan':'Finance', 'Rekod Kerja':'Work Record', 'Penyata akaun sedia untuk cetak':'Print-ready account statement', 'Sheet Receive & Spent (.xlsx)':'Receive & Spent sheet (.xlsx)', 'PDF akaun disimpan':'Account PDF saved', 'Tidak dapat memuatkan PDF. Cuba lagi.':'Could not load PDF. Please try again.', 'Jana Resit ({0})':a=>`Generate Receipts (${a[0]})`, '{0} resit dijana':a=>`${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Transaksi disimpan · resit dijana':'Transaction saved · receipt generated', ' · {0} resit dijana':a=>` · ${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Resit {0} dijana untuk {1}':'Receipt {0} generated for {1}',
+  'Dokumen dipadam':'Document deleted', 'Report Jadual':'Schedule Report', 'PDF atau Word, format jadual JWP':'PDF or Word, JWP schedule format', 'Jadual pengambaran':'The shooting schedule of', 'dengan team cover dan status setiap acara, dalam format yang sama seperti jadual JWP.':'with team cover and status for each event, in the same format as the JWP schedule.', 'Tajuk report':'Report title', 'Format':'Format', 'Masukkan acara dibatalkan ({0})':'Include cancelled events ({0})', '{0} acara akan dimasukkan ke dalam report.':a=>`${a[0]} ${pl(a[0],'event','events')} will be included in the report.`, 'Report Word disimpan':'Word report saved', 'Menyediakan…':'Preparing…', 'Tidak dapat menyediakan report ({0})':'Could not prepare the report ({0})', 'Gunakan "Save as PDF" dalam tetingkap cetak untuk simpan report.':'Use "Save as PDF" in the print window to save the report.', 'Tidak dapat menyediakan PDF ({0})':'Could not prepare the PDF ({0})', 'Kewangan':'Finance', 'Rekod Kerja':'Work Record', 'Penyata akaun sedia untuk cetak':'Print-ready account statement', 'Sheet Receive & Spent (.xlsx)':'Receive & Spent sheet (.xlsx)', 'PDF akaun disimpan':'Account PDF saved', 'Tidak dapat memuatkan PDF. Cuba lagi.':'Could not load PDF. Please try again.', 'Jana Resit ({0})':a=>`Generate Receipts (${a[0]})`, '{0} resit dijana':a=>`${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Transaksi disimpan · resit dijana':'Transaction saved · receipt generated', ' · {0} resit dijana':a=>` · ${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Resit {0} dijana untuk {1}':'Receipt {0} generated for {1}',
   'Cetak / Simpan PDF':'Print / Save PDF',
   'Tutup':'Close',
   'Tarikh bayaran':'Payment date',
@@ -1653,12 +1657,14 @@ function statsOf(p){
 }
 const barHtml=(st)=>st&&st.n?['ok','sent','run','rev'].map(k=>`<i class="${k}" style="width:${(st.c[k]||0)/st.n*100}%"></i>`).join(''):'';
 const WR = () => LANG==='en' ? 'Work Record' : 'Rekod Kerja';
-function setProduct(){ const pr=document.querySelector('.brandmark .product'); if(pr) pr.textContent = view==='fin' ? (LANG==='en'?'Finance':'Kewangan') : view==='sched' ? (LANG==='en'?'Schedule':'Jadual') : WR();
+function setProduct(){ const pr=document.querySelector('.brandmark .product'); if(pr) pr.textContent = view==='pitch' ? 'Pitch' : view==='fin' ? (LANG==='en'?'Finance':'Kewangan') : view==='sched' ? (LANG==='en'?'Schedule':'Jadual') : WR();
   document.querySelectorAll('.prodname').forEach(x=>x.textContent='escMedia '+WR()); document.querySelectorAll('.prodname2').forEach(x=>x.textContent=WR());
   const pn=document.getElementById('pname'); if(pn && /^(Work Record|Rekod Kerja)$/.test(pn.textContent)) pn.textContent=WR(); }
 function setView(v){
   view=v;
-  $('home').hidden = v!=='home'; $('projview').hidden = v!=='project'; $('sched').hidden = v!=='sched'; $('fin').hidden = v!=='fin';
+  $('home').hidden = v!=='home'; $('projview').hidden = v!=='project'; $('sched').hidden = v!=='sched'; $('fin').hidden = v!=='fin'; $('pitch').hidden = v!=='pitch';
+  document.querySelector('.rail [data-nav="pitch"]')?.setAttribute('aria-current',String(v==='pitch'));
+  if(v==='pitch'){ closeMenu?.(); window.scrollTo(0,0); }
   document.querySelector('.rail [data-nav="fin"]')?.setAttribute('aria-current',String(v==='fin'));
   setProduct();
   if(v==='fin'){ closeMenu?.(); finInit(); renderFin(); window.scrollTo(0,0); }
@@ -3428,11 +3434,14 @@ async function saveFile(filename, data, okMsg){
 function loadJsPdf(){
   if(window.jspdf?.jsPDF?.API?.autoTable) return Promise.resolve(window.jspdf.jsPDF);
   if(pdfLibReady) return pdfLibReady;
-  const add=src=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>{ s.remove(); rej(new Error('load '+src)); }; document.head.appendChild(s); });
-  const one=(a,b)=>add(a).catch(()=>add(b));
-  pdfLibReady=(window.jspdf?.jsPDF ? Promise.resolve() : one('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'))
-    .then(()=>one('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'))
-    .then(()=>window.jspdf.jsPDF).catch(e=>{ pdfLibReady=null; throw e; });
+  const add=src=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src;
+    const t=setTimeout(()=>{ s.remove(); rej(new Error('timeout '+src)); }, 15000);
+    s.onload=()=>{ clearTimeout(t); res(); }; s.onerror=()=>{ clearTimeout(t); s.remove(); rej(new Error('load '+src)); }; document.head.appendChild(s); });
+  const any=list=>list.reduce((pr,u)=>pr.catch(()=>add(u)), Promise.reject());
+  pdfLibReady=(window.jspdf?.jsPDF ? Promise.resolve() : any(['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js']))
+    .then(()=>window.jspdf?.jsPDF?.API?.autoTable ? null : any(['https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js','https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js']))
+    .then(()=>{ if(!window.jspdf?.jsPDF?.API?.autoTable) throw new Error('jsPDF not ready'); return window.jspdf.jsPDF; })
+    .catch(e=>{ pdfLibReady=null; e.libLoad=true; throw e; });
   return pdfLibReady;
 }
 const hasComment = (e, video) => video ? !!(String(e.notes||'').trim()||String(e.feedback||'').trim()) : !!String(e.notes||'').trim();
@@ -3450,7 +3459,7 @@ function buildReport(JsPDF, p, rows, o){
   doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(90,98,113);
   doc.setFillColor(10,10,10); doc.roundedRect(M, y-10, 13, 13, 2.5, 2.5, 'F'); doc.setTextColor(255,255,255); doc.setFontSize(9); doc.text('e', M+4, y-0.5);
   doc.setTextColor(10,10,10); doc.setFontSize(10); doc.text('esc', M+19, y); doc.setFont('helvetica','normal'); doc.text('Media', M+19+doc.getTextWidth('esc')+0.3, y);
-  doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(110,110,110); doc.text(tr(`REPORT UNTUK EDITOR  ·  ${o.video?'VIDEO':'PHOTO'}`), W-M, y, {align:'right'});
+  doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(110,110,110); doc.text(tr(`REPORT UNTUK EDITOR  ·  ${o.video?'VIDEO':o.both?'PHOTO & VIDEO':'PHOTO'}`), W-M, y, {align:'right'});
   doc.setDrawColor(228,228,228); doc.setLineWidth(0.6); doc.line(M, y+8, W-M, y+8); y+=10;
   y+=20; doc.setFontSize(20); doc.setTextColor(20,23,28);
   doc.text(pdfText(p.name)||tr('Projek'), M, y);
@@ -3484,6 +3493,11 @@ function buildReport(JsPDF, p, rows, o){
     body=rows.map(e=>[pdfText(e.item), tr(pdfText(e.status)), [e.stage||'', e.pp?'PRODUCT PLACEMENT':''].filter(Boolean).join('\n'), pdfText(e.location), pdfText(e.page), pdfText(e.notes), pdfText(e.feedback)]);
     colStyles={0:{cellWidth:52,fontStyle:'bold'},1:{cellWidth:84},2:{cellWidth:78,fontSize:7.5},3:{cellWidth:96},4:{cellWidth:44,halign:'center'},5:{cellWidth:'auto'},6:{cellWidth:'auto'}};
     statusCol=1; commentCols=[5,6];
+  } else if(o.both){
+    head=[['No','Tarikh','Acara','Lokasi','Status','Team','Komen / catatan','Photo','Video','Transkrip','Laporan'].map(tr)];
+    body=rows.map(e=>[String(e._no||''), e.date?tr(`Hari ${o.dayOf(e.date)} · ${o.fmtDate(e.date)}`)+(e.time?`\n${pdfText(e.time)}`:''):'-', pdfText(e.name), pdfText(e.location), tr(pdfText(e.status)), pdfText((e.team||[]).map(t=>typeof t==='string'?t:t?.name).filter(Boolean).join(', '))||'-', pdfText(e.notes), e.output?tr('Buka'):'-', e.voutput?tr('Buka'):'-', e.toutput?tr('Buka'):'-', e.routput?tr('Buka'):'-']);
+    colStyles={0:{cellWidth:24,halign:'right'},1:{cellWidth:84},2:{cellWidth:150,fontStyle:'bold'},3:{cellWidth:110},4:{cellWidth:62},5:{cellWidth:80},6:{cellWidth:'auto'},7:{cellWidth:38,halign:'center'},8:{cellWidth:38,halign:'center'},9:{cellWidth:48,halign:'center'},10:{cellWidth:46,halign:'center'}};
+    statusCol=4; commentCols=[6]; linkCols={7:'output',8:'voutput',9:'toutput',10:'routput'};
   } else {
     head=[['No','Tarikh','Nama fail','Bilik','Status','Editor','Komen / catatan','Footage','Output'].map(tr)];
     body=rows.map(e=>[String(e._no||''), e.date?tr(`Hari ${o.dayOf(e.date)} · ${o.fmtDate(e.date)}`):'-', pdfText(e.name), pdfText(e.room), tr(pdfText(e.status)), pdfText(normEd(e.editor))||'-', pdfText(e.notes), e.footage?tr('Buka'):'-', e.output?tr('Buka'):'-']);
@@ -3499,7 +3513,7 @@ function buildReport(JsPDF, p, rows, o){
     columnStyles:colStyles,
     didParseCell:d=>{
       if(d.section!=='body' || !rows.length) return;
-      const e=rows[d.row.index];
+      const e=rows[d.row.index]; if(!e) return;
       if(d.column.index===statusCol){ const k=o.statusOf(e.status); d.cell.styles.fillColor=RPT_STATUS[k]||RPT_STATUS.idle; d.cell.styles.textColor=RPT_STATUS_INK[k]||RPT_STATUS_INK.idle; d.cell.styles.fontStyle='bold'; }
       if(commentCols.includes(d.column.index) && String(d.cell.raw||'').trim()) d.cell.styles.fillColor=[246,246,246];
       if(linkCols[d.column.index] && e[linkCols[d.column.index]]){ d.cell.styles.textColor=[47,85,212]; d.cell.styles.fontStyle='bold'; }
@@ -3507,7 +3521,7 @@ function buildReport(JsPDF, p, rows, o){
     },
     didDrawCell:d=>{
       if(d.section!=='body' || !rows.length) return;
-      const k=linkCols[d.column.index]; const url=k && rows[d.row.index][k];
+      const k=linkCols[d.column.index]; const url=k && rows[d.row.index]?.[k];
       if(url) doc.link(d.cell.x, d.cell.y, d.cell.width, d.cell.height, {url});
     },
     didDrawPage:()=>{
@@ -3520,13 +3534,154 @@ function buildReport(JsPDF, p, rows, o){
   doc.putTotalPages('{total}');
   return doc;
 }
+function printReportHtml(p, rows, o){
+  const V=o.video, h=s=>esc(String(s??'')), nl=s=>h(s).replace(/\n/g,'<br>');
+  let head, body;
+  if(V){ head=['Item','Scene','Status','Location folder','Notes','Production feedback'].map(tr);
+    body=rows.map(e=>[`<b>${h(e.item)}</b>`, h(e.scene), h(tr(e.status||'')), h(e.location), nl(e.notes), nl(e.feedback)]); }
+  else if(o.both){ head=['No','Tarikh','Acara','Lokasi','Status','Team','Komen / catatan','Output'].map(tr);
+    body=rows.map(e=>[h(e._no||''), e.date?h(tr(`Hari ${o.dayOf(e.date)} · ${fmtDate(e.date)}`))+(e.time?`<br>${h(e.time)}`:''):'-', `<b>${h(e.name)}</b>`, h(e.location), h(tr(e.status||'')), h((e.team||[]).map(t=>typeof t==='string'?t:t?.name).filter(Boolean).join(', ')), nl(e.notes), [['Photo',e.output],['Video',e.voutput],['Transkrip',e.toutput],['Laporan',e.routput]].filter(x=>x[1]).map(x=>`<a href="${h(x[1])}">${h(tr(x[0]))}</a>`).join('<br>')||'-']); }
+  else { head=['No','Tarikh','Nama fail','Status','Editor','Komen / catatan','Output'].map(tr);
+    body=rows.map(e=>[h(e._no||''), e.date?h(tr(`Hari ${o.dayOf(e.date)} · ${fmtDate(e.date)}`)):'-', `<b>${h(e.name)}</b>`, h(tr(e.status||'')), h(normEd(e.editor)||'-'), nl(e.notes), [['Photo',e.output],['Video',e.voutput],['Transkrip',e.toutput],['Laporan',e.routput],['Footage',e.footage]].filter(x=>x[1]).map(x=>`<a href="${h(x[1])}">${h(tr(x[0]))}</a>`).join('<br>')||'-']); }
+  const now=new Date(), stamp=`${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>REPORT ${h(p.name)}</title><style>@page{size:A4 landscape;margin:12mm}body{font:10pt/1.35 Helvetica,Arial,sans-serif;color:#14171c;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .top{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:6px;font-size:9pt}.top b{font-weight:800}h1{font-size:18pt;margin:12px 0 2px}.meta{color:#5a6271;font-size:9pt;margin-bottom:10px}
+    .note{background:#f3f3f3;border-left:3px solid #000;padding:8px 10px;margin:8px 0 12px;white-space:pre-wrap}table{width:100%;border-collapse:collapse}th{background:#0a0a0a;color:#fff;text-align:left;font-size:8.5pt;padding:5px}td{border:1px solid #ddd;padding:5px;vertical-align:top;font-size:8.5pt}tr{page-break-inside:avoid}a{color:#2f55d4;font-weight:700}</style></head><body>
+    <div class="top"><span><b>esc</b>Media</span><span>${h(tr('REPORT UNTUK EDITOR  ·  '+(V?'VIDEO':o.both?'PHOTO & VIDEO':'PHOTO')))}</span></div>
+    <h1>${h(p.name)}</h1><div class="meta">${h(tr(`Dijana ${stamp}`))} · ${rows.length} ${LANG==='en'?pl(rows.length,'item','items'):'item'}</div>
+    ${o.note&&o.note.trim()?`<div class="note"><b>${h(tr('NOTA UNTUK EDITOR'))}</b><br>${h(o.note)}</div>`:''}
+    <table><thead><tr>${head.map(x=>`<th>${h(x)}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${head.length}">${h(tr('Tiada item.'))}</td></tr>`}</tbody></table></body></html>`;
+  const fr=document.createElement('iframe'); fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(fr);
+  const d=fr.contentWindow.document; d.open(); d.write(html); d.close();
+  setTimeout(()=>{ try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch{ toast('Tidak dapat membuka cetakan.'); } setTimeout(()=>fr.remove(), 60000); }, 300);
+}
+/* ---------- schedule report (Photo & Video projects): JADUAL PENGAMBARAN format, PDF or DOCX ---------- */
+const MON_BM3=['JAN','FEB','MAC','APR','MEI','JUN','JUL','OGO','SEP','OKT','NOV','DIS'];
+function masaFmt(t){
+  const raw=String(t||'').trim(); if(!raw) return '';
+  const s=raw.toLowerCase().replace(/\s+/g,'').replace(/hingga|sampai|to/,'-').replace(/[–—]/,'-');
+  const [a,b]=s.split('-');
+  const P=x=>{ const m=x&&x.match(/^(\d{1,2})(?:[.:](\d{2}))?(am|pm|pg|ptg|mlm|tgh)?$/); if(!m) return null; return {h:+m[1], mi:m[2]||'00', sf:m[3]?(/am|pg/.test(m[3])?'am':'pm'):null}; };
+  const A=P(a), B=b?P(b):null; if(!A || (b && !B)) return raw.replace(/\s*[–—]\s*/g,' - ');
+  if(B){ if(!B.sf) B.sf=A.sf||(B.h>=7&&B.h<12?'am':'pm'); if(!A.sf){ A.sf=B.sf; if(B.sf==='pm' && A.h!==12 && B.h!==12 && A.h>B.h) A.sf='am'; } }
+  const f=x=>`${x.h}.${x.mi}${x.sf||''}`;
+  return B ? `${f(A)} - ${f(B)}` : f(A);
+}
+function schedReportData(p, list, withCancel){
+  const ord={pm:0,photo:1,video:2}, names=[], seen=new Set();
+  const addN=n=>{ const k=String(n||'').trim().toLowerCase(); if(k && !seen.has(k)){ seen.add(k); names.push(titleCase(n)); } };
+  (p.team||[]).slice().sort((a,b)=>(ord[a.role]??9)-(ord[b.role]??9)).forEach(t=>addN(t.name));
+  const rows=list.filter(e=>withCancel || String(e.status||'').toUpperCase()!=='BATAL')
+    .slice().sort((a,b)=>(a.date||'9').localeCompare(b.date||'9') || ((timeInfo(a.time).start??9999)-(timeInfo(b.time).start??9999)) || ((a.order||0)-(b.order||0)));
+  rows.forEach(e=>(e.team||[]).forEach(t=>addN(typeof t==='string'?t:t?.name)));
+  const out=rows.map((e,i)=>{ const st=String(e.status||'').toUpperCase(), d=e.date||'';
+    const has=new Set((e.team||[]).map(t=>String(typeof t==='string'?t:t?.name||'').trim().toLowerCase()));
+    return { no:i+1, mon:d?MON_BM3[+d.slice(5,7)-1]:'', monKey:d.slice(0,7), date:d?`${+d.slice(8,10)}/${+d.slice(5,7)}/${d.slice(0,4)}`:'', dateKey:d,
+      task:[e.name, e.location].map(x=>String(x||'').trim()).filter(Boolean).join(', '), masa:masaFmt(e.time),
+      marks:names.map(n=>has.has(n.toLowerCase())?'/':''), done:/^(SUBMIT|DONE|SIAP|SELESAI)$/.test(st), cancel:st==='BATAL' }; });
+  // row spans for Bulan and Tarikh
+  out.forEach((r,i)=>{ if(i===0||out[i-1].monKey!==r.monKey){ let n=1; while(out[i+n]&&out[i+n].monKey===r.monKey) n++; r.monSpan=n; }
+    if(i===0||out[i-1].dateKey!==r.dateKey||out[i-1].monKey!==r.monKey){ let n=1; while(out[i+n]&&out[i+n].dateKey===r.dateKey) n++; r.dateSpan=n; } });
+  return {names, rows:out};
+}
+const SR_GREY=[183,183,183], SR_BLUE=[164,194,244], SR_GREEN=[78,167,46], SR_RED=[255,0,0];
+function buildSchedPdf(JsPDF, title, D){
+  const doc=new JsPDF({orientation:'landscape', unit:'pt', format:'a4'}), W=doc.internal.pageSize.getWidth();
+  const n=D.names.length, tw=n>8?27:32;
+  const widths=[34,52,58,0,74, ...D.names.map(()=>tw), 52, 70]; const fixed=widths.reduce((a,b)=>a+b,0); widths[3]=Math.max(150, W-60-fixed);
+  const tot=widths.reduce((a,b)=>a+b,0), mx=(W-tot)/2;
+  doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text(pdfText(title), W/2, 40, {align:'center'});
+  const H=(c,o={})=>({content:c, styles:{fillColor:SR_GREY, fontStyle:'bold', halign:'center', valign:'middle', ...o}});
+  const head=[[H('Bil.',{}), H('Bulan'), H('Tarikh'), H('Tugasan'), H('Masa'), ...(n?[{...H('Team Cover'), colSpan:n}]:[]), {...H('Status',{fillColor:SR_BLUE}), colSpan:2}].map((c,i)=>i<5?{...c,rowSpan:2}:c),
+              [...D.names.map(x=>H(pdfText(x))), H('SELESAI',{fillColor:SR_GREEN}), H('DIBATALKAN',{fillColor:SR_RED, textColor:[90,0,0]})]];
+  const body=D.rows.map(r=>{ const red=r.cancel?{fillColor:SR_RED, textColor:[0,0,0]}:{};
+    const row=[{content:String(r.no), styles:{halign:'center',...red}}];
+    if(r.monSpan) row.push({content:r.mon, rowSpan:r.monSpan, styles:{halign:'center', valign:'middle', fontStyle:'bold', ...(r.monSpan===1?red:{})}});
+    if(r.dateSpan) row.push({content:r.date, rowSpan:r.dateSpan, styles:{halign:'center', valign:'middle', ...(r.dateSpan===1?red:{})}});
+    row.push({content:pdfText(r.task), styles:{...red}}, {content:pdfText(r.masa), styles:{halign:'center',...red}});
+    r.marks.forEach(m=>row.push({content:m, styles:{halign:'center',...red}}));
+    row.push({content:'', styles:r.done&&!r.cancel?{fillColor:SR_GREEN}:{...red}}, {content:'', styles:{...red}});
+    return row; });
+  if(!body.length) body.push([{content:'Tiada acara.', colSpan:7+n, styles:{halign:'center', fontStyle:'italic'}}]);
+  const colStyles={}; widths.forEach((w,i)=>colStyles[i]={cellWidth:w});
+  doc.autoTable({head, body, startY:54, margin:{left:mx, right:mx, top:36, bottom:30}, theme:'grid', columnStyles:colStyles,
+    styles:{font:'helvetica', fontSize:7.5, cellPadding:{top:3,bottom:3,left:3,right:3}, lineColor:[0,0,0], lineWidth:0.5, textColor:[0,0,0], valign:'middle', overflow:'linebreak'},
+    headStyles:{fontSize:8}, showHead:'everyPage', rowPageBreak:'avoid' });
+  return doc;
+}
+let zipLibReady=null;
+function loadJsZip(){
+  if(window.JSZip) return Promise.resolve(window.JSZip); if(zipLibReady) return zipLibReady;
+  const add=src=>new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; const t=setTimeout(()=>{ s.remove(); rej(new Error('timeout')); },15000);
+    s.onload=()=>{ clearTimeout(t); res(); }; s.onerror=()=>{ clearTimeout(t); s.remove(); rej(new Error('load '+src)); }; document.head.appendChild(s); });
+  zipLibReady=['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js']
+    .reduce((pr,u)=>pr.catch(()=>add(u)), Promise.reject()).then(()=>{ if(!window.JSZip) throw new Error('JSZip not ready'); return window.JSZip; }).catch(e=>{ zipLibReady=null; throw e; });
+  return zipLibReady;
+}
+async function buildSchedDocx(title, D){
+  const JSZip=await loadJsZip();
+  const x=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const n=D.names.length, tw=n>8?560:640;
+  const grid=[851,1304,1304,0,1588, ...D.names.map(()=>tw), 1021, 1588]; grid[3]=Math.max(2600, 15250-grid.reduce((a,b)=>a+b,0));
+  const hex=c=>c.map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+  const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b?'<w:b/><w:bCs/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${o.sz||15}"/><w:szCs w:val="${o.sz||15}"/></w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const cell=(t,{w, fill, b, jc='left', span, vm, color=(fill===hex(SR_RED)?'000000':null), sz}={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span?`<w:gridSpan w:val="${span}"/>`:''}${vm?`<w:vMerge${vm==='r'?' w:val="restart"':''}/>`:''}${fill?`<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>`:''}<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/><w:jc w:val="${jc}"/></w:pPr>${t?run(t,{b,color,sz}):''}</w:p></w:tc>`;
+  const G=hex(SR_GREY), B=hex(SR_BLUE), GR=hex(SR_GREEN), R=hex(SR_RED);
+  const sumW=(a,b)=>grid.slice(a,b).reduce((p,c)=>p+c,0);
+  let rowsX='';
+  rowsX+=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${['Bil.','Bulan','Tarikh','Tugasan','Masa'].map((h,i)=>cell(h,{w:grid[i],fill:G,b:1,jc:'center',vm:'r',sz:16})).join('')}${n?cell('Team Cover',{w:sumW(5,5+n),fill:G,b:1,jc:'center',span:n,sz:16}):''}${cell('Status',{w:sumW(5+n,7+n),fill:B,b:1,jc:'center',span:2,sz:16})}</w:tr>`;
+  rowsX+=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${[0,1,2,3,4].map(i=>cell('',{w:grid[i],fill:G,vm:'c'})).join('')}${D.names.map((nm,i)=>cell(nm,{w:grid[5+i],fill:G,b:1,jc:'center',sz:16})).join('')}${cell('SELESAI',{w:grid[5+n],fill:GR,b:1,jc:'center',sz:16})}${cell('DIBATALKAN',{w:grid[6+n],fill:R,b:1,jc:'center',color:'5A0000',sz:16})}</w:tr>`;
+  for(const r of D.rows){
+    const red=r.cancel?R:null;
+    rowsX+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(String(r.no),{w:grid[0],jc:'center',fill:red})}${cell(r.monSpan?r.mon:'',{w:grid[1],jc:'center',b:1,vm:r.monSpan?'r':'c',fill:r.monSpan===1?red:null})}${cell(r.dateSpan?r.date:'',{w:grid[2],jc:'center',vm:r.dateSpan?'r':'c',fill:r.dateSpan===1?red:null})}${cell(r.task,{w:grid[3],fill:red})}${cell(r.masa,{w:grid[4],jc:'center',fill:red})}${r.marks.map((m,i)=>cell(m,{w:grid[5+i],jc:'center',fill:red})).join('')}${cell('',{w:grid[5+n],fill:r.done&&!r.cancel?GR:red})}${cell('',{w:grid[6+n],fill:red})}</w:tr>`;
+  }
+  const bd='<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>';
+  const docXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>
+<w:p><w:pPr><w:spacing w:before="0" w:after="160"/><w:jc w:val="center"/></w:pPr>${run(title,{b:1,sz:22})}</w:p>
+<w:tbl><w:tblPr><w:tblW w:w="${grid.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid.map(g=>`<w:gridCol w:w="${g}"/>`).join('')}</w:tblGrid>${rowsX}</w:tbl>
+<w:p/><w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="567" w:right="794" w:bottom="567" w:left="794" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>');
+  z.file('word/document.xml', docXml);
+  return z.generateAsync({type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function openSchedReport(){
+  const p=cur(); if(!p) return; loadJsPdf().catch(()=>{});
+  const all=entries.slice(), nb=all.filter(e=>String(e.status||'').toUpperCase()==='BATAL').length;
+  const defTitle=p.reportTitle || `JADUAL PENGAMBARAN ${String(p.name||'').toUpperCase()}`;
+  openModal('Report Jadual', `
+    <p style="margin:0">Jadual pengambaran <strong translate="no">${esc(p.name)}</strong> dengan team cover dan status setiap acara, dalam format yang sama seperti jadual JWP.</p>
+    <div class="f"><label for="srTitle">Tajuk report</label><input id="srTitle" value="${esc(defTitle)}" translate="no"></div>
+    <div class="f"><label>Format</label><div class="seg" id="srFmt"><button type="button" data-v="pdf" aria-pressed="true">PDF</button><button type="button" data-v="docx" aria-pressed="false">Word (DOCX)</button></div></div>
+    <div class="f"><label class="radio"><input type="checkbox" id="srCancel" checked> <span>Masukkan acara dibatalkan (${nb})</span></label></div>
+    <div class="hint" id="srCount"></div>
+    <div class="err" id="srErr"></div>`,
+    `<button class="btn ghost" data-act="close">Batal</button><button class="btn primary" id="srGo">Download</button>`);
+  const upd=()=>{ const n=all.filter(e=>$('srCancel').checked||String(e.status||'').toUpperCase()!=='BATAL').length; $('srCount').textContent=`${n} acara akan dimasukkan ke dalam report.`; };
+  $('srCancel').onchange=upd; upd();
+  $('srFmt').onclick=e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; $('srFmt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); };
+  $('srGo').onclick=async()=>{
+    const b=$('srGo'), fmt=segVal('srFmt'), title=$('srTitle').value.trim()||defTitle; b.disabled=true; b.textContent='Menyediakan…'; $('srErr').textContent='';
+    try{
+      const D=schedReportData(p, all, $('srCancel').checked);
+      let blob;
+      if(fmt==='docx') blob=await buildSchedDocx(title, D);
+      else { const JsPDF=await loadJsPdf(); blob=buildSchedPdf(JsPDF, title, D).output('blob'); }
+      if(canWrite && title!==(p.reportTitle||'')) db.collection('projects').doc(p.id).update({reportTitle:title}).catch(()=>{});
+      closeModal();
+      await saveFile(`${safeName(title)}.${fmt}`, blob, fmt==='docx'?'Report Word disimpan':'Report PDF disimpan');
+    }catch(err){ console.error(err); b.disabled=false; b.textContent='Download'; $('srErr').textContent=`Tidak dapat menyediakan report (${String(err?.message||err).slice(0,120)})`; }
+  };
+}
 function openReport(){
-  const p=cur(); if(!p) return;
+  const p=cur(); if(!p) return; loadJsPdf().catch(()=>{});
   const V=isVid();
   const all=sorted(); const noMap=new Map(all.map((e,i)=>[e.id,i+1]));
   const withC=all.filter(e=>hasComment(e,V)).length;
   openModal('Report PDF untuk editor', `
-    <p style="margin:0">Senarai ${V?'episod':'fail'} <strong>${esc(p.name)}</strong> beserta ${V?'notes dan production feedback':'komen / catatan'} setiap item, dalam format PDF untuk diberi kepada editor.</p>
+    <p style="margin:0">Senarai ${V?'episod':isBoth(p)?'acara':'fail'} <strong>${esc(p.name)}</strong> beserta ${V?'notes dan production feedback':'komen / catatan'} setiap item, dalam format PDF untuk diberi kepada editor.</p>
     <div class="f"><label>Kandungan</label>
       <div class="ropts">
       <label class="radio"><input type="radio" name="rpOnly" value="1" ${withC?'checked':''} ${withC?'':'disabled'}><span>Hanya item yang ada komen</span><span class="rcount">${withC}</span></label>
@@ -3548,17 +3703,19 @@ function openReport(){
   document.querySelectorAll('input[name=rpOnly]').forEach(r=>r.onchange=upd); $('rpStatus').onchange=upd; if($('rpEd')) $('rpEd').onchange=upd; upd();
   $('rpGo').onclick=async()=>{
     const b=$('rpGo'); b.disabled=true; b.textContent='Menyediakan PDF…'; $('rpErr').textContent='';
+    let JsPDF=null;
+    try{ JsPDF=await loadJsPdf(); }catch(err){ console.error(err); }
+    if(!JsPDF){ b.disabled=false; b.textContent='Download PDF'; const rows=pick(), dm=dayMap(); closeModal(); printReportHtml(p, rows, {video:V, both:isBoth(p), note:$('rpNote')?.value||'', dayOf:d=>dm[d]}); toast('Gunakan "Save as PDF" dalam tetingkap cetak untuk simpan report.'); return; }
     try{
-      const JsPDF=await loadJsPdf();
       const rows=pick(), dm=dayMap();
       const only=document.querySelector('input[name=rpOnly]:checked')?.value==='1';
-      const doc=buildReport(JsPDF, p, rows, {video:V, onlyComments:only, note:$('rpNote').value, statusFilter:$('rpStatus').value, editorFilter:$('rpEd')?.value||'ALL', statusOf:dClass, dayOf:d=>dm[d], fmtDate:d=>fmtDate(d), total:all.length});
+      const doc=buildReport(JsPDF, p, rows, {video:V, both:isBoth(p), onlyComments:only, note:$('rpNote').value, statusFilter:$('rpStatus').value, editorFilter:$('rpEd')?.value||'ALL', statusOf:dClass, dayOf:d=>dm[d], fmtDate:d=>fmtDate(d), total:all.length});
       const blob=doc.output('blob');
       const d=new Date(), ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
       const edSel=$('rpEd')?.value||'ALL';
       closeModal();
       await saveFile(`REPORT ${safeName(p.name)}${edSel!=='ALL'?' - '+safeName(edSel):''} ${ds}.pdf`, blob, 'Report PDF disimpan');
-    }catch(err){ b.disabled=false; b.textContent='Download PDF'; $('rpErr').textContent='Tidak dapat menyediakan PDF. Semak sambungan internet dan cuba lagi.'; console.error(err); }
+    }catch(err){ b.disabled=false; b.textContent='Download PDF'; $('rpErr').textContent=`Tidak dapat menyediakan PDF (${String(err?.message||err).slice(0,120)})`; console.error(err); }
   };
 }
 
@@ -3664,6 +3821,7 @@ $('rail').addEventListener('click',e=>{ const b=e.target.closest('[data-nav]'); 
   if(n==='home'){ closeAct(); closeSearch(); setView('home'); }
   else if(n==='sched'){ closeAct(); closeSearch(); setView('sched'); }
   else if(n==='fin'){ closeAct(); closeSearch(); setView('fin'); }
+  else if(n==='pitch'){ closeAct(); closeSearch(); setView('pitch'); }
   else if(n==='search') ($('searchOv').hidden?openSearch():closeSearch());
   else if(n==='activity') ($('actPanel').hidden?openAct():closeAct());
   else if(n==='archive'){ closeAct(); closeSearch(); openArchive(); }
@@ -3699,6 +3857,7 @@ async function exportFullBoth(){
 $('btnDl').onclick=()=>{
   const p=cur(); if(!p) return; const both=isBoth(p), tab=sub==='video'?'Video':'Photo';
   const items=[{icon:'xls', label:'Sheet Excel', desc: isVid()?'Format asal sheet video (.xlsx)':'Format asal jadual (.xlsx)', run:()=>doExport()}];
+  if(both) items.push({icon:'pdf', label:'Report Jadual', desc:'PDF atau Word, format jadual JWP', run:()=>openSchedReport()});
   items.push({icon:'pdf', label:'Report PDF', desc:'Senarai dan komen untuk editor', run:()=>openReport()});
   openMenu($('btnDl'), items);
 };
@@ -4353,7 +4512,7 @@ function printDoc(d){
 /* ---------- data ---------- */
 function finInit(){
   if(finOn || !db || !isAdmin) return; finOn=true;
-  $('rFin').hidden=false;
+  $('rFin').hidden=false; $('rPitch').hidden=false;
   const sub=(col,fn)=>{ const go=()=>db.collection(col).onSnapshot(s=>{ finErr=false; fn(s); renderFin(); }, ()=>{ finErr=true; renderFin(); setTimeout(go,10000); }); go(); };
   sub('fin_docs', s=>{ finDocs=s.docs.map(x=>({id:x.id,...x.data()})); schedAutoRc(); });
   sub('fin_clients', s=>{ finClients=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||'')); });
@@ -4758,7 +4917,7 @@ async function autoReceipts(pids){
 }
 let autoRcInit=false;
 /* --- auto payment vouchers for "Payment" money out --- */
-const isPayOut = t => /^payment$/i.test(String(t.cat||'').trim()) && (+t.out||0)>0;
+const isPayOut = t => (+t.out||0)>0 && !RC_SKIP.test(String(t.cat||'').trim());
 const pvLinked = t => t.pvId && finDocs.find(d=>d.id===t.pvId);
 function pvNumberer(){ const issued=new Set();
   const bump=no=>{ const m=no.match(/^(.*?\/[^/]+\/)(\d+)(\/.*)$/)||no.match(/^(.*-)(\d+)()$/); return m? m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3] : no+'-1'; };
