@@ -980,7 +980,13 @@ window.ESC = { user:null, isAdmin:false, isOwner:false, fs:null, admins:[] };
   ESC.fs = fs;
   const lower = e => String(e||'').trim().toLowerCase();
   async function adminList(){
-    try{ const d = await fs.doc('config/admins').get(); return (d.exists && d.data().emails || []).map(lower); }catch{ return []; }
+    // retry: on a slow or waking connection the first read can fail, which used to drop admins to view-only
+    for(let i=0;i<4;i++){
+      try{ const d = await fs.doc('config/admins').get(); ESC.adminErr=false; try{ localStorage.setItem('esc.admins', JSON.stringify(d.exists && d.data().emails || [])); }catch{} return (d.exists && d.data().emails || []).map(lower); }
+      catch(e){ await new Promise(r=>setTimeout(r, 800*(i+1))); }
+    }
+    ESC.adminErr=true;
+    try{ return (JSON.parse(localStorage.getItem('esc.admins')||'[]')).map(lower); }catch{ return []; }
   }
   const ready = new Promise(resolve => {
     let first = true;
@@ -993,14 +999,39 @@ window.ESC = { user:null, isAdmin:false, isOwner:false, fs:null, admins:[] };
       ESC.admins = u ? await adminList() : [];
       ESC.isAdmin = ESC.isOwner || (!!u && ESC.admins.includes(em));
       resolve();
+      if(u && !ESC.isAdmin && ESC.adminErr) setTimeout(()=>{ try{ toast('Akses admin belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.'); }catch{} }, 2500);
     });
   });
+  // In-app browsers (WhatsApp, Instagram, Facebook, Telegram, TikTok, LINE, Android WebView) block Google sign-in.
+  const inApp = () => /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Telegram|TikTok|musical_ly|Snapchat|; wv\)/i.test(navigator.userAgent||'');
+  const signHelp = (why) => {
+    const url = location.href.split('#')[0];
+    const ov = document.createElement('div');
+    ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
+    ov.innerHTML = `<div style="background:#fff;color:#111;max-width:420px;width:100%;border-radius:16px;padding:22px;font:14px/1.5 Poppins,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+      <h3 style="margin:0 0 8px;font-size:18px">Tidak dapat log masuk di sini</h3>
+      <p style="margin:0 0 10px">${why}</p>
+      <p style="margin:0 0 14px">Buka link ini terus dalam <b>Chrome</b> atau <b>Safari</b>, kemudian log masuk semula:</p>
+      <input readonly value="${url.replace(/"/g,'&quot;')}" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:10px;font:13px monospace;margin-bottom:12px">
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button data-x style="padding:10px 14px;border-radius:10px;border:1px solid #ccc;background:#fff;font-weight:600">Tutup</button><button data-c style="padding:10px 14px;border-radius:10px;border:0;background:#111;color:#fff;font-weight:700">Salin link</button></div></div>`;
+    ov.querySelector('[data-x]').onclick=()=>ov.remove(); ov.onclick=e=>{ if(e.target===ov) ov.remove(); };
+    ov.querySelector('[data-c]').onclick=async e=>{ try{ await navigator.clipboard.writeText(url); }catch{ ov.querySelector('input').select(); document.execCommand('copy'); } e.target.textContent='Disalin ✓'; };
+    document.body.appendChild(ov);
+  };
   ESC.signIn = () => {
+    if(inApp()) { signHelp('Anda sedang buka app ini dalam browser WhatsApp / Instagram / Facebook. Google tidak benarkan log masuk dalam browser jenis ini.'); return Promise.resolve(); }
     const prov = new firebase.auth.GoogleAuthProvider();
     prov.setCustomParameters({ prompt: 'select_account' });
+    // Popup only: redirect sign-in silently fails on github.io in Safari/iPhone and browsers that block third-party storage
+    // (you return from Google "signed in" but the app is not), so it is no longer used.
     return auth.signInWithPopup(prov).catch(e => {
-      if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)) return auth.signInWithRedirect(prov);
-      if(e.code !== 'auth/popup-closed-by-user') alert('Log masuk gagal: ' + (e.message || e.code));
+      const c = e && e.code;
+      if(c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return;
+      if(c === 'auth/popup-blocked') return signHelp('Browser ini menyekat tetingkap pop-up log masuk Google. Benarkan pop-up untuk laman ini dan cuba lagi, atau buka dalam Chrome / Safari.');
+      if(c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/web-storage-unsupported') return signHelp('Browser ini tidak menyokong log masuk Google (mungkin mod peribadi / private atau storan disekat).');
+      if(c === 'auth/network-request-failed') { alert('Log masuk gagal: sambungan internet terputus. Cuba lagi.'); return; }
+      if(c === 'auth/unauthorized-domain') { alert('Log masuk gagal: domain ini belum dibenarkan dalam Firebase (Authentication → Settings → Authorized domains).'); return; }
+      alert('Log masuk gagal: ' + (e.message || c));
     });
   };
   ESC.signOut = () => auth.signOut();
@@ -1415,7 +1446,7 @@ const EN = {
   'ESC/RCPT/02/SEPT/2026 (kiraan ikut bulan)':'ESC/RCPT/02/SEPT/2026 (numbered by month)', 'INV-2026-001 (kiraan ikut tahun)':'INV-2026-001 (numbered by year)', 'Jadual dari PDF':'Schedule from PDF', 'Resit rasmi':'Official receipt',
   'beserta':'with', 'komen / catatan':'comments / notes', 'setiap item, dalam format PDF untuk diberi kepada editor.':'for each item, as a PDF to hand to your editors.', 'notes dan production feedback':'notes and production feedback',
   'Catatan':'Notes', 'Amaun Masuk':'Amount In', 'Amaun Keluar':'Amount Out', 'Waktu':'Time', 'Kewangan belum boleh dibaca':'Finance cannot be read yet',
-  'Dokumen dipadam':'Document deleted', 'Report Jadual':'Schedule Report', 'PDF atau Word, format jadual JWP':'PDF or Word, JWP schedule format', 'Jadual pengambaran':'The shooting schedule of', 'dengan team cover dan status setiap acara, dalam format yang sama seperti jadual JWP.':'with team cover and status for each event, in the same format as the JWP schedule.', 'Tajuk report':'Report title', 'Format':'Format', 'Masukkan acara dibatalkan ({0})':'Include cancelled events ({0})', '{0} acara akan dimasukkan ke dalam report.':a=>`${a[0]} ${pl(a[0],'event','events')} will be included in the report.`, 'Report Word disimpan':'Word report saved', 'Menyediakan…':'Preparing…', 'Tidak dapat menyediakan report ({0})':'Could not prepare the report ({0})', 'Gunakan "Save as PDF" dalam tetingkap cetak untuk simpan report.':'Use "Save as PDF" in the print window to save the report.', 'Tidak dapat menyediakan PDF ({0})':'Could not prepare the PDF ({0})', 'Kewangan':'Finance', 'Rekod Kerja':'Work Record', 'Penyata akaun sedia untuk cetak':'Print-ready account statement', 'Sheet Receive & Spent (.xlsx)':'Receive & Spent sheet (.xlsx)', 'PDF akaun disimpan':'Account PDF saved', 'Tidak dapat memuatkan PDF. Cuba lagi.':'Could not load PDF. Please try again.', 'Jana Resit ({0})':a=>`Generate Receipts (${a[0]})`, '{0} resit dijana':a=>`${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Transaksi disimpan · resit dijana':'Transaction saved · receipt generated', ' · {0} resit dijana':a=>` · ${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Resit {0} dijana untuk {1}':'Receipt {0} generated for {1}',
+  'Dokumen dipadam':'Document deleted', 'Akses admin belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Admin access could not be checked yet (weak connection). Refresh the page to try again.', 'Report Jadual':'Schedule Report', 'PDF atau Word, format jadual JWP':'PDF or Word, JWP schedule format', 'Jadual pengambaran':'The shooting schedule of', 'dengan team cover dan status setiap acara, dalam format yang sama seperti jadual JWP.':'with team cover and status for each event, in the same format as the JWP schedule.', 'Tajuk report':'Report title', 'Format':'Format', 'Masukkan acara dibatalkan ({0})':'Include cancelled events ({0})', '{0} acara akan dimasukkan ke dalam report.':a=>`${a[0]} ${pl(a[0],'event','events')} will be included in the report.`, 'Report Word disimpan':'Word report saved', 'Menyediakan…':'Preparing…', 'Tidak dapat menyediakan report ({0})':'Could not prepare the report ({0})', 'Gunakan "Save as PDF" dalam tetingkap cetak untuk simpan report.':'Use "Save as PDF" in the print window to save the report.', 'Tidak dapat menyediakan PDF ({0})':'Could not prepare the PDF ({0})', 'Kewangan':'Finance', 'Rekod Kerja':'Work Record', 'Penyata akaun sedia untuk cetak':'Print-ready account statement', 'Sheet Receive & Spent (.xlsx)':'Receive & Spent sheet (.xlsx)', 'PDF akaun disimpan':'Account PDF saved', 'Tidak dapat memuatkan PDF. Cuba lagi.':'Could not load PDF. Please try again.', 'Jana Resit ({0})':a=>`Generate Receipts (${a[0]})`, '{0} resit dijana':a=>`${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Transaksi disimpan · resit dijana':'Transaction saved · receipt generated', ' · {0} resit dijana':a=>` · ${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Resit {0} dijana untuk {1}':'Receipt {0} generated for {1}',
   'Cetak / Simpan PDF':'Print / Save PDF',
   'Tutup':'Close',
   'Tarikh bayaran':'Payment date',
