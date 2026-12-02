@@ -6,8 +6,65 @@
 body.gated .rail,body.gated .app,body.gated main{visibility:hidden}
 .mem-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .mem-row .em{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mem-row small{color:var(--muted);display:block;font-weight:400}
-.mem-pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px}
-.mem-pj label{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 6px;border-radius:8px;cursor:pointer}.mem-pj label:hover{background:var(--surface2)}
+.mem-pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;max-height:280px;overflow:auto;padding:2px}
+.f .mem-pj label{display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;line-height:1.3}
+.f .mem-pj label:hover{border-color:var(--line2)}
+.f .mem-pj label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.f .mem-pj label input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.f .mem-pj label span{flex:1;min-width:0}
+.mem-pj .arc{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.seg.full{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;width:100%}
+.seg.full button{padding:10px 14px;text-align:center}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#strip .prog-tx span{text-transform:capitalize}
+#strip .prog-tx .pcan{color:#fff;opacity:.9;display:inline-flex;align-items:center;gap:6px}#strip .prog-tx .pcan[hidden]{display:none}
+#strip .prog-tx .pcan::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff6b6b}
+.bar .can,.pcbar .can{background:var(--muted);opacity:.55}
+.live{position:absolute;top:16px;right:16px;width:10px;height:10px;display:block}
+.live i{position:absolute;inset:0;border-radius:50%;background:#ffd166;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ffd166;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.live::after{animation:none;opacity:0}}
+.hs-card .lab{padding-inline:30px}
+.hs-wa{top:12px;right:12px;width:28px;height:28px;border:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.hs-wa svg{width:15px;height:15px}
+.hs-card .live{top:20px;right:20px}
+.ticon{width:13px;height:13px;flex:none}
+.pctype,.ptypem,#ptype{display:inline-flex;align-items:center;gap:6px}
+.pctype .ticon{width:12px;height:12px}
+.acc-legend{display:grid;gap:8px;margin-bottom:4px}
+.acc-legend>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.acc-legend .pill{justify-self:start}.acc-legend p{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+@media (max-width:560px){.acc-legend>div{grid-template-columns:1fr;gap:6px}}
+.mem-row .lock{font-size:13px;opacity:.6;justify-self:end}
+.mem-pj{grid-template-columns:1fr!important;max-height:320px}
+.f .mem-pj label{display:grid!important;grid-template-columns:16px minmax(0,1fr) auto;gap:12px}
+.mem-pj .nm{font-weight:600}.mem-pj .meta{font-size:11.5px;color:var(--muted);font-weight:400;white-space:nowrap}
+.gate{background:#0b0b10;overflow:hidden}
+.gate-bg{position:absolute;inset:0;z-index:0;--g1:#7C5CFF;--g2:#2FB8FF;--g3:#FF8A3D}
+.gate-card{position:relative;z-index:1;max-width:440px;padding:36px 32px 26px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22);color:#fff;text-align:center}
+.gate-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px}
+.gate-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:#0b0b10;font:800 20px/1 Poppins,sans-serif}
+.gate-logo{font:400 24px/1 Poppins,sans-serif;color:#fff;margin:0}.gate-logo b{font-weight:800}
+.gate-kicker{display:inline-block;font:600 10.5px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.gate-card h1{color:#fff;font-size:26px;letter-spacing:-.01em}
+.gate-card p{color:rgba(255,255,255,.78)}
+.gate-card p strong{color:#fff}
+.gate-btn{background:#fff!important;color:#0b0b10!important;border:0!important;font-weight:700;border-radius:14px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.gate-btn svg path{fill:#0b0b10}
+.gate-btn:hover{transform:translateY(-1px)}
+.gate-acts .btn{border-radius:12px}.gate-acts .btn:not(.primary){background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.gate-acts .btn.primary{background:#fff;color:#0b0b10;border:0}
+.gate-foot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;color:rgba(255,255,255,.55);letter-spacing:.02em}
+.acc-legend>div{grid-template-columns:150px minmax(0,1fr)}.acc-legend .pill,.mem-row .pill{white-space:nowrap}
+.gate{background:#000!important}
+.gate-card{background:#111!important;border:1px solid #262626!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 30px 80px rgba(0,0,0,.6)!important}
+.gate-kicker{background:#1c1c1c;border-color:#2e2e2e;color:#bdbdbd}
+.gate-card p{color:#a3a3a3}
+.gate-foot{border-top-color:#262626;color:#737373}
+.gate-acts .btn:not(.primary){background:#1c1c1c;border-color:#333}
+.gate-foot{text-align:center;display:block;width:100%}
+.gate-card h1{margin-bottom:10px}
 </style></head><body>
 <title data-keep>escMedia Work Record</title>
 <link data-keep rel="preconnect" href="https://fonts.googleapis.com">
@@ -882,7 +939,7 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
     <div class="prog glass">
       <div class="prog-top">
         <div class="ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="trk" cx="18" cy="18" r="15.5"/><circle class="val" id="sRingV" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="0 100"/></svg><b class="mono" id="sPct">0%</b></div>
-        <div class="prog-tx"><strong>Progres projek</strong><span id="sPctSub"></span></div>
+        <div class="prog-tx"><strong>Progres projek</strong><span id="sPctSub"></span><span id="sPctCan" class="pcan" hidden></span></div>
       </div>
       <div class="bar" id="sBar"></div>
       <div class="prog-meta"><span id="sDays"></span><span id="sUpd"></span></div>
@@ -891,7 +948,7 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
     <div class="kpis">
       <div class="stat glass"><span class="lab">Jumlah fail</span><b class="mono" id="sTotal">0</b><small id="sTotalP"></small></div>
       <div class="stat ok glass"><span class="lab">Submit</span><b class="mono" id="sOk">0</b><small id="sOkP"></small></div>
-      <div class="stat run glass"><svg class="spin" id="sSpin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="20.00" cy="12.00" r="1.10" fill="currentColor" opacity="0.25"/><circle cx="17.66" cy="17.65" r="1.28" fill="currentColor" opacity="0.35"/><circle cx="12.01" cy="20.00" r="1.46" fill="currentColor" opacity="0.45"/><circle cx="6.35" cy="17.66" r="1.64" fill="currentColor" opacity="0.55"/><circle cx="4.00" cy="12.01" r="1.82" fill="currentColor" opacity="0.65"/><circle cx="6.33" cy="6.35" r="2.00" fill="currentColor" opacity="0.75"/><circle cx="11.98" cy="4.00" r="2.18" fill="currentColor" opacity="0.85"/><circle cx="17.64" cy="6.33" r="2.36" fill="currentColor" opacity="0.95"/></svg><span class="lab">On going</span><b class="mono" id="sRun">0</b><small id="sRunP"></small></div>
+      <div class="stat run glass"><span class="live" id="sSpin" aria-hidden="true"><i></i></span><span class="lab">On going</span><b class="mono" id="sRun">0</b><small id="sRunP"></small></div>
       <div class="stat rev glass"><span class="lab">Revision / belum</span><b class="mono" id="sRev">0</b><small id="sRevP"></small></div>
     </div>
   </section>
@@ -1009,7 +1066,7 @@ window.ESC = { user:null, isAdmin:false, isOwner:false, fs:null, admins:[] };
       ESC.isOwner = !!u && em === OWNER_EMAIL;
       if(!u){ ESC.role='guest'; ESC.projects=[]; }
       else if(ESC.isOwner){ ESC.role='super'; ESC.projects=null; }
-      else { const m = await memberDoc(em); ESC.role = !m ? 'none' : (m.role==='admin' ? 'admin' : 'member'); ESC.projects = (m && Array.isArray(m.projects)) ? m.projects : []; }
+      else { const m = await memberDoc(em); ESC.role = !m ? 'none' : (m.role==='super' ? 'super' : m.role==='admin' ? 'admin' : 'member'); ESC.projects = (m && Array.isArray(m.projects)) ? m.projects : []; }
       ESC.isAdmin = ESC.role==='super';
       resolve();
       if(u && ESC.role==='none' && ESC.adminErr) setTimeout(()=>{ try{ toast('Akses belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.'); }catch{} }, 2500);
@@ -1049,7 +1106,7 @@ window.ESC = { user:null, isAdmin:false, isOwner:false, fs:null, admins:[] };
   };
   ESC.signOut = () => auth.signOut();
   ESC.listMembers = async () => (await fs.collection('members').get()).docs.map(d=>({id:d.id, ...d.data()}));
-  ESC.saveMember = (email, d) => fs.doc('members/'+lower(email)).set({ email: lower(email), role: d.role==='admin'?'admin':'member', projects: [...new Set(d.projects||[])], updatedAt: Date.now() });
+  ESC.saveMember = (email, d) => fs.doc('members/'+lower(email)).set({ email: lower(email), role: ['super','admin'].includes(d.role)?d.role:'member', projects: [...new Set(d.projects||[])], updatedAt: Date.now() });
   ESC.delMember = email => fs.doc('members/'+lower(email)).delete();
   ESC.legacyAdmins = async () => { try{ const d = await fs.doc('config/admins').get(); return (d.exists && d.data().emails || []).map(lower); }catch{ return []; } };
   const db = { collection: path => fs.collection(path) };
@@ -1085,6 +1142,11 @@ const curKind = () => { const p = cur(); return isBoth(p) ? 'photo' : ptype(p); 
 const isVid = p => { p = p===undefined ? cur() : p; if(!p) return false; return p.type==='video'; };
 const entV = (p,e) => ptype(p)==='video';
 const typeLabel = p => isBoth(p) ? 'PHOTO & VIDEO' : ptype(p)==='video' ? 'VIDEO' : 'PHOTO';
+const TICON = {
+  photo:'<svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  video:'<svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>',
+  both:'<svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.6-.3 4.6 1.2 5 4.8"/></svg>'};
+const typeTag = p => `${TICON[isBoth(p)?'both':ptype(p)==='video'?'video':'photo']}<span>${typeLabel(p)}</span>`;
 /* Photo & Video projects keep both lists in one entries collection, told apart by `kind`. */
 function kcol(pid, kind){
   const col = db.collection(`projects/${pid}/entries`);
@@ -1101,6 +1163,7 @@ function kcol(pid, kind){
 const BSTATUSES = [{v:'ON GOING', c:'run'},{v:'REVISION', c:'rev'},{v:'SUBMIT', c:'ok'},{v:'BATAL', c:'idle'}];
 const stList = () => isVid() ? VSTATUSES : isBoth(cur()) ? BSTATUSES : STATUSES;
 const sClass = v => (stList().find(s => s.v === v) || {c:'idle'}).c;
+const isCancel = v => /^(BATAL|CANCEL|CANCELLED|DIBATALKAN)$/i.test(String(v||'').trim());
 const dClass = v => (v==='BELUM MULA'||v==='BATAL') ? 'todo' : sClass(v);
 const HARI = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 const BULAN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
@@ -1465,7 +1528,7 @@ const EN = {
   'ESC/RCPT/02/SEPT/2026 (kiraan ikut bulan)':'ESC/RCPT/02/SEPT/2026 (numbered by month)', 'INV-2026-001 (kiraan ikut tahun)':'INV-2026-001 (numbered by year)', 'Jadual dari PDF':'Schedule from PDF', 'Resit rasmi':'Official receipt',
   'beserta':'with', 'komen / catatan':'comments / notes', 'setiap item, dalam format PDF untuk diberi kepada editor.':'for each item, as a PDF to hand to your editors.', 'notes dan production feedback':'notes and production feedback',
   'Catatan':'Notes', 'Amaun Masuk':'Amount In', 'Amaun Keluar':'Amount Out', 'Waktu':'Time', 'Kewangan belum boleh dibaca':'Finance cannot be read yet',
-  'Dokumen dipadam':'Document deleted', 'Mod Edit · Super Admin':'Edit Mode · Super Admin', 'Mod Lihat · Super Admin':'View Mode · Super Admin', 'Urus akses':'Manage access', 'Akses':'Access', 'Memuatkan…':'Loading…', 'Semua projek & Kewangan':'All projects & Finance', 'Belum ada projek':'No projects yet', 'Tambah orang':'Add person', 'Email (akaun Google)':'Email (Google account)', 'Peranan':'Role', 'Projek & jadual yang boleh diakses ({0})':'Projects & schedules they can access ({0})', 'Projek & jadual yang boleh diakses':'Projects & schedules they can access', 'Email ini sudah Super Admin.':'This email is already the Super Admin.', 'Email ini sudah ada dalam senarai. Tekan Edit pada baris tersebut.':'This email is already listed. Press Edit on that row.', 'Akses disimpan':'Access saved', 'Akses dibuang':'Access removed', 'Pasti?':'Sure?', 'Edit team':'Edit team', 'Senarai team projek ini':'This project\'s team list', 'Team disimpan':'Team saved', 'Admin · projek terpilih':'Admin · assigned projects', 'Project Member · lihat sahaja':'Project Member · view only', 'Tiada akses':'No access', 'Tetamu':'Guest',
+  'Dokumen dipadam':'Document deleted', 'Gunakan email yang telah anda daftar untuk tugasan bersama escMedia.':'Use the email you registered for your work with escMedia.', 'Satu tempat untuk urus projek, jadual pengambaran dan output team escMedia. Log masuk dengan akaun Google yang telah didaftarkan.':'One place to manage escMedia projects, shooting schedules and team outputs. Sign in with your registered Google account.', 'Akses diperlukan':'Access required', 'Kawalan penuh: semua projek, jadual, Kewangan dan Pitch. Boleh tambah orang lain.':'Full control: all projects, schedules, Finance and Pitch. Can add other people.', 'Hanya projek yang dipilih. Boleh tambah & buang acara, edit team dan download report.':'Assigned projects only. Can add & remove events, edit the team and download reports.', 'Hanya lihat projek yang dipilih. Tidak boleh ubah apa-apa.':'View assigned projects only. Cannot change anything.', 'Pemilik · kuasa veto, tidak boleh dibuang':'Owner · veto power, cannot be removed', 'Hanya pemilik boleh ubah Super Admin':'Only the owner can change a Super Admin', 'Super Admin boleh akses semua projek dan Kewangan. Hanya pemilik boleh buang Super Admin.':'Super Admins can access all projects and Finance. Only the owner can remove a Super Admin.', 'Email ini pemilik (Super Admin kekal).':'This is the owner\'s email (permanent Super Admin).', 'Pemilik':'Owner', 'Dibatalkan':'Cancelled', '{0} dibatalkan':'{0} cancelled', '· {0} dibatalkan':'· {0} cancelled', 'Mod Edit · Super Admin':'Edit Mode · Super Admin', 'Mod Lihat · Super Admin':'View Mode · Super Admin', 'Urus akses':'Manage access', 'Akses':'Access', 'Memuatkan…':'Loading…', 'Semua projek & Kewangan':'All projects & Finance', 'Belum ada projek':'No projects yet', 'Tambah orang':'Add person', 'Email (akaun Google)':'Email (Google account)', 'Peranan':'Role', 'Projek & jadual yang boleh diakses ({0})':'Projects & schedules they can access ({0})', 'Projek & jadual yang boleh diakses':'Projects & schedules they can access', 'Email ini sudah Super Admin.':'This email is already the Super Admin.', 'Email ini sudah ada dalam senarai. Tekan Edit pada baris tersebut.':'This email is already listed. Press Edit on that row.', 'Akses disimpan':'Access saved', 'Akses dibuang':'Access removed', 'Pasti?':'Sure?', 'Edit team':'Edit team', 'Senarai team projek ini':'This project\'s team list', 'Team disimpan':'Team saved', 'Admin · projek terpilih':'Admin · assigned projects', 'Project Member · lihat sahaja':'Project Member · view only', 'Tiada akses':'No access', 'Tetamu':'Guest',
   'Tiga tahap akses.':'Three access levels.', ': kawalan penuh.':': full control.', ': hanya projek yang dipilih, boleh tambah & buang acara, edit team dan download report.':': assigned projects only; can add & remove events, edit the team and download reports.', ': hanya lihat projek yang dipilih.':': view assigned projects only.',
   'Log masuk untuk teruskan':'Sign in to continue', 'Rekod Kerja escMedia hanya untuk team dan client yang diberi akses. Log masuk dengan akaun Google anda.':'escMedia Work Record is only for team members and clients who have been given access. Sign in with your Google account.', 'Log masuk dengan Google':'Sign in with Google', 'Akaun ini belum diberi akses':'This account has no access yet', 'Anda log masuk sebagai':'You are signed in as', '. Minta Super Admin tambah email ini dan pilih projek yang anda boleh lihat.':'. Ask the Super Admin to add this email and choose the projects you can see.', 'Cuba lagi':'Try again', 'Log keluar':'Sign out', 'Akses belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Access could not be checked yet (weak connection). Refresh the page to try again.', 'Akses admin belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Admin access could not be checked yet (weak connection). Refresh the page to try again.', 'Report Jadual':'Schedule Report', 'PDF atau Word, format jadual JWP':'PDF or Word, JWP schedule format', 'Jadual pengambaran':'The shooting schedule of', 'dengan team cover dan status setiap acara, dalam format yang sama seperti jadual JWP.':'with team cover and status for each event, in the same format as the JWP schedule.', 'Tajuk report':'Report title', 'Format':'Format', 'Masukkan acara dibatalkan ({0})':'Include cancelled events ({0})', '{0} acara akan dimasukkan ke dalam report.':a=>`${a[0]} ${pl(a[0],'event','events')} will be included in the report.`, 'Report Word disimpan':'Word report saved', 'Menyediakan…':'Preparing…', 'Tidak dapat menyediakan report ({0})':'Could not prepare the report ({0})', 'Gunakan "Save as PDF" dalam tetingkap cetak untuk simpan report.':'Use "Save as PDF" in the print window to save the report.', 'Tidak dapat menyediakan PDF ({0})':'Could not prepare the PDF ({0})', 'Kewangan':'Finance', 'Rekod Kerja':'Work Record', 'Penyata akaun sedia untuk cetak':'Print-ready account statement', 'Sheet Receive & Spent (.xlsx)':'Receive & Spent sheet (.xlsx)', 'PDF akaun disimpan':'Account PDF saved', 'Tidak dapat memuatkan PDF. Cuba lagi.':'Could not load PDF. Please try again.', 'Jana Resit ({0})':a=>`Generate Receipts (${a[0]})`, '{0} resit dijana':a=>`${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Transaksi disimpan · resit dijana':'Transaction saved · receipt generated', ' · {0} resit dijana':a=>` · ${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Resit {0} dijana untuk {1}':'Receipt {0} generated for {1}',
   'Cetak / Simpan PDF':'Print / Save PDF',
@@ -1647,6 +1710,7 @@ function cmpRoom(a,b){ const na=parseFloat(a), nb=parseFloat(b); if(!isNaN(na)&&
 function sortPhoto(list){
   return list.slice().sort((a,b)=>{
     if((a.date||'')!==(b.date||'')) return !a.date?1:!b.date?-1:a.date<b.date?-1:1;
+    if(a.time||b.time){ const ta=timeInfo(a.time).start, tb=timeInfo(b.time).start; if(ta!=null||tb!=null){ if(ta==null) return 1; if(tb==null) return -1; if(ta!==tb) return ta-tb; } }
     const r=cmpRoom(a.room,b.room); if(r) return r;
     return (a.order||0)-(b.order||0);
   });
@@ -1700,14 +1764,14 @@ async function loadAll(force){
 function statsOf(p){
   const list=allEnt[p.id]; if(!list) return null;
   const c={ok:0,sent:0,run:0,rev:0,idle:0};
-  list.forEach(e=>{ const k=((entV(p,e)?VSTATUSES:STATUSES).find(s=>s.v===e.status)||{c:'idle'}).c; c[k]=(c[k]||0)+1; });
+  list.forEach(e=>{ if(isCancel(e.status)){ c.can=(c.can||0)+1; return; } const k=((entV(p,e)?VSTATUSES:STATUSES).find(s=>s.v===e.status)||{c:'idle'}).c; c[k]=(c[k]||0)+1; });
   const n=list.length, upd=Math.max(p.createdAt||0,...list.map(e=>e.updatedAt||0));
   const vl=list.filter(e=>entV(p,e)), pl=list.length-vl.length;
   const vLabel = hasScenes(vl) ? `${epCount(vl)} episod · ${vl.length} scene` : `${vl.length} episod`;
   const label = isBoth(p) ? `${n} acara` : ptype(p)!=='video' ? `${n} fail` : vLabel;
-  return {n,c,pct:n?Math.round(c.ok/n*100):0,upd,label};
+  return {n,c,pct:n?Math.round(((c.ok||0)+(c.can||0))/n*100):0,upd,label};
 }
-const barHtml=(st)=>st&&st.n?['ok','sent','run','rev'].map(k=>`<i class="${k}" style="width:${(st.c[k]||0)/st.n*100}%"></i>`).join(''):'';
+const barHtml=(st)=>st&&st.n?['ok','can','sent','run','rev'].map(k=>`<i class="${k}" style="width:${(st.c[k]||0)/st.n*100}%"></i>`).join(''):'';
 const WR = () => LANG==='en' ? 'Work Record' : 'Rekod Kerja';
 function setProduct(){ const pr=document.querySelector('.brandmark .product'); if(pr) pr.textContent = view==='pitch' ? 'Pitch' : view==='fin' ? (LANG==='en'?'Finance':'Kewangan') : view==='sched' ? (LANG==='en'?'Schedule':'Jadual') : WR();
   document.querySelectorAll('.prodname').forEach(x=>x.textContent='escMedia '+WR()); document.querySelectorAll('.prodname2').forEach(x=>x.textContent=WR());
@@ -1729,13 +1793,14 @@ function renderHStats(){
   const el=$('hStats'); if(!el) return;
   const ps=visibleProjects(); el.hidden=!ps.length; if(!ps.length) return;
   let n=0, ok=0, run=0, nP=0, nV=0;
-  ps.forEach(p=>{ const l=allEnt[p.id]||[]; l.forEach(e=>{ n++; const k=((entV(p,e)?VSTATUSES:STATUSES).find(s=>s.v===e.status)||{c:'idle'}).c; if(k==='ok') ok++; else if(k==='run'||k==='sent') run++; }); if(ptype(p)==='video') nV++; else nP++; });
+  let cn=0;
+  ps.forEach(p=>{ const l=allEnt[p.id]||[]; l.forEach(e=>{ n++; if(isCancel(e.status)){ cn++; return; } const k=((entV(p,e)?VSTATUSES:STATUSES).find(s=>s.v===e.status)||{c:'idle'}).c; if(k==='ok') ok++; else if(k==='run'||k==='sent') run++; }); if(ptype(p)==='video') nV++; else nP++; });
   const t=todayISO(), up=events.filter(e=>e.date>=t).sort(evSort), next=up[0];
-  const pct=n?Math.round(ok/n*100):0;
+  const pct=n?Math.round((ok+cn)/n*100):0;
   const spin=run?$('sSpin').outerHTML.replace(' id="sSpin"','').replace(/ style="[^"]*"/,''):'';
   $('hStatsRow').innerHTML=`
     <div class="hs-card glass"><span class="lab">Projek aktif</span><b data-cnt="${ps.length}">0</b><div class="hs-pills"><div class="hs-pill"><span>${nP}</span><span>Photo</span></div><div class="hs-pill"><span>${nV}</span><span>Video</span></div></div></div>
-    <div class="hs-card glass"><span class="lab">Siap keseluruhan</span><b data-cnt="${pct}" data-suf="%">0%</b><small>${ok} daripada ${n} item</small></div>
+    <div class="hs-card glass"><span class="lab">Siap keseluruhan</span><b data-cnt="${pct}" data-suf="%">0%</b>${cn?`<div class="hs-pills"><div class="hs-pill"><span>${ok}/${n}</span><span>Submit</span></div><div class="hs-pill"><span>${cn}</span><span>Dibatalkan</span></div></div>`:`<small>${ok} daripada ${n} item</small>`}</div>
     <div class="hs-card glass">${spin}<span class="lab">Sedang berjalan</span><b data-cnt="${run}">0</b><small>On going &amp; dalam proses</small></div>
     <div class="hs-card glass click" data-nav-sched="1">${isAdmin?`<button class="hs-wa" data-wa-memo="1" title="Memo tugasan ke WhatsApp" aria-label="Memo tugasan ke WhatsApp">${WA_ICON}</button>`:''}<span class="lab">Acara akan datang</span><b data-cnt="${up.length}">0</b><small translate="no">${next?esc(fmtDate(next.date)+' · '+next.title):'—'}</small></div>`;
   $('hStatsRow').querySelectorAll('[data-cnt]').forEach(b=>{ const prev=el._prev?.[b.parentElement.querySelector('.lab').textContent]; b._v=prev??0; countTo(b, +b.dataset.cnt, b.dataset.suf||''); });
@@ -1757,12 +1822,12 @@ function renderHome(){
   if(!ps.length && !newCard){ g.innerHTML='<div class="empty"><h3>Belum ada projek</h3><p>Tiada projek untuk dipaparkan.</p></div>'; return; }
   if(hv==='list'){
     g.innerHTML=`<div class="prow head"><span></span><span>Nama projek</span><span>Jenis</span><span>Progres</span><span>Kandungan</span><span>Dikemaskini</span></div>`+ps.map(p=>{ const s=st.get(p.id);
-      return `<button class="prow" data-open="${esc(p.id)}" style="${gradVars(p.name)}"><span class="pav" translate="no">${esc(initials(p.name))}</span><strong translate="no">${esc(p.name||'Projek tanpa nama')}</strong><span class="m">${typeLabel(p)}</span><span class="pcbar">${barHtml(s)}</span><span class="m">${s?s.label:'…'}</span><span class="m">${s?ago(s.upd):''}</span></button>`; }).join('')
+      return `<button class="prow" data-open="${esc(p.id)}" style="${gradVars(p.name)}"><span class="pav" translate="no">${esc(initials(p.name))}</span><strong translate="no">${esc(p.name||'Projek tanpa nama')}</strong><span class="m ptypem">${typeTag(p)}</span><span class="pcbar">${barHtml(s)}</span><span class="m">${s?s.label:'…'}</span><span class="m">${s?ago(s.upd):''}</span></button>`; }).join('')
       +(canWrite?`<button class="prow" data-act="newproj"><span class="pav" style="background:var(--surface2);color:var(--ink)">+</span><strong>Projek Baru</strong></button>`:'');
     return;
   }
   g.innerHTML=ps.map(p=>{ const s=st.get(p.id);
-    return `<button class="pcard" data-open="${esc(p.id)}"><div class="pcov" style="${gradVars(p.name)}"><div class="pctop"><span class="pctype">${typeLabel(p)}</span>${s&&s.n?`<span class="pcpct">${s.pct}%</span>`:''}</div><div class="pctitle"><strong translate="no">${esc(p.name||'Projek tanpa nama')}</strong><small>${s?s.label:'…'}${p.label?' · '+esc(p.label):''}${p.cancelled?' · CANCEL':''}</small></div></div><div class="pcfoot"><span>${s?ago(s.upd):'&nbsp;'}</span>${teamBadges(p)}<span class="pcbar">${barHtml(s)}</span></div></button>`; }).join('')+newCard;
+    return `<button class="pcard" data-open="${esc(p.id)}"><div class="pcov" style="${gradVars(p.name)}"><div class="pctop"><span class="pctype">${typeTag(p)}</span>${s&&s.n?`<span class="pcpct">${s.pct}%</span>`:''}</div><div class="pctitle"><strong translate="no">${esc(p.name||'Projek tanpa nama')}</strong><small>${s?s.label:'…'}${p.label?' · '+esc(p.label):''}${p.cancelled?' · CANCEL':''}</small></div></div><div class="pcfoot"><span>${s?ago(s.upd):'&nbsp;'}</span>${teamBadges(p)}<span class="pcbar">${barHtml(s)}</span></div></button>`; }).join('')+newCard;
 }
 function openProjectView(pid, eid){
   const tp=projects.find(x=>x.id===pid);
@@ -1871,7 +1936,7 @@ function renderUser(){
   $('uName').textContent=nm; $('uRole').textContent=roleText();
   $('uModeSec').hidden=!isAdmin;
   const signed=!!window.ESC?.user, fbOn=!!window.ESC?.fs;
-  $('uSignIn').hidden = !fbOn || signed; $('uSignOut').hidden = !fbOn || !signed; $('uAdminSec').hidden = !(window.ESC?.isOwner);
+  $('uSignIn').hidden = !fbOn || signed; $('uSignOut').hidden = !fbOn || !signed; $('uAdminSec').hidden = !(window.ESC?.fs && isAdmin);
   document.querySelectorAll('#uMode [data-um]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.um===mode)));
   document.querySelectorAll('#uLang [data-ul]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.ul===LANG)));
 }
@@ -1935,12 +2000,13 @@ function showGate(kind){
   const g=$('gate'); g.hidden=false; document.body.classList.add('gated');
   const em=window.ESC?.user?.email||'';
   g.innerHTML = `<div class="gate-card">
-    <div class="gate-logo"><b>esc</b>Media</div>
+    <div class="gate-brand"><span class="gate-mark">e</span><span class="gate-logo"><b>esc</b>Media</span></div>
     ${kind==='guest'
-      ? `<h1>Log masuk untuk teruskan</h1><p>Rekod Kerja escMedia hanya untuk team dan client yang diberi akses. Log masuk dengan akaun Google anda.</p>
+      ? `<h1>Rekod Kerja</h1><p>Gunakan email yang telah anda daftar untuk tugasan bersama escMedia.</p>
          <button type="button" class="btn primary gate-btn" id="gateIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#fff" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z" opacity=".8"/><path fill="#fff" d="M6.4 14a6 6 0 010-3.9V7.5H3.1a10 10 0 000 9z" opacity=".6"/><path fill="#fff" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 003.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6z" opacity=".9"/></svg>Log masuk dengan Google</button>`
       : `<h1>Akaun ini belum diberi akses</h1><p>Anda log masuk sebagai <strong translate="no">${esc(em)}</strong>. Minta Super Admin tambah email ini dan pilih projek yang anda boleh lihat.</p>
          <div class="gate-acts"><button type="button" class="btn" id="gateRe">Cuba lagi</button><button type="button" class="btn primary" id="gateOut">Log keluar</button></div>`}
+    <div class="gate-foot">© ${new Date().getFullYear()} escMedia</div>
   </div>`;
   if($('gateIn')) $('gateIn').onclick=()=>window.ESC?.signIn?.();
   if($('gateOut')) $('gateOut').onclick=()=>window.ESC?.signOut?.();
@@ -2049,7 +2115,7 @@ function renderHeader(){
   const na=archivedList().length; $('btnArchive').lastChild.textContent = na ? `Arkib (${na})` : 'Arkib';
   $('arcnote').hidden = !(p && p.archived && isAdmin);
   if(p && p.archived && isAdmin) $('arcnote').innerHTML = `Projek ini diarkib (${projYear(p)}) dan tidak dipaparkan kepada public.${canWrite?'<button class="btn" data-act="unarchive">Pulihkan</button>':''}`;
-  $('ptype').hidden = !p; $('ptype').textContent = p ? typeLabel(p) : '';
+  $('ptype').hidden = !p; $('ptype').innerHTML = p ? typeTag(p) : '';
   renderEvBar(p);
   renderTeamBar(p);
   renderSubTabs();
@@ -2104,15 +2170,18 @@ function renderStrip(){
   document.querySelectorAll('#strip .stat .lab').forEach((el,i)=>el.textContent=labels[i]);
   const nRun=V?c.run+c.sent:c.run; countTo($('sTotal'),n); countTo($('sOk'),c.ok); countTo($('sRun'),nRun); countTo($('sRev'),c.rev+c.idle); $('sSpin').style.display=nRun?'':'none';
   { const pp=cur(); if(pp) $('strip').setAttribute('style', gradVars(pp.name)); }
-  const pct = n? Math.round(c.ok/n*100):0;
+  const nCan = entries.filter(e=>isCancel(e.status)).length;
+  const pct = n? Math.round((c.ok+nCan)/n*100):0;
   countTo($('sPct'),pct,'%'); $('sRingV').setAttribute('stroke-dasharray', `${pct} 100`);
   const unit = V ? (hasScenes(entries)?'scene':'episod') : BO ? 'acara' : 'fail';
   $('sPctSub').textContent = `${c.ok} daripada ${n} ${unit} ${V?'done':'submit'}`;
+  $('sPctCan').textContent = nCan ? `${nCan} dibatalkan` : ''; $('sPctCan').hidden = !nCan;
   const share = x => `${n?Math.round(x/n*100):0}%`;
   const ndays=Object.keys(dayMap()).length;
   $('sTotalP').textContent = V ? (hasScenes(entries)?`${epCount(entries)} episod`:'Semua episod') : `${ndays} hari ${BO?'acara':'penggambaran'}`;
   $('sOkP').textContent = share(c.ok); $('sRunP').textContent = share(V?c.run+c.sent:c.run); $('sRevP').textContent = share(c.rev+c.idle);
-  $('sBar').innerHTML = n? ['ok','sent','run','rev'].map(k=>`<i class="${k}" style="width:${(c[k]||0)/n*100}%"></i>`).join(''):'';
+  const cb={...c, can:nCan, rev:Math.max(0,(c.rev||0)-(V?nCan:0))};
+  $('sBar').innerHTML = n? ['ok','can','sent','run','rev'].map(k=>`<i class="${k}" style="width:${(cb[k]||0)/n*100}%"></i>`).join(''):'';
   const p=cur();
   const FOLD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>';
   $('sMaster').innerHTML = p.master ? `<a class="mlink" href="${esc(p.master)}" target="_blank" rel="noopener">${FOLD}<span>Master folder</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>` : (canWrite&&!V?`<a class="mlink add" href="#" data-act="editproj">${FOLD}<span>Letak link master folder</span></a>`:'');
@@ -3653,7 +3722,7 @@ function masaFmt(t){
   const [a,b]=s.split('-');
   const P=x=>{ const m=x&&x.match(/^(\d{1,2})(?:[.:](\d{2}))?(am|pm|pg|ptg|mlm|tgh)?$/); if(!m) return null; return {h:+m[1], mi:m[2]||'00', sf:m[3]?(/am|pg/.test(m[3])?'am':'pm'):null}; };
   const A=P(a), B=b?P(b):null; if(!A || (b && !B)) return raw.replace(/\s*[–—]\s*/g,' - ');
-  if(B){ if(!B.sf) B.sf=A.sf||(B.h>=7&&B.h<12?'am':'pm'); if(!A.sf){ A.sf=B.sf; if(B.sf==='pm' && A.h!==12 && B.h!==12 && A.h>B.h) A.sf='am'; } }
+  if(B){ if(!B.sf) B.sf=A.sf||(B.h>=7&&B.h<12?'am':'pm'); if(!A.sf){ A.sf=B.sf; if(B.sf==='pm' && A.h!==12 && (B.h===12 || A.h>B.h)) A.sf='am'; } }
   const f=x=>`${x.h}.${x.mi}${x.sf||''}`;
   return B ? `${f(A)} - ${f(B)}` : f(A);
 }
@@ -3988,7 +4057,7 @@ function timeInfo(t){
   const A=P(a), B=b?P(b):null;
   if(!A) return {label, start:null};
   let sf=A.sf;
-  if(!sf && B && B.sf){ sf=B.sf; if(B.sf==='pm' && A.h!==12 && B.h!==12 && A.h>B.h) sf='am'; }
+  if(!sf && B && B.sf){ sf=B.sf; if(B.sf==='pm' && A.h!==12 && (B.h===12 || A.h>B.h)) sf='am'; }
   const h = sf ? (A.h%12)+(sf==='pm'?12:0) : A.h;
   return {label, start:h*60+A.mi};
 }
@@ -4294,8 +4363,8 @@ function waMemoText(list){
 function waTasksText(p, list, opt){
   const en=EN_(), V=isVid(p), BO=isBoth(p);
   const title=e=>V?[e.item,e.scene].filter(Boolean).join(' · '):e.name;
-  const n=entries.length, ok=entries.filter(e=>sClass(e.status)==='ok').length, pct=n?Math.round(ok/n*100):0;
-  const head=[`*${p.name}*`, en?`Progress: ${ok}/${n} ${V?'done':'submitted'} (${pct}%)`:`Progres: ${ok}/${n} ${V?'done':'submit'} (${pct}%)`];
+  const n=entries.length, ok=entries.filter(e=>sClass(e.status)==='ok').length, cn=entries.filter(e=>isCancel(e.status)).length, pct=n?Math.round((ok+cn)/n*100):0;
+  const head=[`*${p.name}*`, en?`Progress: ${ok}/${n} ${V?'done':'submitted'} (${pct}%)${cn?` · ${cn} cancelled`:''}`:`Progres: ${ok}/${n} ${V?'done':'submit'} (${pct}%)${cn?` · ${cn} batal`:''}`];
   const intro = opt.only==='sel' ? (en?`Tasks for your attention (${list.length}):`:`Tugasan untuk tindakan (${list.length}):`)
     : opt.only==='pending' ? (en?`Pending tasks (${list.length}):`:`Tugasan belum siap (${list.length}):`) : (en?`All tasks (${list.length}):`:`Semua tugasan (${list.length}):`);
   const line=(e,i)=>{ const bits=[`${i+1}. *${title(e)}*`];
@@ -5224,53 +5293,68 @@ $('subTabs').onclick=e=>{ const b=e.target.closest('[data-sub]'); if(b) setSub(b
 $('uSignIn').onclick=()=>{ toggleUser(false); window.ESC?.signIn?.(); };
 $('uSignOut').onclick=()=>{ toggleUser(false); window.ESC?.signOut?.(); };
 $('uAdmins').onclick=()=>{ toggleUser(false); openAdmins(); };
-const ROLE_LBL={admin:'Admin', member:'Project Member'};
+const ROLE_LBL={super:'Super Admin', admin:'Admin', member:'Project Member'};
+const ROLE_PILL={super:'s-ok', admin:'s-run', member:'s-idle'};
+function projLatest(p){ // most recent event/file date in the project, for ordering
+  const l=allEnt[p.id]||[]; let d=''; l.forEach(e=>{ if(e.date && e.date>d) d=e.date; });
+  return d || (p.createdAt?new Date(p.createdAt).toISOString().slice(0,10):'');
+}
 async function openAdmins(){
   if(!isAdmin || !window.ESC?.listMembers) return;
   let list=[];
   openModal('Urus akses', `<div class="hint">Memuatkan…</div>`, `<button class="btn ghost" data-act="close">Tutup</button>`, true);
   try{
+    loadAll();
     list=await window.ESC.listMembers();
-    // carry over emails from the old single-tier admin list as Admins with no project yet
     const old=(await window.ESC.legacyAdmins()).filter(e=>e && e!==OWNER_EMAIL && !list.some(m=>m.id===e));
     for(const e of old){ await window.ESC.saveMember(e,{role:'admin',projects:[]}); list.push({id:e,email:e,role:'admin',projects:[]}); }
   }catch(err){ $('mBody').innerHTML=`<div class="err">${esc(writeErr(err))}</div>`; return; }
-  let edit=null; // {email, role, projects:Set, isNew}
+  const iAmOwner = !!window.ESC?.isOwner;
+  const canManage = m => m.role!=='super' || iAmOwner;   // only the owner may edit or remove another Super Admin
+  let edit=null;
   const pname=id=>projects.find(p=>p.id===id)?.name||'(projek dipadam)';
-  const projAll=projects.slice().sort((a,b)=>(!!a.archived-!!b.archived)||String(a.name).localeCompare(String(b.name)));
+  const projAll=()=>projects.slice().sort((a,b)=>(!!a.archived-!!b.archived) || projLatest(b).localeCompare(projLatest(a)) || String(a.name).localeCompare(String(b.name)));
+  const order={super:0,admin:1,member:2};
   const draw=()=>{
     $('mBody').innerHTML=`
-      <p style="margin:0">Tiga tahap akses. <strong>Super Admin</strong>: kawalan penuh. <strong>Admin</strong>: hanya projek yang dipilih, boleh tambah &amp; buang acara, edit team dan download report. <strong>Project Member</strong>: hanya lihat projek yang dipilih.</p>
+      <div class="acc-legend">
+        <div><span class="pill s-ok">Super Admin</span><p>Kawalan penuh: semua projek, jadual, Kewangan dan Pitch. Boleh tambah orang lain.</p></div>
+        <div><span class="pill s-run">Admin</span><p>Hanya projek yang dipilih. Boleh tambah &amp; buang acara, edit team dan download report.</p></div>
+        <div><span class="pill s-idle">Project Member</span><p>Hanya lihat projek yang dipilih. Tidak boleh ubah apa-apa.</p></div>
+      </div>
       <div>
-        <div class="mem-row"><span class="em" translate="no">${esc(OWNER_EMAIL)}<small>Semua projek &amp; Kewangan</small></span><span class="pill s-ok">Super Admin</span><span></span></div>
-        ${list.sort((a,b)=>(a.role===b.role?0:a.role==='admin'?-1:1)||a.id.localeCompare(b.id)).map(m=>`<div class="mem-row"><span class="em" translate="no">${esc(m.id)}<small>${(m.projects||[]).length?esc((m.projects||[]).map(pname).join(', ')):'Belum ada projek'}</small></span><span class="pill ${m.role==='admin'?'s-run':'s-idle'}">${ROLE_LBL[m.role]||'Project Member'}</span><span style="display:flex;gap:6px"><button class="btn sm" data-mem-ed="${esc(m.id)}">Edit</button><button class="btn sm danger" data-mem-del="${esc(m.id)}">Buang</button></span></div>`).join('')}
+        <div class="mem-row"><span class="em"><span translate="no">${esc(OWNER_EMAIL)}</span><small>Pemilik · kuasa veto, tidak boleh dibuang</small></span><span class="pill s-ok">Super Admin</span><span class="lock" title="Pemilik">🔒</span></div>
+        ${list.slice().sort((a,b)=>(order[a.role]??3)-(order[b.role]??3)||a.id.localeCompare(b.id)).map(m=>`<div class="mem-row"><span class="em"><span translate="no">${esc(m.id)}</span>${m.role==='super'?'<small>Semua projek &amp; Kewangan</small>':(m.projects||[]).length?`<small translate="no">${esc((m.projects||[]).map(pname).join(', '))}</small>`:'<small>Belum ada projek</small>'}</span><span class="pill ${ROLE_PILL[m.role]||'s-idle'}">${ROLE_LBL[m.role]||'Project Member'}</span><span style="display:flex;gap:6px">${canManage(m)?`<button class="btn sm" data-mem-ed="${esc(m.id)}">Edit</button><button class="btn sm danger" data-mem-del="${esc(m.id)}">Buang</button>`:'<span class="lock" title="Hanya pemilik boleh ubah Super Admin">🔒</span>'}</span></div>`).join('')}
       </div>
       ${edit?`<div class="f" style="margin-top:6px"><label for="memEm">Email (akaun Google)</label><input id="memEm" type="email" value="${esc(edit.email)}" ${edit.isNew?'':'disabled'} placeholder="nama@gmail.com" autocomplete="off" translate="no"></div>
-        <div class="f"><label>Peranan</label><div class="seg" id="memRole"><button type="button" data-v="admin" aria-pressed="${edit.role==='admin'}">Admin</button><button type="button" data-v="member" aria-pressed="${edit.role!=='admin'}">Project Member</button></div></div>
-        <div class="f"><label>Projek &amp; jadual yang boleh diakses (${edit.projects.size})</label><div class="mem-pj">${projAll.map(p=>`<label><input type="checkbox" data-mem-pj="${esc(p.id)}" ${edit.projects.has(p.id)?'checked':''}><span translate="no">${esc(p.name||'Tanpa nama')}${p.archived?' · arkib':''}</span></label>`).join('')||'<span class="hint">Belum ada projek.</span>'}</div></div>`
+        <div class="f"><label>Peranan</label><div class="seg full" id="memRole"><button type="button" data-v="super" aria-pressed="${edit.role==='super'}">Super Admin</button><button type="button" data-v="admin" aria-pressed="${edit.role==='admin'}">Admin</button><button type="button" data-v="member" aria-pressed="${edit.role==='member'}">Project Member</button></div></div>
+        <div class="f" id="memPjF" ${edit.role==='super'?'hidden':''}><label id="memPjL">Projek &amp; jadual yang boleh diakses (${edit.projects.size})</label><div class="mem-pj">${projAll().map(p=>{ const d=projLatest(p); return `<label><input type="checkbox" data-mem-pj="${esc(p.id)}" ${edit.projects.has(p.id)?'checked':''}><span class="nm" translate="no">${esc(p.name||'Tanpa nama')}</span><span class="meta">${esc(typeLabel(p))}${d?' · '+esc(fmtDate(d)):''}${p.archived?' · '+tr('Arkib'):''}</span></label>`; }).join('')||'<span class="hint">Belum ada projek.</span>'}</div></div>
+        <div class="hint" id="memSuperHint" ${edit.role==='super'?'':'hidden'}>Super Admin boleh akses semua projek dan Kewangan. Hanya pemilik boleh buang Super Admin.</div>`
       :`<button class="btn" id="memNew" style="margin-top:6px">${MI.plus||''}Tambah orang</button>`}
       <div class="err" id="admErr"></div>`;
     $('mFoot').innerHTML = edit ? `<button class="btn ghost" id="memCancel">Batal</button><button class="btn primary" id="memSave">Simpan</button>` : `<button class="btn ghost" data-act="close">Tutup</button>`;
     if($('memNew')) $('memNew').onclick=()=>{ edit={email:'',role:'member',projects:new Set(),isNew:true}; draw(); $('memEm').focus(); };
     if($('memCancel')) $('memCancel').onclick=()=>{ edit=null; draw(); };
-    if($('memRole')) $('memRole').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; edit.role=b.dataset.v; $('memRole').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); };
+    if($('memRole')) $('memRole').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; edit.role=b.dataset.v; $('memRole').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); $('memPjF').hidden=edit.role==='super'; $('memSuperHint').hidden=edit.role!=='super'; };
     if($('memEm')) $('memEm').oninput=e=>{ edit.email=e.target.value; };
-    $('mBody').querySelectorAll('[data-mem-pj]').forEach(c=>c.onchange=()=>{ c.checked?edit.projects.add(c.dataset.memPj):edit.projects.delete(c.dataset.memPj); const l=$('mBody').querySelector('.mem-pj')?.previousElementSibling; if(l) l.textContent=`${tr('Projek & jadual yang boleh diakses')} (${edit.projects.size})`; });
+    $('mBody').querySelectorAll('[data-mem-pj]').forEach(c=>c.onchange=()=>{ c.checked?edit.projects.add(c.dataset.memPj):edit.projects.delete(c.dataset.memPj); $('memPjL').textContent=`${tr('Projek & jadual yang boleh diakses')} (${edit.projects.size})`; });
     if($('memSave')) $('memSave').onclick=async()=>{
       const em=String(edit.email||'').trim().toLowerCase();
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ $('admErr').textContent='Masukkan email yang sah.'; return; }
-      if(em===OWNER_EMAIL){ $('admErr').textContent='Email ini sudah Super Admin.'; return; }
+      if(em===OWNER_EMAIL){ $('admErr').textContent='Email ini pemilik (Super Admin kekal).'; return; }
       if(edit.isNew && list.some(m=>m.id===em)){ $('admErr').textContent='Email ini sudah ada dalam senarai. Tekan Edit pada baris tersebut.'; return; }
       $('memSave').disabled=true;
-      try{ await window.ESC.saveMember(em,{role:edit.role,projects:[...edit.projects]}); const m={id:em,email:em,role:edit.role,projects:[...edit.projects]}; list=list.filter(x=>x.id!==em).concat(m); edit=null; draw(); toast('Akses disimpan'); }
+      const projs=edit.role==='super'?[]:[...edit.projects];
+      try{ await window.ESC.saveMember(em,{role:edit.role,projects:projs}); const m={id:em,email:em,role:edit.role,projects:projs}; list=list.filter(x=>x.id!==em).concat(m); edit=null; draw(); toast('Akses disimpan'); }
       catch(err){ $('memSave').disabled=false; $('admErr').textContent='Tidak dapat disimpan ('+(err?.code||err?.message||'ralat')+').'; }
     };
   };
   $('mBody').onclick=async e=>{
-    const ed=e.target.closest('[data-mem-ed]'); if(ed){ const m=list.find(x=>x.id===ed.dataset.memEd); edit={email:m.id, role:m.role==='admin'?'admin':'member', projects:new Set(m.projects||[]), isNew:false}; draw(); return; }
+    const ed=e.target.closest('[data-mem-ed]'); if(ed){ const m=list.find(x=>x.id===ed.dataset.memEd); if(!canManage(m)) return; edit={email:m.id, role:m.role==='super'?'super':m.role==='admin'?'admin':'member', projects:new Set(m.projects||[]), isNew:false}; draw(); return; }
     const del=e.target.closest('[data-mem-del]'); if(del){
+      const m=list.find(x=>x.id===del.dataset.memDel); if(!m || !canManage(m)) return;
       if(!del.dataset.armed){ del.dataset.armed='1'; del.textContent=tr('Pasti?'); del.classList.add('solid'); return; }
-      del.disabled=true; try{ await window.ESC.delMember(del.dataset.memDel); list=list.filter(x=>x.id!==del.dataset.memDel); draw(); toast('Akses dibuang'); }catch(err){ del.disabled=false; $('admErr').textContent=writeErr(err); } }
+      del.disabled=true; try{ await window.ESC.delMember(m.id); list=list.filter(x=>x.id!==m.id); draw(); toast('Akses dibuang'); }catch(err){ del.disabled=false; $('admErr').textContent=writeErr(err); } }
   };
   draw();
 }
