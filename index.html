@@ -988,7 +988,7 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
 
 <div class="finEd" id="finEd" hidden role="dialog" aria-modal="true" aria-labelledby="feTitle">
   <div class="fe-top"><button class="iconbtn" id="feClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="feTitle">Dokumen</h2>
-    <button class="btn fe-tog" id="feTogglePrev">Pratonton</button><button class="btn ghost" id="feCancel">Batal</button><button class="btn" id="fePrint"><span class="hide-sm">Simpan &amp; </span>Cetak</button><button class="btn primary" id="feSave">Simpan</button></div>
+    <button class="btn fe-tog" id="feTogglePrev">Pratonton</button><button class="btn ghost" id="feCancel">Batal</button><button class="btn" id="fePrint"><span class="hide-sm">Simpan &amp; </span>Cetak</button><button class="btn" id="fePdf"><span class="hide-sm">Simpan &amp; </span>PDF</button><button class="btn primary" id="feSave">Simpan</button></div>
   <div class="fe-main"><div class="fe-form" id="feForm"></div><div class="fe-prevwrap" id="fePrevWrap"><div class="fe-prev" id="fePrev"></div></div></div>
 </div>
 <div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1528,7 +1528,7 @@ const EN = {
   'ESC/RCPT/02/SEPT/2026 (kiraan ikut bulan)':'ESC/RCPT/02/SEPT/2026 (numbered by month)', 'INV-2026-001 (kiraan ikut tahun)':'INV-2026-001 (numbered by year)', 'Jadual dari PDF':'Schedule from PDF', 'Resit rasmi':'Official receipt',
   'beserta':'with', 'komen / catatan':'comments / notes', 'setiap item, dalam format PDF untuk diberi kepada editor.':'for each item, as a PDF to hand to your editors.', 'notes dan production feedback':'notes and production feedback',
   'Catatan':'Notes', 'Amaun Masuk':'Amount In', 'Amaun Keluar':'Amount Out', 'Waktu':'Time', 'Kewangan belum boleh dibaca':'Finance cannot be read yet',
-  'Dokumen dipadam':'Document deleted', 'Gunakan email yang telah anda daftar untuk tugasan bersama escMedia.':'Use the email you registered for your work with escMedia.', 'Satu tempat untuk urus projek, jadual pengambaran dan output team escMedia. Log masuk dengan akaun Google yang telah didaftarkan.':'One place to manage escMedia projects, shooting schedules and team outputs. Sign in with your registered Google account.', 'Akses diperlukan':'Access required', 'Kawalan penuh: semua projek, jadual, Kewangan dan Pitch. Boleh tambah orang lain.':'Full control: all projects, schedules, Finance and Pitch. Can add other people.', 'Hanya projek yang dipilih. Boleh tambah & buang acara, edit team dan download report.':'Assigned projects only. Can add & remove events, edit the team and download reports.', 'Hanya lihat projek yang dipilih. Tidak boleh ubah apa-apa.':'View assigned projects only. Cannot change anything.', 'Pemilik · kuasa veto, tidak boleh dibuang':'Owner · veto power, cannot be removed', 'Hanya pemilik boleh ubah Super Admin':'Only the owner can change a Super Admin', 'Super Admin boleh akses semua projek dan Kewangan. Hanya pemilik boleh buang Super Admin.':'Super Admins can access all projects and Finance. Only the owner can remove a Super Admin.', 'Email ini pemilik (Super Admin kekal).':'This is the owner\'s email (permanent Super Admin).', 'Pemilik':'Owner', 'Dibatalkan':'Cancelled', '{0} dibatalkan':'{0} cancelled', '· {0} dibatalkan':'· {0} cancelled', 'Mod Edit · Super Admin':'Edit Mode · Super Admin', 'Mod Lihat · Super Admin':'View Mode · Super Admin', 'Urus akses':'Manage access', 'Akses':'Access', 'Memuatkan…':'Loading…', 'Semua projek & Kewangan':'All projects & Finance', 'Belum ada projek':'No projects yet', 'Tambah orang':'Add person', 'Email (akaun Google)':'Email (Google account)', 'Peranan':'Role', 'Projek & jadual yang boleh diakses ({0})':'Projects & schedules they can access ({0})', 'Projek & jadual yang boleh diakses':'Projects & schedules they can access', 'Email ini sudah Super Admin.':'This email is already the Super Admin.', 'Email ini sudah ada dalam senarai. Tekan Edit pada baris tersebut.':'This email is already listed. Press Edit on that row.', 'Akses disimpan':'Access saved', 'Akses dibuang':'Access removed', 'Pasti?':'Sure?', 'Edit team':'Edit team', 'Senarai team projek ini':'This project\'s team list', 'Team disimpan':'Team saved', 'Admin · projek terpilih':'Admin · assigned projects', 'Project Member · lihat sahaja':'Project Member · view only', 'Tiada akses':'No access', 'Tetamu':'Guest',
+  'Dokumen dipadam':'Document deleted', 'Simpan terus sebagai fail PDF':'Save directly as a PDF file', 'Pratonton A4 dan cetak':'A4 preview and print', 'Cetak':'Print', 'PDF disimpan':'PDF saved', 'Tidak dapat menyediakan PDF. Cuba "Cetak" dan pilih Save as PDF.':'Could not prepare the PDF. Try "Print" and choose Save as PDF.', 'Gunakan email yang telah anda daftar untuk tugasan bersama escMedia.':'Use the email you registered for your work with escMedia.', 'Satu tempat untuk urus projek, jadual pengambaran dan output team escMedia. Log masuk dengan akaun Google yang telah didaftarkan.':'One place to manage escMedia projects, shooting schedules and team outputs. Sign in with your registered Google account.', 'Akses diperlukan':'Access required', 'Kawalan penuh: semua projek, jadual, Kewangan dan Pitch. Boleh tambah orang lain.':'Full control: all projects, schedules, Finance and Pitch. Can add other people.', 'Hanya projek yang dipilih. Boleh tambah & buang acara, edit team dan download report.':'Assigned projects only. Can add & remove events, edit the team and download reports.', 'Hanya lihat projek yang dipilih. Tidak boleh ubah apa-apa.':'View assigned projects only. Cannot change anything.', 'Pemilik · kuasa veto, tidak boleh dibuang':'Owner · veto power, cannot be removed', 'Hanya pemilik boleh ubah Super Admin':'Only the owner can change a Super Admin', 'Super Admin boleh akses semua projek dan Kewangan. Hanya pemilik boleh buang Super Admin.':'Super Admins can access all projects and Finance. Only the owner can remove a Super Admin.', 'Email ini pemilik (Super Admin kekal).':'This is the owner\'s email (permanent Super Admin).', 'Pemilik':'Owner', 'Dibatalkan':'Cancelled', '{0} dibatalkan':'{0} cancelled', '· {0} dibatalkan':'· {0} cancelled', 'Mod Edit · Super Admin':'Edit Mode · Super Admin', 'Mod Lihat · Super Admin':'View Mode · Super Admin', 'Urus akses':'Manage access', 'Akses':'Access', 'Memuatkan…':'Loading…', 'Semua projek & Kewangan':'All projects & Finance', 'Belum ada projek':'No projects yet', 'Tambah orang':'Add person', 'Email (akaun Google)':'Email (Google account)', 'Peranan':'Role', 'Projek & jadual yang boleh diakses ({0})':'Projects & schedules they can access ({0})', 'Projek & jadual yang boleh diakses':'Projects & schedules they can access', 'Email ini sudah Super Admin.':'This email is already the Super Admin.', 'Email ini sudah ada dalam senarai. Tekan Edit pada baris tersebut.':'This email is already listed. Press Edit on that row.', 'Akses disimpan':'Access saved', 'Akses dibuang':'Access removed', 'Pasti?':'Sure?', 'Edit team':'Edit team', 'Senarai team projek ini':'This project\'s team list', 'Team disimpan':'Team saved', 'Admin · projek terpilih':'Admin · assigned projects', 'Project Member · lihat sahaja':'Project Member · view only', 'Tiada akses':'No access', 'Tetamu':'Guest',
   'Tiga tahap akses.':'Three access levels.', ': kawalan penuh.':': full control.', ': hanya projek yang dipilih, boleh tambah & buang acara, edit team dan download report.':': assigned projects only; can add & remove events, edit the team and download reports.', ': hanya lihat projek yang dipilih.':': view assigned projects only.',
   'Log masuk untuk teruskan':'Sign in to continue', 'Rekod Kerja escMedia hanya untuk team dan client yang diberi akses. Log masuk dengan akaun Google anda.':'escMedia Work Record is only for team members and clients who have been given access. Sign in with your Google account.', 'Log masuk dengan Google':'Sign in with Google', 'Akaun ini belum diberi akses':'This account has no access yet', 'Anda log masuk sebagai':'You are signed in as', '. Minta Super Admin tambah email ini dan pilih projek yang anda boleh lihat.':'. Ask the Super Admin to add this email and choose the projects you can see.', 'Cuba lagi':'Try again', 'Log keluar':'Sign out', 'Akses belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Access could not be checked yet (weak connection). Refresh the page to try again.', 'Akses admin belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Admin access could not be checked yet (weak connection). Refresh the page to try again.', 'Report Jadual':'Schedule Report', 'PDF atau Word, format jadual JWP':'PDF or Word, JWP schedule format', 'Jadual pengambaran':'The shooting schedule of', 'dengan team cover dan status setiap acara, dalam format yang sama seperti jadual JWP.':'with team cover and status for each event, in the same format as the JWP schedule.', 'Tajuk report':'Report title', 'Format':'Format', 'Masukkan acara dibatalkan ({0})':'Include cancelled events ({0})', '{0} acara akan dimasukkan ke dalam report.':a=>`${a[0]} ${pl(a[0],'event','events')} will be included in the report.`, 'Report Word disimpan':'Word report saved', 'Menyediakan…':'Preparing…', 'Tidak dapat menyediakan report ({0})':'Could not prepare the report ({0})', 'Gunakan "Save as PDF" dalam tetingkap cetak untuk simpan report.':'Use "Save as PDF" in the print window to save the report.', 'Tidak dapat menyediakan PDF ({0})':'Could not prepare the PDF ({0})', 'Kewangan':'Finance', 'Rekod Kerja':'Work Record', 'Penyata akaun sedia untuk cetak':'Print-ready account statement', 'Sheet Receive & Spent (.xlsx)':'Receive & Spent sheet (.xlsx)', 'PDF akaun disimpan':'Account PDF saved', 'Tidak dapat memuatkan PDF. Cuba lagi.':'Could not load PDF. Please try again.', 'Jana Resit ({0})':a=>`Generate Receipts (${a[0]})`, '{0} resit dijana':a=>`${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Transaksi disimpan · resit dijana':'Transaction saved · receipt generated', ' · {0} resit dijana':a=>` · ${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Resit {0} dijana untuk {1}':'Receipt {0} generated for {1}',
   'Cetak / Simpan PDF':'Print / Save PDF',
@@ -4650,8 +4650,10 @@ const DOC_CSS = `
 .doc.dq .dq-ft{margin:6mm 0 0;text-align:center;font-size:9pt;color:#444}
 .doc .dx-ft{margin:6mm 0 0;text-align:center;font-size:9pt;color:#444}`;
 const docCss = () => DOC_CSS.replace('${ACC}', CO().accent||'#CCCCCC');
-function printDoc(d){
-  const fr=document.createElement('iframe'); fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(fr);
+function printDoc(d, download){
+  const fr=document.createElement('iframe');
+  fr.style.cssText = download ? 'position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;visibility:hidden' : 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(fr);
   const w=fr.contentWindow, docu=w.document, slip=d.type==='rcpt'||d.type==='pv';
   const title=`${esc(d.no||'Dokumen')}${d.client?.name?' - '+esc(d.client.name):''}`;
   const base=`<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><style>@page{size:A4;margin:0}html,body{margin:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}${docCss()}`;
@@ -4665,9 +4667,37 @@ function printDoc(d){
     : `.doc{min-height:296mm!important;page-break-after:avoid}`;
   docu.open(); docu.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>${base}${css}</style></head><body>${body}</body></html>`); docu.close();
   const fit=()=>{ if(!slip) return; const mm=docu.createElement('div'); mm.style.cssText='position:absolute;width:100mm;height:0'; docu.body.appendChild(mm); const px=mm.offsetWidth/100; mm.remove();
-    docu.querySelectorAll('.fit').forEach(f=>{ const dc=f.querySelector('.doc'); f.style.zoom=1; const k=Math.min((200*px)/dc.offsetWidth, (92*px)/dc.offsetHeight, 1); f.style.zoom=k; }); };
+    docu.querySelectorAll('.fit').forEach(f=>{ const dc=f.querySelector('.doc'); f.style.zoom=1; f.style.transform='none'; const k=Math.min((200*px)/dc.offsetWidth, (92*px)/dc.offsetHeight, 1);
+      if(download){ f.style.transform=`scale(${k})`; f.style.transformOrigin='center center'; } else f.style.zoom=k; }); };
   const go=()=>{ try{ fit(); w.focus(); w.print(); }catch(e){ toast('Tidak dapat membuka cetakan.'); } setTimeout(()=>fr.remove(), 60000); };
-  (docu.fonts?.ready||Promise.resolve()).then(()=>setTimeout(go, 250));
+  const ready=(docu.fonts?.ready||Promise.resolve()).then(()=>new Promise(r=>setTimeout(r, 250)));
+  if(!download){ ready.then(go); return; }
+  // Direct PDF download: draw the same A4 page(s) to an image and save as a PDF file
+  return (async()=>{
+    try{
+      const [JsPDF] = await Promise.all([loadJsPdf(), ready, loadIframeH2C(w)]);
+      fit();
+      const pdf=new JsPDF({orientation:'portrait', unit:'mm', format:'a4'});
+      const target = slip ? docu.querySelector('.sheet') : docu.querySelector('.doc');
+      const cv = await w.html2canvas(target, {scale:2, backgroundColor:'#ffffff', useCORS:true, logging:false, windowWidth:794});
+      const pageHpx = Math.round(cv.width * 297/210);
+      for(let y=0, i=0; y < cv.height - 4; y += pageHpx, i++){
+        const h=Math.min(pageHpx, cv.height-y), c=document.createElement('canvas'); c.width=cv.width; c.height=h;
+        const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,h); g.drawImage(cv, 0, y, cv.width, h, 0, 0, cv.width, h);
+        if(i) pdf.addPage();
+        pdf.addImage(c.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, h*210/cv.width);
+      }
+      const name=`${String(d.no||'Dokumen').replace(/[\\/]+/g,'-')}${d.client?.name?' - '+d.client.name:''}.pdf`;
+      await saveFile(safeName(name.replace(/\.pdf$/,''))+'.pdf', pdf.output('blob'), 'PDF disimpan');
+    }catch(err){ console.error(err); toast('Tidak dapat menyediakan PDF. Cuba "Cetak" dan pilih Save as PDF.'); }
+    finally{ fr.remove(); }
+  })();
+}
+function loadIframeH2C(w){
+  if(w.html2canvas) return Promise.resolve();
+  const urls=['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'];
+  const add=u=>new Promise((res,rej)=>{ const s=w.document.createElement('script'); s.src=u; const t=setTimeout(()=>rej(new Error('timeout')),15000); s.onload=()=>{ clearTimeout(t); res(); }; s.onerror=()=>{ clearTimeout(t); s.remove(); rej(new Error('load '+u)); }; w.document.head.appendChild(s); });
+  return urls.reduce((pr,u)=>pr.catch(()=>add(u)), Promise.reject()).then(()=>{ if(!w.html2canvas) throw new Error('html2canvas not ready'); });
 }
 /* ---------- data ---------- */
 function finInit(){
@@ -4868,6 +4898,7 @@ function openDocEditor(seed){
   };
   $('feSave').onclick=async()=>{ $('feSave').disabled=true; const r=await save(); $('feSave').disabled=false; if(r){ closeDocEditor(); if(finTab!==T&&finTab!=='dash') setFinTab(T); } };
   $('fePrint').onclick=async()=>{ const r=await save(); if(r){ closeDocEditor(); printDoc(r); } };
+  $('fePdf').onclick=async()=>{ const r=await save(); if(r){ closeDocEditor(); printDoc(r, true); } };
   ed.hidden=false; document.body.classList.add('noscroll'); ed.classList.remove('show-prev');
   setTimeout(()=>{ (T==='pv'?$('pyName'):$('clName'))?.focus(); },50);
 }
@@ -4877,10 +4908,11 @@ addEventListener('resize',()=>{ if(!$('finEd').hidden) fitPrev(); });
 /* view-only document modal */
 function openDocView(d, sample){
   openModal(`${FT[d.type].bm} ${d.no||''}`, `<div class="dview"><div class="dview-in" id="dvIn"><style>${docCss()}</style>${docHTML(d)}</div></div>`,
-    `<button class="btn ghost" data-act="close">Tutup</button>${sample?'':`<button class="btn" id="dvEdit">Edit</button>`}<button class="btn primary" id="dvPrint">Cetak / Simpan PDF</button>`, true);
+    `<button class="btn ghost" data-act="close">Tutup</button>${sample?'':`<button class="btn" id="dvEdit">Edit</button>`}<button class="btn" id="dvPrint">Cetak</button><button class="btn primary" id="dvPdf">Download PDF</button>`, true);
   const fit=()=>{ const w=$('mBody').querySelector('.dview'), doc=$('dvIn')?.querySelector('.doc'); if(!w||!doc) return; const k=Math.min(1,(w.clientWidth)/doc.offsetWidth); $('dvIn').style.transform=`scale(${k})`; w.style.height=(doc.offsetHeight*k)+'px'; };
   requestAnimationFrame(fit);
   $('dvPrint').onclick=()=>printDoc(d);
+  $('dvPdf').onclick=async()=>{ const b=$('dvPdf'); b.disabled=true; b.textContent=tr('Menyediakan…'); await printDoc(d, true); if($('dvPdf')){ b.disabled=false; b.textContent=tr('Download PDF'); } };
   if(!sample) $('dvEdit').onclick=()=>{ closeModal(); openDocEditor(d); };
 }
 /* payments */
@@ -4917,7 +4949,7 @@ function waDoc(d){
   return L.filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 function finMenu(btn, d){
-  const items=[{icon:'gear', label:'Lihat / Cetak', desc:'Pratonton A4, simpan sebagai PDF', run:()=>openDocView(d)}, {icon:'gear', label:'Edit', desc:'Ubah butiran dokumen', run:()=>openDocEditor(d)}];
+  const items=[{icon:'pdf', label:'Download PDF', desc:'Simpan terus sebagai fail PDF', run:()=>printDoc(d, true)}, {icon:'gear', label:'Lihat / Cetak', desc:'Pratonton A4 dan cetak', run:()=>openDocView(d)}, {icon:'gear', label:'Edit', desc:'Ubah butiran dokumen', run:()=>openDocEditor(d)}];
   if(d.type==='quo') items.push({icon:'both', label:'Tukar ke Invois', desc:'Cipta invois dari sebut harga ini', run:()=>{ const {id,no,status,date,valid,due,payments,...rest}=d; openDocEditor({...rest, type:'inv', fromId:d.id, terms:finCo.terms_inv??rest.terms, status:'Draf'}); }});
   if(d.type==='inv') items.push({icon:'xls', label:'Rekod Bayaran', desc:`Baki ${fmtRM(docCalc(d).bal)} · boleh jana resit`, run:()=>openPayment(d)});
   if(d.type==='inv'){ const rc=finDocs.filter(x=>x.type==='rcpt'&&x.invId===d.id); if(rc.length) items.push({icon:'pdf', label:`Resit (${rc.length})`, desc:rc.map(x=>x.no).join(', '), run:()=>openDocView(rc[rc.length-1])}); }
@@ -5279,7 +5311,7 @@ $('finNew').onclick=()=>openMenu($('finNew'), [
   {icon:'up', label:'Baucar Bayaran', desc:'Payment voucher untuk bayaran keluar', run:()=>openDocEditor({type:'pv'})},
 ]);
 $('finBody').onclick=e=>{
-  const pvb=e.target.closest('[data-pvdl]'); if(pvb){ e.stopPropagation(); const d=finDocs.find(x=>x.id===pvb.dataset.pvdl); if(d) printDoc(d); return; }
+  const pvb=e.target.closest('[data-pvdl]'); if(pvb){ e.stopPropagation(); const d=finDocs.find(x=>x.id===pvb.dataset.pvdl); if(d) printDoc(d, true); return; }
   const tx=e.target.closest('[data-tx]'); if(tx && !e.target.closest('a')){ openTx(tx.dataset.tx); return; }
   const m=e.target.closest('[data-fmenu]'); if(m){ e.stopPropagation(); const d=finDocs.find(x=>x.id===m.dataset.fmenu); if(d) finMenu(m,d); return; }
   const ch=e.target.closest('[data-fst]'); if(ch){ finSt=ch.dataset.fst; renderFin(); return; }
