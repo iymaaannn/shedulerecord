@@ -324,6 +324,7 @@ body.pt-lock{overflow:hidden}
 .gas-steps li{margin-bottom:8px}.gas-steps .btn{margin-left:4px;vertical-align:middle;text-transform:none}
 .mono{font-family:ui-monospace,Menlo,monospace}
 @media (max-width:600px){.em-row{grid-template-columns:20px 1fr auto}.em-e{grid-column:2/4;grid-row:2}.crew-row{grid-template-columns:1fr 1fr}.crew-row .crew-n{grid-column:1/-1}}
+.gate-rej{display:flex;flex-direction:column;gap:4px;text-align:left;font-size:13px;line-height:1.5;padding:12px 14px;border-radius:12px;background:rgba(255,80,80,.14);border:1px solid rgba(255,90,90,.45);color:#ffd7d7;margin:0 0 14px}.gate-rej b{color:#fff}.gate-rej strong{color:#fff;overflow-wrap:anywhere}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111111"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rekod Kerja">
 </head><body>
 <title data-keep>escMedia Work Record</title>
@@ -1335,10 +1336,24 @@ window.ESC = { user:null, isAdmin:false, isOwner:false, fs:null, admins:[] };
     try{ return JSON.parse(localStorage.getItem('esc.mem.'+em)||'null'); }catch{ return null; }
   }
   const ready = new Promise(resolve => {
-    let first = true;
+    let first = true, waiting = false, waitT = null;
+    const ssGet = k => { try{ return sessionStorage.getItem(k); }catch{ return null; } };
+    const ssSet = (k,v) => { try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k,v); }catch{} };
     auth.onAuthStateChanged(async u => {
-      if(!first){ location.reload(); return; }
+      if(!first){
+        // Selepas log masuk: kadang-kadang Firebase lambat pulihkan sesi selepas reload. Tunggu sesi, jangan tunjuk halaman log masuk semula.
+        if(waiting && u){ waiting=false; clearTimeout(waitT); return proceed(u); }
+        if(waiting) return;
+        // Status log masuk berubah (log masuk / log keluar): beri masa sesi disimpan dahulu, kemudian muat semula.
+        setTimeout(()=>location.reload(), 600); return;
+      }
       first = false;
+      const sg = +ssGet('esc.signing') || 0;
+      if(!u && sg && Date.now()-sg < 120000){ waiting = true; waitT = setTimeout(()=>{ waiting=false; proceed(null); }, 6000); return; }
+      proceed(u);
+    });
+    async function proceed(u){
+      ssSet('esc.signing', null);
       ESC.user = u;
       const em = lower(u && u.email);
       ESC.isOwner = !!u && em === OWNER_EMAIL;
@@ -1346,9 +1361,11 @@ window.ESC = { user:null, isAdmin:false, isOwner:false, fs:null, admins:[] };
       else if(ESC.isOwner){ ESC.role='super'; ESC.projects=null; }
       else { const m = await memberDoc(em); ESC.role = !m ? 'none' : (m.role==='super' ? 'super' : m.role==='admin' ? 'admin' : 'member'); ESC.projects = (m && Array.isArray(m.projects)) ? m.projects : []; }
       ESC.isAdmin = ESC.role==='super';
+      // Email tiada dalam senarai akses: tolak terus (log keluar), tunjuk mesej di halaman log masuk.
+      if(u && ESC.role==='none' && !ESC.adminErr){ ssSet('esc.rejected', em); try{ await auth.signOut(); }catch{} return; }
       resolve();
       if(u && ESC.role==='none' && ESC.adminErr) setTimeout(()=>{ try{ toast('Akses belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.'); }catch{} }, 2500);
-    });
+    }
   });
   // In-app browsers (WhatsApp, Instagram, Facebook, Telegram, TikTok, LINE, Android WebView) block Google sign-in.
   const inApp = () => /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Telegram|TikTok|musical_ly|Snapchat|; wv\)/i.test(navigator.userAgent||'');
@@ -1372,7 +1389,9 @@ window.ESC = { user:null, isAdmin:false, isOwner:false, fs:null, admins:[] };
     prov.setCustomParameters({ prompt: 'select_account' });
     // Popup only: redirect sign-in silently fails on github.io in Safari/iPhone and browsers that block third-party storage
     // (you return from Google "signed in" but the app is not), so it is no longer used.
+    try{ sessionStorage.setItem('esc.signing', String(Date.now())); sessionStorage.removeItem('esc.rejected'); }catch{}
     return auth.signInWithPopup(prov).catch(e => {
+      try{ sessionStorage.removeItem('esc.signing'); }catch{}
       const c = e && e.code;
       if(c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return;
       if(c === 'auth/popup-blocked') return signHelp('Browser ini menyekat tetingkap pop-up log masuk Google. Benarkan pop-up untuk laman ini dan cuba lagi, atau buka dalam Chrome / Safari.');
@@ -1951,6 +1970,7 @@ const EN = {
   'Status dikemas kini: ':'Status updated: ', 'Rekod bayaran dahulu untuk tukar status ke ':'Record the payment first to change the status to ',
   'Untung/Rugi':'Profit/Loss', 'Bayaran Crew':'Crew Pay', 'Untung / Rugi':'Profit / Loss', 'Pendapatan, kos dan margin projek ini':'Revenue, costs and margin for this project', 'Link untuk client':'Client link', 'Link aktif · salin atau matikan':'Link active · copy or turn off', 'Paparan progress tanpa log masuk':'Progress view without sign-in', 'Sejarah':'History', 'Pasang app di telefon':'Install app on phone', 'Data':'Data',
   'Email & Peringatan':'Email & Reminders', 'Peranan crew':'Crew roles', 'Tetapkan peranan dan email setiap orang sekali. Bila acara dijadikan projek, team diisi ikut peranan ini. Email digunakan untuk hantar tugasan.':'Set each person’s role and email once. When an event becomes a project, the team is filled by role. The email is used to send assignments.',
+  'Akses ditolak':'Access denied',
   'Dokumen dipadam':'Document deleted', 'Simpan terus sebagai fail PDF':'Save directly as a PDF file', 'Pratonton A4 dan cetak':'A4 preview and print', 'Cetak':'Print', 'PDF disimpan':'PDF saved', 'Tidak dapat menyediakan PDF. Cuba "Cetak" dan pilih Save as PDF.':'Could not prepare the PDF. Try "Print" and choose Save as PDF.', 'Gunakan email yang telah anda daftar untuk tugasan bersama escMedia.':'Use the email you registered for your work with escMedia.', 'Satu tempat untuk urus projek, jadual pengambaran dan output team escMedia. Log masuk dengan akaun Google yang telah didaftarkan.':'One place to manage escMedia projects, shooting schedules and team outputs. Sign in with your registered Google account.', 'Akses diperlukan':'Access required', 'Kawalan penuh: semua projek, jadual, Kewangan dan Pitch. Boleh tambah orang lain.':'Full control: all projects, schedules, Finance and Pitch. Can add other people.', 'Hanya projek yang dipilih. Boleh tambah & buang acara, edit team dan download report.':'Assigned projects only. Can add & remove events, edit the team and download reports.', 'Hanya lihat projek yang dipilih. Tidak boleh ubah apa-apa.':'View assigned projects only. Cannot change anything.', 'Pemilik · kuasa veto, tidak boleh dibuang':'Owner · veto power, cannot be removed', 'Hanya pemilik boleh ubah Super Admin':'Only the owner can change a Super Admin', 'Super Admin boleh akses semua projek dan Kewangan. Hanya pemilik boleh buang Super Admin.':'Super Admins can access all projects and Finance. Only the owner can remove a Super Admin.', 'Email ini pemilik (Super Admin kekal).':'This is the owner\'s email (permanent Super Admin).', 'Pemilik':'Owner', 'Dibatalkan':'Cancelled', '{0} dibatalkan':'{0} cancelled', '· {0} dibatalkan':'· {0} cancelled', 'Mod Edit · Super Admin':'Edit Mode · Super Admin', 'Mod Lihat · Super Admin':'View Mode · Super Admin', 'Urus akses':'Manage access', 'Akses':'Access', 'Memuatkan…':'Loading…', 'Semua projek & Kewangan':'All projects & Finance', 'Belum ada projek':'No projects yet', 'Tambah orang':'Add person', 'Email (akaun Google)':'Email (Google account)', 'Peranan':'Role', 'Projek & jadual yang boleh diakses ({0})':'Projects & schedules they can access ({0})', 'Projek & jadual yang boleh diakses':'Projects & schedules they can access', 'Email ini sudah Super Admin.':'This email is already the Super Admin.', 'Email ini sudah ada dalam senarai. Tekan Edit pada baris tersebut.':'This email is already listed. Press Edit on that row.', 'Akses disimpan':'Access saved', 'Akses dibuang':'Access removed', 'Pasti?':'Sure?', 'Edit team':'Edit team', 'Senarai team projek ini':'This project\'s team list', 'Team disimpan':'Team saved', 'Admin · projek terpilih':'Admin · assigned projects', 'Project Member · lihat sahaja':'Project Member · view only', 'Tiada akses':'No access', 'Tetamu':'Guest',
   'Tiga tahap akses.':'Three access levels.', ': kawalan penuh.':': full control.', ': hanya projek yang dipilih, boleh tambah & buang acara, edit team dan download report.':': assigned projects only; can add & remove events, edit the team and download reports.', ': hanya lihat projek yang dipilih.':': view assigned projects only.',
   'Log masuk untuk teruskan':'Sign in to continue', 'Rekod Kerja escMedia hanya untuk team dan client yang diberi akses. Log masuk dengan akaun Google anda.':'escMedia Work Record is only for team members and clients who have been given access. Sign in with your Google account.', 'Log masuk dengan Google':'Sign in with Google', 'Akaun ini belum diberi akses':'This account has no access yet', 'Anda log masuk sebagai':'You are signed in as', '. Minta Super Admin tambah email ini dan pilih projek yang anda boleh lihat.':'. Ask the Super Admin to add this email and choose the projects you can see.', 'Cuba lagi':'Try again', 'Log keluar':'Sign out', 'Akses belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Access could not be checked yet (weak connection). Refresh the page to try again.', 'Akses admin belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Admin access could not be checked yet (weak connection). Refresh the page to try again.', 'Report Jadual':'Schedule Report', 'PDF atau Word, format jadual JWP':'PDF or Word, JWP schedule format', 'Jadual pengambaran':'The shooting schedule of', 'dengan team cover dan status setiap acara, dalam format yang sama seperti jadual JWP.':'with team cover and status for each event, in the same format as the JWP schedule.', 'Tajuk report':'Report title', 'Format':'Format', 'Masukkan acara dibatalkan ({0})':'Include cancelled events ({0})', '{0} acara akan dimasukkan ke dalam report.':a=>`${a[0]} ${pl(a[0],'event','events')} will be included in the report.`, 'Report Word disimpan':'Word report saved', 'Menyediakan…':'Preparing…', 'Tidak dapat menyediakan report ({0})':'Could not prepare the report ({0})', 'Gunakan "Save as PDF" dalam tetingkap cetak untuk simpan report.':'Use "Save as PDF" in the print window to save the report.', 'Tidak dapat menyediakan PDF ({0})':'Could not prepare the PDF ({0})', 'Kewangan':'Finance', 'Rekod Kerja':'Work Record', 'Penyata akaun sedia untuk cetak':'Print-ready account statement', 'Sheet Receive & Spent (.xlsx)':'Receive & Spent sheet (.xlsx)', 'PDF akaun disimpan':'Account PDF saved', 'Tidak dapat memuatkan PDF. Cuba lagi.':'Could not load PDF. Please try again.', 'Jana Resit ({0})':a=>`Generate Receipts (${a[0]})`, '{0} resit dijana':a=>`${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Transaksi disimpan · resit dijana':'Transaction saved · receipt generated', ' · {0} resit dijana':a=>` · ${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Resit {0} dijana untuk {1}':'Receipt {0} generated for {1}',
@@ -2443,12 +2463,14 @@ async function boot(){
 function showGate(kind){
   const g=$('gate'); g.hidden=false; document.body.classList.add('gated');
   const em=window.ESC?.user?.email||'';
+  let rej=''; try{ rej=sessionStorage.getItem('esc.rejected')||''; sessionStorage.removeItem('esc.rejected'); }catch{}
   g.innerHTML = `<div class="gate-card">
     <div class="gate-brand"><span class="gate-mark">e</span><span class="gate-logo"><b>esc</b>Media</span></div>
     ${kind==='guest'
       ? `<h1>Rekod Kerja</h1><p>Gunakan email yang telah anda daftar untuk tugasan bersama escMedia.</p>
+         ${rej?`<div class="gate-rej" role="alert"><b>Akses ditolak</b><span>Email <strong translate="no">${esc(rej)}</strong> tidak berdaftar dalam sistem. Minta Super Admin tambah email ini, atau log masuk dengan email lain.</span></div>`:''}
          <button type="button" class="btn primary gate-btn" id="gateIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#fff" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z" opacity=".8"/><path fill="#fff" d="M6.4 14a6 6 0 010-3.9V7.5H3.1a10 10 0 000 9z" opacity=".6"/><path fill="#fff" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 003.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6z" opacity=".9"/></svg>Log masuk dengan Google</button>`
-      : `<h1>Akaun ini belum diberi akses</h1><p>Anda log masuk sebagai <strong translate="no">${esc(em)}</strong>. Minta Super Admin tambah email ini dan pilih projek yang anda boleh lihat.</p>
+      : `<h1>Akses belum dapat disemak</h1><p>Anda log masuk sebagai <strong translate="no">${esc(em)}</strong>, tetapi sambungan ke pangkalan data lemah. Tekan <b>Cuba lagi</b>.</p>
          <div class="gate-acts"><button type="button" class="btn" id="gateRe">Cuba lagi</button><button type="button" class="btn primary" id="gateOut">Log keluar</button></div>`}
     <div class="gate-foot">© ${new Date().getFullYear()} escMedia</div>
   </div>`;
