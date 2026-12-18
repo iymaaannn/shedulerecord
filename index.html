@@ -238,7 +238,94 @@ body.pt-lock{overflow:hidden}
   .pf-g3:has(#pfSc){grid-template-columns:1fr}
 }
 @media (max-width:420px){.pf-g2{grid-template-columns:1fr}}
-</style></head><body>
+.rail .rbtn{width:64px;height:auto;min-height:50px;padding:6px 1px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.rlab{font-size:9px;font-weight:600;line-height:1.1;letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit}
+.rail .rbtn .rdot{top:5px;right:12px}
+@media (max-width:700px){
+  .rail .rbtn{width:auto;flex:1 1 0;min-width:0;min-height:48px;padding:5px 0 4px;border-radius:10px}
+  .rail .rbtn svg{width:19px;height:19px}.rlab{font-size:7.8px;letter-spacing:-.02em}.rail .ravatar{flex:none;width:32px!important;height:32px!important;margin-left:2px}
+  .rail{gap:0!important;padding-left:4px!important;padding-right:4px!important}
+  .rail .rbtn .rdot{right:calc(50% - 14px)}
+}
+
+/* tetingkap kongsi */
+.shr-sheet .wa-ctl{display:flex;flex-direction:column;gap:12px;margin-bottom:4px}
+.shr-sheet .wa-ctl .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.shr-sheet .wa-text{min-height:200px;font-size:13px;line-height:1.55}
+.shr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.shr-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink);text-align:center;transition:border-color .15s,transform .15s,background .15s}
+.shr-t:hover{border-color:var(--line2);transform:translateY(-1px)}.shr-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.shr-t i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff}.shr-t i svg{width:19px;height:19px}
+.shr-t.wa i{background:#25D366}.shr-t.tg i{background:#229ED9}.shr-t.em i{background:#E8590C}.shr-t.cp i{background:var(--ink);color:var(--bg)}.shr-t.mo i{background:#7048E8}
+.shr-t.done{border-color:#0CA678}.shr-t.done i{background:#0CA678;color:#fff}
+@media (max-width:600px){.shr-sheet .wa-ctl .grid2{grid-template-columns:1fr}.shr-grid{grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px}.shr-t{padding:10px 2px;font-size:11px;gap:6px}.shr-t i{width:34px;height:34px}.shr-sheet .wa-text{min-height:160px}}
+.dv-st{display:flex;align-items:center;gap:8px}.dv-st label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.dv-st select{min-width:140px}
+@media (max-width:600px){.dv-st{width:100%}.dv-st select{flex:1}}
+
+/* untung rugi / crew */
+.pl-note{font-size:13px;padding:10px 14px;border-radius:12px;background:rgba(232,89,12,.08);margin:0 0 14px}
+.pl-tbl tbody tr[data-pl],.pl-tbl tbody tr[data-cpk]{cursor:pointer}.pl-tbl tbody tr[data-pl]:hover td,.pl-tbl tbody tr[data-cpk]:hover td{background:var(--surface2)}
+.pl-tbl td small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}.pl-tbl tfoot td{background:var(--surface2);border-top:1px solid var(--line)}
+.neg{color:#C92A2A!important}
+.mg{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--surface2)}.mg.ok{background:rgba(12,166,120,.12);color:#087F5B}.mg.mid{background:rgba(245,159,0,.14);color:#B76E00}.mg.bad{background:rgba(201,42,42,.1);color:#C92A2A}
+.pl-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:8px}.pl-kpi>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;background:var(--surface)}
+.pl-kpi span{font-size:11px;color:var(--muted);letter-spacing:.04em}.pl-kpi b{font-size:18px}.pl-kpi small{font-size:11.5px;color:var(--muted)}
+.pl-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.cp-list{list-style:none;margin:0;padding:0}.cp-list li{display:grid;grid-template-columns:110px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.cp-list small{color:var(--muted)}
+/* pertindihan & gear */
+.ev-clash{display:flex;flex-direction:column;gap:3px;font-size:12.5px;padding:9px 12px;border-radius:10px;background:rgba(201,42,42,.08);color:#A51D1D;line-height:1.45}
+.ev-gear{display:flex;flex-wrap:wrap;gap:5px}.ev-gear span{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line)}
+.cev.clash{background:rgba(201,42,42,.12);border-left-color:#C92A2A}.cev.clash::after{content:" ⚠"}
+.cdots.clash{background:#C92A2A}
+.g-list{display:flex;flex-direction:column;gap:2px;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--surface)}
+.g-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.g-row:last-child{border-bottom:0}
+.g-m{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.g-m b{font-size:13.5px}.g-m small{font-size:11.5px;color:var(--muted)}.g-up{color:#B76E00!important}.g-free{color:#087F5B!important}
+.g-form{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}.g-form input,.g-form select{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;width:100%;min-width:0;color:var(--ink)}
+.g-btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:600px){.g-form{grid-template-columns:1fr}}
+/* link client */
+.sh-link{display:flex;gap:8px}.sh-link input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;background:var(--surface2);color:var(--ink)}
+.sh-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.sh-acts .btn svg{width:15px;height:15px}
+.sh-li{margin:0 0 14px;padding-left:20px;font-size:13.5px;line-height:1.6}
+/* profil */
+.ubtns{display:flex;gap:6px}.ubk{display:block;padding:0 16px 8px;color:var(--muted);font-size:11.5px}
+/* audit */
+.aud-tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.aud-tools input{flex:1 1 180px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;background:var(--surface);color:var(--ink)}
+.aud-list{max-height:62vh;overflow:auto}.aud-r{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.aud-r>div{display:flex;flex-direction:column;gap:2px;min-width:0}.aud-r b{font-size:12.5px}.aud-r small{color:var(--muted);font-size:11.5px;overflow-wrap:anywhere}.aud-t{color:var(--muted);font-variant-numeric:tabular-nums}
+.aud-r.a-delete b{color:#C92A2A}.aud-r.a-tx b{color:#087F5B}
+/* halaman client */
+.cs-body{background:var(--bg,#f4f4f2);margin:0;font-family:var(--f-body,Poppins,system-ui,sans-serif);color:var(--ink,#111)}
+.cs-wrap{max-width:820px;margin:0 auto;padding:20px 18px 40px}
+.cs-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.cs-brand{display:flex;align-items:center;gap:8px;font-size:17px}.cs-brand .logo{display:inline-grid}
+.cs-lang{display:flex;border:1px solid var(--line,#ddd);border-radius:99px;overflow:hidden}.cs-lang button{border:0;background:transparent;padding:5px 11px;font:600 11px/1 inherit;cursor:pointer;color:var(--muted,#777)}.cs-lang button[aria-pressed="true"]{background:var(--ink,#111);color:var(--bg,#fff)}
+.cs-hero{background:#111;color:#fff;border-radius:20px;padding:24px;margin-bottom:18px}.cs-k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:700}
+.cs-hero h1{margin:8px 0 4px;font-size:clamp(24px,5vw,34px);line-height:1.15}.cs-hero p{margin:0 0 14px;opacity:.75}.cs-hero small{opacity:.6;font-size:12px}
+.cs-big{display:flex;align-items:center;gap:14px;margin:10px 0 8px}.cs-big b{font-size:28px}
+.cs-bar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.cs-bar i{display:block;height:100%;background:#0CA678;border-radius:99px}
+.cs-bar.sm{height:6px;background:var(--surface2,#eee);margin:8px 0 10px}
+.cs-cat{background:var(--surface,#fff);border:1px solid var(--line,#e5e5e5);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.cs-ch{display:flex;align-items:baseline;gap:10px}.cs-ch h2{margin:0;font-size:16px}.cs-ch span{color:var(--muted,#777);font-size:12.5px}.cs-ch b{margin-left:auto}
+.cs-units{list-style:none;margin:0;padding:0}.cs-units li{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:10px 0;border-top:1px solid var(--line,#eee)}
+.cs-um{display:flex;flex-direction:column;gap:2px;min-width:0}.cs-um b{font-size:14px;font-weight:600}.cs-um small{color:var(--muted,#777);font-size:12px}
+.cs-us{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.cs-pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--surface2,#eee)}.cs-pill.c-ok{background:rgba(12,166,120,.12);color:#087F5B}.cs-pill.c-run,.cs-pill.c-sent{background:rgba(28,126,214,.1);color:#1864AB}.cs-pill.c-rev{background:rgba(245,159,0,.15);color:#B76E00}.cs-pill.c-can{background:rgba(201,42,42,.1);color:#C92A2A}
+.cs-steps{display:flex;gap:3px}.cs-steps i{width:14px;height:4px;border-radius:99px;background:var(--line,#ddd)}.cs-steps i.on{background:#0CA678}.cs-steps i.cur{background:#1C7ED6}
+.cs-out{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}.cs-out a{font-size:12.5px;font-weight:600}
+.cs-none{color:var(--muted,#777);font-size:13px}.cs-f{text-align:center;color:var(--muted,#888);font-size:12px;margin-top:26px}
+.cs-empty{text-align:center;padding:80px 10px}
+.cs-brand .logo{width:28px;height:28px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.sh-link a.btn,.sh-acts a.btn{text-decoration:none;color:inherit}
+.em-list{border:1px solid var(--line);border-radius:12px;max-height:40vh;overflow:auto;background:var(--surface)}
+.f .em-row,.em-row{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)}
+.em-row:last-child{border-bottom:0}.em-n{font-weight:600}.em-e{color:var(--muted);overflow-wrap:anywhere}.em-c{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.em-row.nomail{opacity:.55;cursor:default}.em-row.nomail .em-e{color:#C92A2A}
+.crew-row input[type=email]{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;width:100%;min-width:0;font:inherit;font-size:13px}
+.gas-steps li{margin-bottom:8px}.gas-steps .btn{margin-left:4px;vertical-align:middle;text-transform:none}
+.mono{font-family:ui-monospace,Menlo,monospace}
+@media (max-width:600px){.em-row{grid-template-columns:20px 1fr auto}.em-e{grid-column:2/4;grid-row:2}.crew-row{grid-template-columns:1fr 1fr}.crew-row .crew-n{grid-column:1/-1}}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111111"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rekod Kerja">
+</head><body>
 <title data-keep>escMedia Work Record</title>
 <link data-keep rel="preconnect" href="https://fonts.googleapis.com">
 <link data-keep rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
@@ -910,7 +997,7 @@ body.noscroll{overflow:hidden}
 .evbar svg{width:15px;height:15px}
 .evbar .dot{opacity:.6}
 .crew-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.crew-row{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;align-items:center;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line)}
+.crew-row{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,200px);gap:10px;align-items:center;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line)}
 .crew-row:last-child{border-bottom:0}
 .crew-row .crew-n{font-weight:500;overflow-wrap:anywhere}
 .crew-row select{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;width:100%}
@@ -1029,15 +1116,15 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
 <template id="tpl">
 <nav class="rail" id="rail">
   <button class="rail-logo" data-nav="home" title="escMedia" translate="no"><span class="logo">e</span></button>
-  <button class="rbtn" data-nav="pitch" id="rPitch" title="Pitch" aria-label="Pitch" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg></button>
-  <button class="rbtn" data-nav="home" title="Rekod Kerja" aria-label="Rekod Kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1a1 1 0 01-1 1h-4a1 1 0 01-1-1z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></button>
-  <button class="rbtn" data-nav="sched" title="Jadual" aria-label="Jadual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
-  <button class="rbtn" data-nav="fin" id="rFin" title="Kewangan" aria-label="Kewangan" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></button>
-  <button class="rbtn" data-nav="search" title="Carian" aria-label="Carian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-  <button class="rbtn" data-nav="activity" title="Notifikasi" aria-label="Notifikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 16V11a6 6 0 10-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg><i class="rdot" id="actDot" hidden></i></button>
-  <button class="rbtn" data-nav="archive" id="rArchive" title="Arkib" aria-label="Arkib" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9M10 13h4"/></svg></button>
+  <button class="rbtn" data-nav="pitch" id="rPitch" title="Pitch" aria-label="Pitch" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg><span class="rlab">Pitch</span></button>
+  <button class="rbtn" data-nav="home" title="Rekod Kerja" aria-label="Rekod Kerja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1a1 1 0 01-1 1h-4a1 1 0 01-1-1z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg><span class="rlab" translate="no" data-bm="Projek" data-en="Projects">Projek</span></button>
+  <button class="rbtn" data-nav="sched" title="Jadual" aria-label="Jadual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="rlab">Jadual</span></button>
+  <button class="rbtn" data-nav="fin" id="rFin" title="Kewangan" aria-label="Kewangan" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span class="rlab">Kewangan</span></button>
+  <button class="rbtn" data-nav="search" title="Carian" aria-label="Carian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="rlab">Carian</span></button>
+  <button class="rbtn" data-nav="activity" title="Notifikasi" aria-label="Notifikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 16V11a6 6 0 10-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg><span class="rlab" translate="no" data-bm="Notifikasi" data-en="Alerts">Notifikasi</span><i class="rdot" id="actDot" hidden></i></button>
+  <button class="rbtn" data-nav="archive" id="rArchive" title="Arkib" aria-label="Arkib" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9M10 13h4"/></svg><span class="rlab">Arkib</span></button>
   <span class="rspace"></span>
-  <button class="rbtn" data-nav="new" id="rNew" title="Projek Baru" aria-label="Projek Baru" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="rbtn" data-nav="new" id="rNew" title="Projek Baru" aria-label="Projek Baru" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg><span class="rlab">Baru</span></button>
   <button class="ravatar" id="rAvatar" type="button" aria-haspopup="true" aria-label="Profil" title="Profil"><span class="uini" translate="no">?</span></button>
 </nav>
 <div class="wrap" id="app">
@@ -1073,6 +1160,8 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
         <div class="seg" id="sRange" role="group" aria-label="Paparan"><button type="button" data-sr="cal" aria-pressed="true">Kalendar</button><button type="button" data-sr="up" aria-pressed="false">Akan Datang</button><button type="button" data-sr="month" aria-pressed="false">Senarai Bulan</button></div>
         <div class="mnav" id="sMonthNav" hidden><button type="button" class="btn sm" data-sm="-1" aria-label="Bulan sebelum">‹</button><span id="sMonth"></span><button type="button" class="btn sm" data-sm="1" aria-label="Bulan seterusnya">›</button><button type="button" class="btn sm today-btn" data-sm="0">Hari ini</button></div>
         <button class="btn" id="sWA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Kongsi</button>
+        <button class="btn" id="sMail" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>Email</button>
+        <button class="btn" id="sGear" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Gear</button>
         <button class="btn" id="sCrew" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></svg>Crew</button>
         <button class="btn primary" id="sUp" aria-haspopup="menu" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>Upload<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
       </div>
@@ -1084,7 +1173,7 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
       <div class="hleft"><h1>Kewangan</h1><p class="hsub">Sebut Harga, Invois, Resit dan Baucar Bayaran</p></div>
       <div class="htools"><button class="btn primary" id="finNew" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Cipta<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button></div>
     </div>
-    <nav class="ftabs" id="finTabs" role="tablist"><button type="button" role="tab" data-ft="dash" aria-selected="true">Ringkasan</button><button type="button" role="tab" data-ft="quo" aria-selected="false">Sebut Harga</button><button type="button" role="tab" data-ft="inv" aria-selected="false">Invois</button><button type="button" role="tab" data-ft="rcpt" aria-selected="false">Resit</button><button type="button" role="tab" data-ft="pv" aria-selected="false">Baucar Bayaran</button><button type="button" role="tab" data-ft="acc" aria-selected="false">Akaun</button><button type="button" role="tab" data-ft="cli" aria-selected="false">Pelanggan</button><button type="button" role="tab" data-ft="set" aria-selected="false">Tetapan</button></nav>
+    <nav class="ftabs" id="finTabs" role="tablist"><button type="button" role="tab" data-ft="dash" aria-selected="true">Ringkasan</button><button type="button" role="tab" data-ft="quo" aria-selected="false">Sebut Harga</button><button type="button" role="tab" data-ft="inv" aria-selected="false">Invois</button><button type="button" role="tab" data-ft="rcpt" aria-selected="false">Resit</button><button type="button" role="tab" data-ft="pv" aria-selected="false">Baucar Bayaran</button><button type="button" role="tab" data-ft="acc" aria-selected="false">Akaun</button><button type="button" role="tab" data-ft="pl" aria-selected="false">Untung/Rugi</button><button type="button" role="tab" data-ft="crew" aria-selected="false">Bayaran Crew</button><button type="button" role="tab" data-ft="cli" aria-selected="false">Pelanggan</button><button type="button" role="tab" data-ft="set" aria-selected="false">Tetapan</button></nav>
     <div id="finBody"></div>
   </section>
   <div id="projview">
@@ -1188,6 +1277,10 @@ mark{background:var(--c-run-bg);color:inherit;border-radius:3px;padding:0 1px}
   <div class="usec" id="uModeSec" hidden><span class="ulab">Mod</span><div class="seg" id="uMode"><button type="button" data-um="view">Lihat</button><button type="button" data-um="edit">Edit</button></div></div>
   <div class="usec"><span class="ulab">Bahasa</span><div class="seg" id="uLang" translate="no"><button type="button" data-ul="ms">BM</button><button type="button" data-ul="en">EN</button></div></div>
   <div class="usec" id="uAdminSec" hidden><span class="ulab">Akses</span><button type="button" class="btn sm" id="uAdmins">Urus akses</button></div>
+  <div class="usec" id="uDataSec" hidden><span class="ulab">Data</span><div class="ubtns"><button type="button" class="btn sm" id="uBackup">Backup</button><button type="button" class="btn sm" id="uAudit">Sejarah</button></div></div>
+  <div class="usec" id="uMailSec" hidden><span class="ulab">Email</span><button type="button" class="btn sm" id="uMail">Email &amp; Peringatan</button></div>
+  <small class="ubk" id="uBk" hidden></small>
+  <button type="button" class="btn ubtn" id="uInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Pasang app di telefon</button>
   <button type="button" class="btn primary ubtn" id="uSignIn" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#fff" opacity=".85" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z"/><path fill="#fff" opacity=".7" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 000 9.2z"/><path fill="#fff" opacity=".55" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 003.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg>Log masuk admin (Google)</button>
   <button type="button" class="btn ubtn" id="uSignOut" hidden>Log keluar</button>
   <div class="ufoot" translate="no"><span class="logo">e</span><span><b>esc</b>Media <span class="prodname2">Rekod Kerja</span></span></div>
@@ -1295,6 +1388,11 @@ window.ESC = { user:null, isAdmin:false, isOwner:false, fs:null, admins:[] };
   ESC.delMember = email => fs.doc('members/'+lower(email)).delete();
   ESC.legacyAdmins = async () => { try{ const d = await fs.doc('config/admins').get(); return (d.exists && d.data().emails || []).map(lower); }catch{ return []; } };
   const db = { collection: path => fs.collection(path), runTransaction: fn => fs.runTransaction(fn) };
+  // Sejarah perubahan: setiap simpan / ubah / padam direkod dalam /audit (siapa, bila, apa)
+  ESC.auditSum = d => { if(!d || typeof d!=='object') return ''; const k=Object.keys(d).filter(x=>!['updatedAt','createdAt'].includes(x)); return k.slice(0,8).join(', ')+(k.length>8?'…':'')+(typeof d.status==='string'?' · status: '+d.status:''); };
+  ESC.audit = (act, path, data) => { try{ if(!path || /^audit\//.test(path) || !ESC.user?.email) return; fs.collection('audit').doc().set({at:Date.now(), by:String(ESC.user.email).toLowerCase(), act, path, sum: act==='delete'?'':ESC.auditSum(data)}).catch(()=>{}); }catch(_){} };
+  try{ const proto=Object.getPrototypeOf(fs.doc('audit/_')); if(proto && proto!==Object.prototype && !proto.__escAudit){ proto.__escAudit=1;
+    ['set','update','delete'].forEach(m=>{ const orig=proto[m]; proto[m]=function(...a){ const r=orig.apply(this,a); const path=this.path; Promise.resolve(r).then(()=>ESC.audit(m, path, a[0]), ()=>{}); return r; }; }); } }catch(_){}
   window.claude = { use: async name => {
     await ready;
     if(name === 'db') return db;
@@ -1849,6 +1947,10 @@ const EN = {
   'Servis':'Service', 'Kategori kerja':'Work category', 'Kategori':'Category', 'Pilih satu atau lebih. Setiap kategori jadi tab sendiri dalam projek.':'Pick one or more. Each category becomes its own tab in the project.', 'Pilih servis dahulu.':'Pick a service first.', 'Pilih sekurang-kurangnya satu kategori kerja.':'Pick at least one work category.', 'Semua Servis':'All Services', 'Semua Kategori':'All Categories', 'Semua Editor / PIC':'All Editors / PIC', 'Editor / PIC':'Editor / PIC', 'Tanpa tarikh akhir':'No due date', 'Tarikh akhir':'Due date', 'Rujukan':'Reference', 'Link rujukan / brief':'Reference / brief link', 'Senarai dari team projek. Tambah nama dalam Tetapan projek.':'List comes from the project team. Add names in Project settings.', 'Revision 1, 2, 3… Naik sendiri bila status ditukar ke Revision.':'Revision 1, 2, 3… Goes up automatically when the status changes to Revision.', 'Kurang':'Decrease', 'Item ditambah':'Item added', '{0} item ditambah':a=>`${a[0]} ${pl(a[0],'item','items')} added`, 'Padam {0} item & projek? Tekan lagi':a=>`Delete ${a[0]} ${pl(a[0],'item','items')} & project? Press again`, 'Edit Drama / Siri':'Edit Drama / Series', 'Acara':'Event', 'Episod':'Episode', 'Versi':'Version', 'Tapis servis':'Filter by service', 'Kategori kerja projek':'Project work categories',
   'Pengurusan':'Management', 'Kreatif & Pra-Produksi':'Creative & Pre-Production', 'Penggambaran':'Production', 'Pasca-Produksi':'Post-Production', 'Live & Media Sosial':'Live & Social Media',
   'Tambah Pitch':'Add Pitch', 'Kempen':'Campaign', 'Digital & Design':'Digital & Design',
+  'Kongsi ke':'Share to', 'Disalin':'Copied', 'Tutup':'Close', 'Kongsi tugasan':'Share tasks', 'Kongsi {0} tugasan':a=>`Share ${a[0]} ${pl(a[0],'task','tasks')}`,
+  'Status dikemas kini: ':'Status updated: ', 'Rekod bayaran dahulu untuk tukar status ke ':'Record the payment first to change the status to ',
+  'Untung/Rugi':'Profit/Loss', 'Bayaran Crew':'Crew Pay', 'Untung / Rugi':'Profit / Loss', 'Pendapatan, kos dan margin projek ini':'Revenue, costs and margin for this project', 'Link untuk client':'Client link', 'Link aktif · salin atau matikan':'Link active · copy or turn off', 'Paparan progress tanpa log masuk':'Progress view without sign-in', 'Sejarah':'History', 'Pasang app di telefon':'Install app on phone', 'Data':'Data',
+  'Email & Peringatan':'Email & Reminders', 'Peranan crew':'Crew roles', 'Tetapkan peranan dan email setiap orang sekali. Bila acara dijadikan projek, team diisi ikut peranan ini. Email digunakan untuk hantar tugasan.':'Set each person’s role and email once. When an event becomes a project, the team is filled by role. The email is used to send assignments.',
   'Dokumen dipadam':'Document deleted', 'Simpan terus sebagai fail PDF':'Save directly as a PDF file', 'Pratonton A4 dan cetak':'A4 preview and print', 'Cetak':'Print', 'PDF disimpan':'PDF saved', 'Tidak dapat menyediakan PDF. Cuba "Cetak" dan pilih Save as PDF.':'Could not prepare the PDF. Try "Print" and choose Save as PDF.', 'Gunakan email yang telah anda daftar untuk tugasan bersama escMedia.':'Use the email you registered for your work with escMedia.', 'Satu tempat untuk urus projek, jadual pengambaran dan output team escMedia. Log masuk dengan akaun Google yang telah didaftarkan.':'One place to manage escMedia projects, shooting schedules and team outputs. Sign in with your registered Google account.', 'Akses diperlukan':'Access required', 'Kawalan penuh: semua projek, jadual, Kewangan dan Pitch. Boleh tambah orang lain.':'Full control: all projects, schedules, Finance and Pitch. Can add other people.', 'Hanya projek yang dipilih. Boleh tambah & buang acara, edit team dan download report.':'Assigned projects only. Can add & remove events, edit the team and download reports.', 'Hanya lihat projek yang dipilih. Tidak boleh ubah apa-apa.':'View assigned projects only. Cannot change anything.', 'Pemilik · kuasa veto, tidak boleh dibuang':'Owner · veto power, cannot be removed', 'Hanya pemilik boleh ubah Super Admin':'Only the owner can change a Super Admin', 'Super Admin boleh akses semua projek dan Kewangan. Hanya pemilik boleh buang Super Admin.':'Super Admins can access all projects and Finance. Only the owner can remove a Super Admin.', 'Email ini pemilik (Super Admin kekal).':'This is the owner\'s email (permanent Super Admin).', 'Pemilik':'Owner', 'Dibatalkan':'Cancelled', '{0} dibatalkan':'{0} cancelled', '· {0} dibatalkan':'· {0} cancelled', 'Mod Edit · Super Admin':'Edit Mode · Super Admin', 'Mod Lihat · Super Admin':'View Mode · Super Admin', 'Urus akses':'Manage access', 'Akses':'Access', 'Memuatkan…':'Loading…', 'Semua projek & Kewangan':'All projects & Finance', 'Belum ada projek':'No projects yet', 'Tambah orang':'Add person', 'Email (akaun Google)':'Email (Google account)', 'Peranan':'Role', 'Projek & jadual yang boleh diakses ({0})':'Projects & schedules they can access ({0})', 'Projek & jadual yang boleh diakses':'Projects & schedules they can access', 'Email ini sudah Super Admin.':'This email is already the Super Admin.', 'Email ini sudah ada dalam senarai. Tekan Edit pada baris tersebut.':'This email is already listed. Press Edit on that row.', 'Akses disimpan':'Access saved', 'Akses dibuang':'Access removed', 'Pasti?':'Sure?', 'Edit team':'Edit team', 'Senarai team projek ini':'This project\'s team list', 'Team disimpan':'Team saved', 'Admin · projek terpilih':'Admin · assigned projects', 'Project Member · lihat sahaja':'Project Member · view only', 'Tiada akses':'No access', 'Tetamu':'Guest',
   'Tiga tahap akses.':'Three access levels.', ': kawalan penuh.':': full control.', ': hanya projek yang dipilih, boleh tambah & buang acara, edit team dan download report.':': assigned projects only; can add & remove events, edit the team and download reports.', ': hanya lihat projek yang dipilih.':': view assigned projects only.',
   'Log masuk untuk teruskan':'Sign in to continue', 'Rekod Kerja escMedia hanya untuk team dan client yang diberi akses. Log masuk dengan akaun Google anda.':'escMedia Work Record is only for team members and clients who have been given access. Sign in with your Google account.', 'Log masuk dengan Google':'Sign in with Google', 'Akaun ini belum diberi akses':'This account has no access yet', 'Anda log masuk sebagai':'You are signed in as', '. Minta Super Admin tambah email ini dan pilih projek yang anda boleh lihat.':'. Ask the Super Admin to add this email and choose the projects you can see.', 'Cuba lagi':'Try again', 'Log keluar':'Sign out', 'Akses belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Access could not be checked yet (weak connection). Refresh the page to try again.', 'Akses admin belum dapat disemak (sambungan lemah). Refresh halaman untuk cuba lagi.':'Admin access could not be checked yet (weak connection). Refresh the page to try again.', 'Report Jadual':'Schedule Report', 'PDF atau Word, format jadual JWP':'PDF or Word, JWP schedule format', 'Jadual pengambaran':'The shooting schedule of', 'dengan team cover dan status setiap acara, dalam format yang sama seperti jadual JWP.':'with team cover and status for each event, in the same format as the JWP schedule.', 'Tajuk report':'Report title', 'Format':'Format', 'Masukkan acara dibatalkan ({0})':'Include cancelled events ({0})', '{0} acara akan dimasukkan ke dalam report.':a=>`${a[0]} ${pl(a[0],'event','events')} will be included in the report.`, 'Report Word disimpan':'Word report saved', 'Menyediakan…':'Preparing…', 'Tidak dapat menyediakan report ({0})':'Could not prepare the report ({0})', 'Gunakan "Save as PDF" dalam tetingkap cetak untuk simpan report.':'Use "Save as PDF" in the print window to save the report.', 'Tidak dapat menyediakan PDF ({0})':'Could not prepare the PDF ({0})', 'Kewangan':'Finance', 'Rekod Kerja':'Work Record', 'Penyata akaun sedia untuk cetak':'Print-ready account statement', 'Sheet Receive & Spent (.xlsx)':'Receive & Spent sheet (.xlsx)', 'PDF akaun disimpan':'Account PDF saved', 'Tidak dapat memuatkan PDF. Cuba lagi.':'Could not load PDF. Please try again.', 'Jana Resit ({0})':a=>`Generate Receipts (${a[0]})`, '{0} resit dijana':a=>`${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Transaksi disimpan · resit dijana':'Transaction saved · receipt generated', ' · {0} resit dijana':a=>` · ${a[0]} ${pl(a[0],'receipt','receipts')} generated`, 'Resit {0} dijana untuk {1}':'Receipt {0} generated for {1}',
@@ -2009,6 +2111,7 @@ function syncLangUI(){
   try{ if(typeof renderUser==='function' && document.getElementById('uLang')) document.querySelectorAll('#uLang [data-ul]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.ul===LANG))); }catch{}
   document.documentElement.lang = LANG==='en' ? 'en' : 'ms';
   document.querySelectorAll('#langsw [data-lang]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
+  document.querySelectorAll('.rlab[data-en]').forEach(e=>{ e.textContent = LANG==='en' ? e.dataset.en : e.dataset.bm; });
 }
 function setLang(l){
   if(l===LANG) return;
@@ -2194,7 +2297,7 @@ function renderAct(){
   let list=feed(); if(actTab==='unread') list=list.filter(x=>x.e.updatedAt>seenTs);
   if(!list.length){ $('actList').innerHTML=`<div class="dempty">${actTab==='unread'?'Tiada kemaskini baru.':'Belum ada aktiviti.'}</div>`; return; }
   let html='', day='';
-  for(const {p,e} of list){
+  for(let {p,e} of list){
     const d=new Date(e.updatedAt), iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     if(iso!==day){ day=iso; html+=`<div class="dday">${fmtDate(iso,true)}</div>`; }
     const V=entV(p,e), ec=entryCats(p,e)[0], est=statusOf(p,e,ec), k=stageClass(ec,est); e={...e, status:est};
@@ -2275,6 +2378,8 @@ function renderUser(){
   $('uModeSec').hidden=!isAdmin;
   const signed=!!window.ESC?.user, fbOn=!!window.ESC?.fs;
   $('uSignIn').hidden = !fbOn || signed; $('uSignOut').hidden = !fbOn || !signed; $('uAdminSec').hidden = !(window.ESC?.fs && isAdmin);
+  $('uDataSec').hidden = !isAdmin; $('uMailSec').hidden = !isAdmin; $('uBk').hidden = !isAdmin; if(isAdmin) $('uBk').textContent = lastBackupTxt();
+  $('uInstall').hidden = isStandalone() || !signed;
   document.querySelectorAll('#uMode [data-um]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.um===mode)));
   document.querySelectorAll('#uLang [data-ul]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.ul===LANG)));
 }
@@ -2302,6 +2407,7 @@ async function boot(){
   allowed = new Set(fb && role!=='super' ? (window.ESC.projects||[]) : []);
   isAdmin = role==='super';
   try{ if(u){ me=await u.me(); amOwner=!!me?.isOwner; } }catch{}
+  { const ct=new URLSearchParams(location.search).get('c'); if(ct && fb) return showClientShare(ct); }
   if(fb && (role==='guest' || role==='none')) return showGate(role);
   $('gate').hidden=true;
   mode = !isAdmin ? 'view' : clientPid ? 'view' : (store.get('je.mode')==='view' ? 'view' : 'edit'); applyMode(); renderUser();
@@ -2323,7 +2429,7 @@ async function boot(){
   if(isAdmin){
     db.collection('projects').onSnapshot(snap=>onProjects(snap.docs.map(d=>({id:d.id, ...d.data()}))), err=>fail(err));
     const subEv=()=>db.collection('events').onSnapshot(s=>{ evErr=false; events=s.docs.map(d=>({id:d.id,...d.data()})); renderSched(); if(view==='home') renderHStats(); }, ()=>{ evErr=true; renderSched(); setTimeout(subEv, 10000); });
-    subEv();
+    subEv(); gearInit();
   } else {
     // only the projects (and their schedule events) the Super Admin assigned to this account
     const pm={}, ids=[...allowed], em={};
@@ -2484,7 +2590,7 @@ function renderSubTabs(){
 }
 function render(){
   const p=cur();
-  if(p && entriesLoaded){ allEnt[p.id]=entriesRaw; }
+  if(p && entriesLoaded){ allEnt[p.id]=entriesRaw; try{ shareAutoSync(); }catch(_){} }
   renderSubTabs();
   $('crumbName').textContent = p ? (p.name||'') : '';
   const has = !!p;
@@ -2689,7 +2795,7 @@ function renderBulk(){
 
 /* ---------- modal ---------- */
 function openModal(title, body, foot, wide){
-  $('modal').querySelector('.sheet').classList.toggle('wide', !!wide);
+  $('modal').querySelector('.sheet').classList.toggle('wide', !!wide); $('modal').querySelector('.sheet').classList.remove('shr-sheet');
   $('mTitle').textContent=title; $('mBody').innerHTML=body; $('mFoot').innerHTML=foot; $('modal').hidden=false;
   setTimeout(()=>{ const f=$('mBody').querySelector('textarea,input:not([type=hidden]),select'); f&&f.focus(); },30);
 }
@@ -4378,6 +4484,10 @@ $('rail').addEventListener('click',e=>{ const b=e.target.closest('[data-nav]'); 
   else if(n==='archive'){ closeAct(); closeSearch(); openArchive(); }
   else if(n==='new'){ closeAct(); closeSearch(); openProject(true); } });
 $('rAvatar').addEventListener('click',e=>{ e.stopPropagation(); toggleUser(); });
+$('uBackup').onclick=()=>backupAll();
+$('uMail').onclick=()=>{ toggleUser(false); openEmailSettings(); };
+$('uAudit').onclick=()=>{ toggleUser(false); finInit(); pitchInit(); openAudit(); };
+$('uInstall').onclick=()=>{ toggleUser(false); installApp(); };
 const MI={"paste": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"6\" y=\"4\" width=\"12\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1M9 10h6M9 14h6M9 18h3\"/></svg>", "xls": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M4 9h16M4 15h16M10 3v18\"/></svg>", "pdf": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z\"/><path d=\"M14 3v5h5M8 13h8M8 17h5\"/></svg>", "both": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"5\" width=\"13\" height=\"15\" rx=\"2\"/><path d=\"M8 5V4a1 1 0 011-1h11a1 1 0 011 1v13a1 1 0 01-1 1h-4\"/></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M12 5v14M5 12h14\"/></svg>", "up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 15V3M7 8l5-5 5 5M5 21h14\"/></svg>", "gear": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z\"/></svg>", "arc": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9M10 13h4\"/></svg>"};
 let menuEl=null, menuBtn=null;
 function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl=null; } if(menuBtn){ menuBtn.setAttribute('aria-expanded','false'); menuBtn=null; } }
@@ -4423,9 +4533,10 @@ $('btnUp').onclick=()=>{
 };
 $('btnProjMenu').onclick=()=>{
   const p=cur(), na=archivedList().length;
-  if(!isAdmin){ if(p) openMenu($('btnProjMenu'), [{icon:'gear', label:'Edit team', desc:'Senarai team projek ini', run:()=>openProject(false)}]); return; }
+  const shareIt = p && canShare(p) ? [{icon:'up', label:'Link untuk client', desc:p.shareTok?'Link aktif · salin atau matikan':'Paparan progress tanpa log masuk', run:()=>openShareLink()}] : [];
+  if(!isAdmin){ if(p) openMenu($('btnProjMenu'), [{icon:'gear', label:'Edit team', desc:'Senarai team projek ini', run:()=>openProject(false)}, ...shareIt]); return; }
   openMenu($('btnProjMenu'), [
-    ...(p?[{icon:'gear', label:'Tetapan projek', desc:'Nama, jenis, team, link, arkib', run:()=>openProject(false)}, '-']:[]),
+    ...(p?[{icon:'gear', label:'Tetapan projek', desc:'Nama, jenis, team, link, arkib', run:()=>openProject(false)}, ...shareIt, {icon:'xls', label:'Untung / Rugi', desc:'Pendapatan, kos dan margin projek ini', run:()=>{ finInit(); openPL(p.id); }}, '-']:[]),
     {icon:'plus', label:'Projek baru', desc:'Cipta projek lain', run:()=>openProject(true)},
     {icon:'arc', label: na?`Arkib (${na})`:'Arkib', desc:'Projek yang sudah selesai', run:()=>openArchive()},
   ]);
@@ -4507,7 +4618,7 @@ function renderSched(){
   $('sMonthNav').hidden = sRange==='up';
   const [yy,mm]=sMonth.split('-').map(Number);
   $('sMonth').textContent = `${(LANG==='en'?MON_EN_FULL:BULAN_PANJANG)[mm-1]} ${yy}`;
-  $('sUp').hidden = !canWrite; $('sCrew').hidden = !canWrite;
+  $('sUp').hidden = !canWrite; $('sCrew').hidden = !canWrite; $('sGear').hidden = !isAdmin; $('sMail').hidden = !isAdmin; if(openGear._draw && !$('modal').hidden && $('gList')) openGear._draw();
   let list = events.slice().sort(evSort);
   list = sRange==='up' ? list.filter(e=>e.date>=t) : list.filter(e=>e.date.slice(0,7)===sMonth);
   if(sRange==='cal' && !evErr){ $('sList').innerHTML = calHtml(yy, mm, list, t); return; }
@@ -4520,13 +4631,15 @@ function renderSched(){
     return `<section class="sday${d<t?' past':''}${d===t?' today':''}"><div class="sday-h"><h3>${fmtDate(d,true)}</h3>${rd?`<span class="sbadge">${rd}</span>`:''}<span class="meta">${evs.length} acara</span></div>
     ${evs.map(evCard).join('')}</section>`; }).join('');
 }
-function evCard(e){ const lp=e.pid && projects.find(p=>p.id===e.pid);
+function evCard(e){ const lp=e.pid && projects.find(p=>p.id===e.pid); const cs=evClashes(e);
   return `<article class="ev" data-ev="${esc(e.id)}">
         <div class="ev-time" translate="no">${esc(e.time||'—')}</div>
         <div class="ev-main"><h4 translate="no">${esc(e.title)}</h4>
           ${e.location?`<p class="ev-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span translate="no">${esc(e.location)}</span></p>`:''}
           ${e.notes?`<p class="ev-note" translate="no">${esc(e.notes)}</p>`:''}
           ${(e.team||[]).length?`<div class="ev-team">${e.team.map(roleChip).join('')}</div>`:''}
+          ${(e.gear||[]).length?`<div class="ev-gear">${e.gear.map(g=>`<span translate="no">${esc(gearName(g))}</span>`).join('')}</div>`:''}
+          ${cs.length?`<div class="ev-clash"><b>⚠ ${L2('Bertindih','Clash')}</b><span>${clashText(cs)}</span></div>`:''}
         </div>
         <div class="ev-act">${lp?`<button class="btn sm" data-ev-open="${esc(lp.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>Buka projek</button>`:(canWrite?`<button class="btn sm" data-ev-proj="${esc(e.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>Jadikan projek</button>`:'')}
           <button class="iconbtn" data-ev-wa="${esc(e.id)}" title="Kongsi acara" aria-label="Kongsi acara">${SHARE_ICON}</button>
@@ -4542,9 +4655,9 @@ function calHtml(y, m, list, t){
   const cells=[]; for(let i=0;i<lead;i++) cells.push('<div class="cday out" aria-hidden="true"></div>');
   for(let d=1; d<=nd; d++){
     const k=iso(d), evs=byDay.get(k)||[], dow=(lead+d-1)%7;
-    const chips=evs.slice(0,3).map(e=>`<span class="cev${e.pid?' linked':''}" title="${esc([e.time,e.title].filter(Boolean).join(' · '))}" translate="no">${e.time?`<b>${esc(String(e.time).split(/[-–]/)[0].trim())}</b> `:''}${esc(e.title)}</span>`).join('');
+    const chips=evs.slice(0,3).map(e=>`<span class="cev${e.pid?' linked':''}${evClashes(e).length?' clash':''}" title="${esc([e.time,e.title].filter(Boolean).join(' · '))}" translate="no">${e.time?`<b>${esc(String(e.time).split(/[-–]/)[0].trim())}</b> `:''}${esc(e.title)}</span>`).join('');
     cells.push(`<button type="button" class="cday${k===t?' today':''}${k<t?' past':''}${k===sDay?' sel':''}${dow>=5?' wkend':''}${evs.length?' has':''}" data-cal-day="${k}" aria-label="${esc(fmtDate(k,true))}${evs.length?', '+evs.length+' acara':''}">
-      <span class="cnum">${d}</span>${evs.length?`<span class="cdots">${evs.length}</span>`:''}<span class="cevs">${chips}${evs.length>3?`<span class="cmore">+${evs.length-3} lagi</span>`:''}</span></button>`);
+      <span class="cnum">${d}</span>${evs.length?`<span class="cdots${evs.some(x=>evClashes(x).length)?' clash':''}">${evs.length}</span>`:''}<span class="cevs">${chips}${evs.length>3?`<span class="cmore">+${evs.length-3} lagi</span>`:''}</span></button>`);
   }
   while(cells.length%7) cells.push('<div class="cday out" aria-hidden="true"></div>');
   const dayEvs=byDay.get(sDay)||[], rd=relDay(sDay);
@@ -4568,12 +4681,20 @@ function openEvent(e, onDate){
     <div class="f"><label for="evL">Lokasi</label><input id="evL" value="${esc(e.location||'')}" placeholder="Cth: Else Hotel, Jln Tun HS Lee" translate="no"></div>
     <div class="f"><label for="evC">Team</label><input id="evC" value="${esc((e.team||[]).join(', '))}" placeholder="Cth: Iyman, Pijot, Aima" translate="no"><span class="hint">Asingkan nama dengan koma.</span></div>
     <div class="f"><label for="evO">Nota</label><input id="evO" value="${esc(e.notes||'')}" translate="no"></div>
+    ${gear.length?`<div class="f"><label>Gear</label><div class="pf-chips" id="evG">${gear.map(g=>`<label class="pf-chip"><input type="checkbox" value="${esc(g.id)}" ${(e.gear||[]).includes(g.id)?'checked':''}><span translate="no">${esc(g.name)}</span></label>`).join('')}</div></div>`:''}
+    <div class="ev-clash" id="evClash" hidden></div>
     <div class="err" id="evErr"></div>`,
     `${isNew?'':'<div class="left"><button class="btn danger" id="evDel">Padam</button></div>'}<button class="btn ghost" data-act="close">Batal</button><button class="btn primary" id="evSave">${isNew?'Tambah':'Simpan'}</button>`);
+  const evGear=()=>$('evG')?[...$('evG').querySelectorAll('input:checked')].map(i=>i.value):(e.gear||[]);
+  let clashAck=false;
+  const chk=(keep)=>{ const cand={id:e.id, date:$('evD').value, time:$('evT').value, team:splitNames($('evC').value), gear:evGear()}; const cs=evClashes(cand);
+    const box=$('evClash'); box.hidden=!cs.length; box.innerHTML=cs.length?`<b>⚠ ${L2('Bertindih dengan acara lain','Clashes with another event')}</b><span>${clashText(cs)}</span>`:''; if(!keep){ clashAck=false; $('evSave').textContent=isNew?tr('Tambah'):tr('Simpan'); } return cs; };
+  ['evD','evT','evC'].forEach(id=>$(id).addEventListener('input',()=>chk())); if($('evG')) $('evG').addEventListener('change',()=>chk()); chk();
   $('evSave').onclick=async()=>{
     const title=$('evN').value.trim(), date=$('evD').value; if(!title||!date){ $('evErr').textContent='Isi tarikh dan nama acara.'; return; }
     const ti=timeInfo($('evT').value);
-    const d={date, time:ti.label, start:ti.start, title, location:$('evL').value.trim(), team:splitNames($('evC').value), notes:$('evO').value.trim(), updatedAt:Date.now()};
+    const d={date, time:ti.label, start:ti.start, title, location:$('evL').value.trim(), team:splitNames($('evC').value), notes:$('evO').value.trim(), gear:evGear(), updatedAt:Date.now()};
+    if(chk(true).length && !clashAck){ clashAck=true; $('evSave').textContent=L2('Simpan juga','Save anyway'); $('evClash').scrollIntoView({behavior:'smooth',block:'center'}); return; }
     $('evSave').disabled=true;
     try{ if(isNew) await db.collection('events').doc().set({...d, pid:null, createdAt:Date.now()}); else await db.collection('events').doc(e.id).update(d);
       closeModal(); toast(isNew?'Acara ditambah':'Acara disimpan'); }catch(err){ $('evSave').disabled=false; $('evErr').textContent=writeErr(err); }
@@ -4587,16 +4708,18 @@ function openCrew(){
   projects.forEach(p=>(p.team||[]).forEach(m=>{ if(m.name && !names.has(nkey(m.name))) names.set(nkey(m.name),m.name); }));
   const list=[...names].sort((a,b)=>a[1].localeCompare(b[1]));
   openModal('Peranan crew', `
-    <p style="margin:0">Tetapkan peranan setiap orang sekali. Bila acara dijadikan projek, team diisi ikut peranan ini.</p>
-    ${list.length?`<div class="crew-list">${list.map(([k,n])=>`<div class="crew-row"><span class="crew-n" translate="no">${esc(n)}</span><select data-crew="${esc(k)}" data-name="${esc(n)}" aria-label="Peranan ${esc(n)}">${ROLE_OPTS(crew[k]?.role||'')}</select></div>`).join('')}</div>`:'<p class="hint" style="margin:0">Belum ada nama. Nama akan muncul selepas anda tampal jadual.</p>'}
+    <p style="margin:0">Tetapkan peranan dan email setiap orang sekali. Bila acara dijadikan projek, team diisi ikut peranan ini. Email digunakan untuk hantar tugasan.</p>
+    ${list.length?`<div class="crew-list">${list.map(([k,n])=>`<div class="crew-row"><span class="crew-n" translate="no">${esc(n)}</span><select data-crew="${esc(k)}" data-name="${esc(n)}" aria-label="Peranan ${esc(n)}">${ROLE_OPTS(crew[k]?.role||'')}</select><input type="email" data-crewmail="${esc(k)}" value="${esc(crew[k]?.email||'')}" placeholder="email@…" aria-label="Email ${esc(n)}" translate="no"></div>`).join('')}</div>`:'<p class="hint" style="margin:0">Belum ada nama. Nama akan muncul selepas anda tampal jadual.</p>'}
     <div class="f"><label for="crewNew">Tambah nama</label><div style="display:flex;gap:8px"><input id="crewNew" placeholder="Nama" autocomplete="off" translate="no"><button class="btn" id="crewAdd" type="button">Tambah</button></div></div>
     <div class="err" id="crewErr"></div>`,
     `<button class="btn ghost" data-act="close">Batal</button><button class="btn primary" id="crewSave">Simpan</button>`);
-  $('crewAdd').onclick=()=>{ const n=$('crewNew').value.trim(); if(!n) return; const k=nkey(n); if(!document.querySelector(`[data-crew="${CSS.escape(k)}"]`)){ let wrap=document.querySelector('.crew-list'); if(!wrap){ wrap=document.createElement('div'); wrap.className='crew-list'; $('crewNew').closest('.f').before(wrap); } wrap.insertAdjacentHTML('beforeend',`<div class="crew-row"><span class="crew-n" translate="no">${esc(n)}</span><select data-crew="${esc(k)}" data-name="${esc(n)}">${ROLE_OPTS('')}</select></div>`); } $('crewNew').value=''; };
+  $('crewAdd').onclick=()=>{ const n=$('crewNew').value.trim(); if(!n) return; const k=nkey(n); if(!document.querySelector(`[data-crew="${CSS.escape(k)}"]`)){ let wrap=document.querySelector('.crew-list'); if(!wrap){ wrap=document.createElement('div'); wrap.className='crew-list'; $('crewNew').closest('.f').before(wrap); } wrap.insertAdjacentHTML('beforeend',`<div class="crew-row"><span class="crew-n" translate="no">${esc(n)}</span><select data-crew="${esc(k)}" data-name="${esc(n)}">${ROLE_OPTS('')}</select><input type="email" data-crewmail="${esc(k)}" placeholder="email@…" translate="no"></div>`); } $('crewNew').value=''; };
   $('crewNew').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('crewAdd').click(); } };
   $('crewSave').onclick=async()=>{ $('crewSave').disabled=true;
-    try{ for(const s of document.querySelectorAll('[data-crew]')){ const k=s.dataset.crew, role=s.value; if((crew[k]?.role||'')===role && crew[k]) continue; if(!role && !crew[k]) continue;
-        const id=k.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x'; await db.collection('crew').doc(id).set({name:s.dataset.name, role, updatedAt:Date.now()}); }
+    const bad=[...document.querySelectorAll('[data-crewmail]')].filter(i=>i.value.trim() && !mailOk(i.value)); if(bad.length){ $('crewSave').disabled=false; $('crewErr').textContent=L2('Email tidak sah: ','Invalid email: ')+bad.map(i=>i.value).join(', '); bad[0].focus(); return; }
+    try{ for(const s of document.querySelectorAll('[data-crew]')){ const k=s.dataset.crew, role=s.value, email=(document.querySelector(`[data-crewmail="${CSS.escape(k)}"]`)?.value||'').trim().toLowerCase();
+        if((crew[k]?.role||'')===role && (crew[k]?.email||'')===email && crew[k]) continue; if(!role && !email && !crew[k]) continue;
+        const id=crew[k]?.id || k.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x'; await db.collection('crew').doc(id).set({name:s.dataset.name, role, email, updatedAt:Date.now()}); }
       closeModal(); toast('Peranan crew disimpan'); }catch(err){ $('crewSave').disabled=false; $('crewErr').textContent=writeErr(err); } };
 }
 function openSchedImport(){
@@ -4802,25 +4925,35 @@ function waTasksText(p, list, opt){
   const thanks=en?'Thank you!':'Terima kasih!';
   return [head.join('\n'), intro, body||(en?'(none)':'(tiada)'), foot, thanks].join('\n\n');
 }
+const MAIL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
+const COPY_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>';
 function openWA(title, controls, build){
   openModal(title, `
     ${controls?`<div class="wa-ctl">${controls}</div>`:''}
     <div class="f"><label for="waText">Mesej</label><textarea id="waText" class="wa-text" translate="no"></textarea><span class="hint">Mesej dijana automatik. Anda boleh ubah sebelum hantar.</span></div>
+    <div class="f"><label>Kongsi ke</label><div class="shr-grid">
+      <a class="shr-t wa" id="waGo" href="#" target="_blank" rel="noopener"><i>${WA_ICON}</i><span>WhatsApp</span></a>
+      <a class="shr-t tg" id="waTg" href="#" target="_blank" rel="noopener"><i>${TG_ICON}</i><span>Telegram</span></a>
+      <a class="shr-t em" id="waMail" href="#"><i>${MAIL_ICON}</i><span>Email</span></a>
+      <button type="button" class="shr-t cp" id="waCopy"><i>${COPY_ICON}</i><span>Salin</span></button>
+      ${navigator.share?`<button type="button" class="shr-t mo" id="waMore"><i>${SHARE_ICON}</i><span>App lain</span></button>`:''}
+    </div></div>
     <div class="err" id="waErr"></div>`,
-    `<div class="left shr"><button class="btn ghost" id="waCopy">Salin</button>${navigator.share?`<button class="btn" id="waMore">${SHARE_ICON}App lain</button>`:''}</div><a class="btn tg" id="waTg" href="#" target="_blank" rel="noopener">${TG_ICON}Telegram</a><a class="btn wa" id="waGo" href="#" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a>`, true);
-  let edited=false;
-  const gen=()=>{ $('waText').value=build(); edited=false; sync(); };
-  const sync=()=>{ const t=encodeURIComponent($('waText').value); $('waGo').href='https://wa.me/?text='+t; $('waTg').href='https://t.me/share/url?url='+t; };
+    `<button class="btn ghost" data-act="close">Tutup</button>`, true);
+  $('modal').querySelector('.sheet').classList.add('shr-sheet');
+  const gen=()=>{ $('waText').value=build(); sync(); };
+  const sync=()=>{ const v=$('waText').value, t=encodeURIComponent(v); $('waGo').href='https://wa.me/?text='+t; $('waTg').href='https://t.me/share/url?url='+t;
+    $('waMail').href='mailto:?subject='+encodeURIComponent(tr(title)+' – escMedia')+'&body='+encodeURIComponent(v.replace(/\*/g,'')); };
   if($('waMore')) $('waMore').onclick=async()=>{ try{ await navigator.share({title:tr(title), text:$('waText').value}); }catch(err){ if(err?.name!=='AbortError') toast('Tidak dapat buka menu kongsi. Guna Salin.'); } };
-  $('waText').addEventListener('input',()=>{ edited=true; sync(); });
+  $('waText').addEventListener('input',sync);
   $('mBody').querySelectorAll('.wa-ctl select,.wa-ctl input').forEach(x=>x.addEventListener('change',gen));
-  $('mBody').querySelectorAll('.wa-ctl .seg').forEach(sg=>sg.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); gen(); }));
-  $('waCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('waText').value); toast('Mesej disalin'); }catch{ $('waText').select(); document.execCommand('copy'); toast('Mesej disalin'); } };
+  $('mBody').querySelectorAll('.wa-ctl .seg').forEach(sg=>{ sg.classList.add('full'); sg.addEventListener('click',e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); gen(); }); });
+  $('waCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('waText').value); }catch{ $('waText').select(); document.execCommand('copy'); } toast('Mesej disalin'); const b=$('waCopy'); b.classList.add('done'); b.querySelector('span').textContent=tr('Disalin'); setTimeout(()=>{ if($('waCopy')){ b.classList.remove('done'); b.querySelector('span').textContent=tr('Salin'); } },1600); };
   gen();
 }
 const segVal = id => document.querySelector(`#${id} button[aria-pressed="true"]`)?.dataset.v;
 function waSched(single){
-  if(single) return openWA('Kongsi ke WhatsApp', `<div class="f"><label>Format</label><div class="seg" id="waFmt"><button type="button" data-v="memo" aria-pressed="true">Memo</button><button type="button" data-v="kemas" aria-pressed="false">Kemas</button><button type="button" data-v="asal" aria-pressed="false">Ringkas</button></div></div>`, ()=>segVal('waFmt')==='memo'?waEventBlock(single):waEventsText([single], segVal('waFmt')));
+  if(single) return openWA('Kongsi acara', `<div class="f"><label>Format</label><div class="seg" id="waFmt"><button type="button" data-v="memo" aria-pressed="true">Memo</button><button type="button" data-v="kemas" aria-pressed="false">Kemas</button><button type="button" data-v="asal" aria-pressed="false">Ringkas</button></div></div>`, ()=>segVal('waFmt')==='memo'?waEventBlock(single):waEventsText([single], segVal('waFmt')));
   const t=todayISO(), d7=(()=>{ const d=new Date(); d.setDate(d.getDate()+6); return iso3(d.getFullYear(),d.getMonth()+1,d.getDate()); })();
   openWA('Kongsi memo tugasan', `
     <div class="grid2"><div class="f"><label for="waRange">Julat</label><select id="waRange"><option value="week">Hari ini & 7 hari akan datang</option><option value="up">Semua akan datang</option><option value="month">Bulan ${esc((LANG==='en'?MON_EN:BULAN)[+((sMonth||t).slice(5,7))-1])} ${esc((sMonth||t).slice(0,4))}</option><option value="today">Hari ini sahaja</option></select></div>
@@ -4837,7 +4970,7 @@ function waProject(selIds){
   const ctl = `${selIds?'':`<div class="f"><label>Kandungan</label><div class="seg" id="waOnly"><button type="button" data-v="pending" aria-pressed="true">Belum siap</button><button type="button" data-v="all" aria-pressed="false">Semua</button></div></div>`}
     <div class="grid2">${eds.length&&!selIds?`<div class="f"><label for="waEd">Editor</label><select id="waEd"><option value="ALL">Semua editor</option>${eds.map(n=>`<option>${esc(n)}</option>`).join('')}</select></div>`:''}
     <div class="f"><label class="radio"><input type="checkbox" id="waLinks"><span>Sertakan link footage / output</span></label></div></div>`;
-  openWA(selIds?`Hantar ${selIds.length} tugasan ke WhatsApp`:'Kongsi tugasan ke WhatsApp', ctl, ()=>{
+  openWA(selIds?`Kongsi ${selIds.length} tugasan`:'Kongsi tugasan', ctl, ()=>{
     const only=selIds?'sel':segVal('waOnly'), ed=$('waEd')?.value||'ALL';
     let l=sorted(); if(selIds) l=l.filter(e=>selIds.includes(e.id)); else if(only==='pending') l=l.filter(e=>!done(e));
     if(ed!=='ALL') l=l.filter(e=>normEd(e.editor)===ed);
@@ -4847,6 +4980,8 @@ function waProject(selIds){
 $('btnWA').onclick=()=>waProject();
 $('bulkWA').onclick=()=>waProject([...selected]);
 $('sWA').onclick=()=>waSched();
+$('sGear').onclick=()=>{ gearInit(); openGear(); };
+$('sMail').onclick=()=>openEmailTasks();
 /* ================= FINANCE ================= */
 let finDocs=[], finClients=[], finCo={}, finOn=false, finTab='dash', finQ='', finSt='ALL', finErr=false;
 const FT = { quo:{bm:'Sebut Harga', en:'Quotation', pre:'QUO'}, inv:{bm:'Invois', en:'Invoice', pre:'INV'}, rcpt:{bm:'Resit Rasmi', en:'Official Receipt', pre:'RCPT'}, pv:{bm:'Baucar Bayaran', en:'Payment Voucher', pre:'PV'} };
@@ -4875,6 +5010,7 @@ function docCalc(d){
   return {sub, disc, tax, total, paid, bal:r2(total-paid)};
 }
 const isOverdue = d => d.type==='inv' && d.due && d.due<todayISO() && !['Dibayar','Batal','Draf'].includes(d.status) && docCalc(d).bal>0;
+const stReal = d => (FST[d.type].find(s=>s[0]===d.status)||[d.status||'Draf','idle']);  // status sebenar (lewat tempoh ditunjuk sebagai tanda berasingan)
 const stShow = d => isOverdue(d) ? ['Lewat Tempoh','rev'] : (FST[d.type].find(s=>s[0]===d.status)||[d.status||'Draf','idle']);
 const MON_NO = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], MON_RC = ['JAN','FEB','MAR','APR','MAY','JUNE','JULY','AUG','SEPT','OCT','NOV','DEC'];
 function nextNo(type, date){
@@ -5577,6 +5713,7 @@ async function ptCreateProject(p, o){
     const invIds=invs.map(iv=>{ const r=db.collection('fin_docs').doc(); tx.set(r, iv); return r.id; });
     tx.update(pitchRef, {projectId:projRef.id, locked:true, invIds, projectAt:now, updatedAt:now, history:[...(p.history||[]), {at:now, to:'approved', note:L2('Projek dicipta','Project created'), by:ptMe()}]});
   });
+  try{ window.ESC?.audit?.('tx', 'projects/'+projRef.id, {pitch:p.id, invois:invs.length, task:tasks.length}); }catch(_){}
   return projRef.id;
 }
 
@@ -5621,6 +5758,381 @@ let ptEscModal=false;
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') ptEscModal=!$('modal').hidden; }, true);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && ptOpen && !ptEscModal) closePitch(); });
 
+/* =====================================================================
+   TAMBAHAN: Untung/Rugi projek, Bayaran crew, Pertindihan crew & gear, Gear,
+   Link client, Backup, Sejarah perubahan, Install app (PWA)
+   ===================================================================== */
+
+/* ---------- Untung / Rugi setiap projek ---------- */
+const plDocs = pid => finDocs.filter(d=>d.pid===pid && d.status!=='Batal');
+function plOf(p){
+  const ds=plDocs(p.id), inv=ds.filter(d=>d.type==='inv'), pv=ds.filter(d=>d.type==='pv');
+  const billed=inv.filter(d=>d.status!=='Draf').reduce((a,d)=>a+docCalc(d).total,0);
+  const draft=inv.filter(d=>d.status==='Draf').reduce((a,d)=>a+docCalc(d).total,0);
+  const recv=inv.reduce((a,d)=>a+docCalc(d).paid,0);
+  const cost=pv.reduce((a,d)=>a+docCalc(d).total,0), costPaid=pv.filter(d=>d.status==='Dibayar').reduce((a,d)=>a+docCalc(d).total,0);
+  const rev=billed+draft, value=+p.value||rev, profit=rev-cost, margin=rev>0?Math.round(profit/rev*100):null;
+  return {inv, pv, billed, draft, recv, cost, costPaid, rev, value, profit, margin, ads:+p.adsBudget||0};
+}
+const mgCls = m => m==null ? '' : m>=40 ? 'ok' : m>=15 ? 'mid' : 'bad';
+function renderPL(el){
+  const rows=projects.map(p=>({p, x:plOf(p)})).filter(r=>r.x.inv.length||r.x.pv.length||r.p.value)
+    .sort((a,b)=>(b.p.updatedAt||b.p.createdAt||0)-(a.p.updatedAt||a.p.createdAt||0));
+  const T=rows.reduce((t,{x})=>({rev:t.rev+x.rev, recv:t.recv+x.recv, cost:t.cost+x.cost, profit:t.profit+x.profit}),{rev:0,recv:0,cost:0,profit:0});
+  const tm=T.rev>0?Math.round(T.profit/T.rev*100):null;
+  const unlinked=finDocs.filter(d=>d.type==='pv' && !d.pid && d.status!=='Batal');
+  el.innerHTML=`<section class="hstats fstats"><div class="gl-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hs-row">
+      <div class="hs-card glass"><span class="lab">${L2('Pendapatan Projek','Project Revenue')}</span><b class="fbig">${fmtRM(T.rev)}</b><small>${L2('Diterima','Received')} ${fmtRM(T.recv)}</small></div>
+      <div class="hs-card glass"><span class="lab">${L2('Kos Projek','Project Costs')}</span><b class="fbig">${fmtRM(T.cost)}</b><small>${L2('Dari Baucar Bayaran','From Payment Vouchers')}</small></div>
+      <div class="hs-card glass"><span class="lab">${L2('Untung','Profit')}</span><b class="fbig">${fmtRM(T.profit)}</b><small>${tm==null?'—':L2(`Margin ${tm}%`,`Margin ${tm}%`)}</small></div>
+    </div></section>
+    ${unlinked.length?`<div class="pl-note">${L2(`${unlinked.length} baucar bayaran (${fmtRM(unlinked.reduce((a,d)=>a+docCalc(d).total,0))}) belum dipautkan ke projek. Buka baucar → Edit → pilih <b>Projek</b> supaya kos dikira.`,`${unlinked.length} payment voucher${unlinked.length===1?'':'s'} (${fmtRM(unlinked.reduce((a,d)=>a+docCalc(d).total,0))}) not linked to a project yet. Open the voucher → Edit → choose a <b>Project</b> so the cost is counted.`)}</div>`:''}
+    ${rows.length?`<div class="ftbl"><table class="pl-tbl"><thead><tr><th>${L2('Projek','Project')}</th><th class="r">${L2('Pendapatan','Revenue')}</th><th class="r">${L2('Diterima','Received')}</th><th class="r">${L2('Kos','Cost')}</th><th class="r">${L2('Untung','Profit')}</th><th class="r">Margin</th></tr></thead><tbody>
+      ${rows.map(({p,x})=>`<tr data-pl="${esc(p.id)}"><td><span class="fw" translate="no">${esc(p.name)}</span><small>${x.inv.length} ${L2('invois','invoices')} · ${x.pv.length} ${L2('baucar','vouchers')}${x.draft?` · ${L2('draf','draft')} ${fmtRM(x.draft)}`:''}${x.ads?` · ${L2('ads','ads')} ${fmtRM(x.ads)}`:''}</small></td>
+        <td class="r mono">${fmtRM(x.rev)}</td><td class="r mono">${fmtRM(x.recv)}</td><td class="r mono">${fmtRM(x.cost)}</td><td class="r mono ${x.profit<0?'neg':''}"><b>${fmtRM(x.profit)}</b></td><td class="r"><span class="mg ${mgCls(x.margin)}">${x.margin==null?'—':x.margin+'%'}</span></td></tr>`).join('')}
+      </tbody><tfoot><tr><td><b>${L2('Jumlah','Total')}</b></td><td class="r mono"><b>${fmtRM(T.rev)}</b></td><td class="r mono"><b>${fmtRM(T.recv)}</b></td><td class="r mono"><b>${fmtRM(T.cost)}</b></td><td class="r mono"><b>${fmtRM(T.profit)}</b></td><td class="r"><b>${tm==null?'—':tm+'%'}</b></td></tr></tfoot></table></div>`
+    :`<div class="empty"><h3>${L2('Belum ada data untung/rugi','No profit/loss data yet')}</h3><p>${L2('Pilih <b>Projek</b> pada invois dan baucar bayaran (Edit → Projek). Untung/rugi dikira automatik.','Choose a <b>Project</b> on invoices and payment vouchers (Edit → Project). Profit/loss is calculated automatically.')}</p></div>`}`;
+}
+function openPL(pid){
+  const p=projects.find(x=>x.id===pid); if(!p) return; const x=plOf(p);
+  const li=d=>`<tr data-fd="${esc(d.id)}"><td class="mono nw">${esc(d.no||L2('(draf)','(draft)'))}</td><td class="nw">${fmtDate(d.date)}</td><td translate="no">${esc(d.type==='pv'?d.payee?.name:d.title||d.client?.name||'-')}</td><td class="r mono">${fmtRM(docCalc(d).total)}</td><td>${stChip(d)}</td></tr>`;
+  openModal(`${L2('Untung / Rugi','Profit / Loss')} · ${p.name}`, `
+    <div class="pl-kpi"><div><span>${L2('Pendapatan','Revenue')}</span><b>${fmtRM(x.rev)}</b>${x.draft?`<small>${L2('termasuk draf','incl. draft')} ${fmtRM(x.draft)}</small>`:''}</div>
+      <div><span>${L2('Diterima','Received')}</span><b>${fmtRM(x.recv)}</b><small>${L2('Baki','Outstanding')} ${fmtRM(Math.max(0,x.rev-x.recv))}</small></div>
+      <div><span>${L2('Kos','Cost')}</span><b>${fmtRM(x.cost)}</b><small>${L2('Dibayar','Paid')} ${fmtRM(x.costPaid)}</small></div>
+      <div><span>${L2('Untung','Profit')}</span><b class="${x.profit<0?'neg':''}">${fmtRM(x.profit)}</b><small><span class="mg ${mgCls(x.margin)}">${x.margin==null?'—':'Margin '+x.margin+'%'}</span></small></div></div>
+    ${p.value?`<p class="pt-why">${L2('Nilai dipersetujui (dari pitch)','Agreed value (from pitch)')}: <b>${fmtRM(p.value)}</b>${x.ads?` · ${L2('Bajet ads client (pass-through, bukan income)','Client ads budget (pass-through, not income)')}: <b>${fmtRM(x.ads)}</b>`:''}</p>`:''}
+    <h4 class="pt-h">${L2('Invois','Invoices')}</h4>${x.inv.length?`<div class="ftbl"><table><tbody>${x.inv.map(li).join('')}</tbody></table></div>`:`<p class="pt-empty">${L2('Tiada invois dipautkan.','No linked invoices.')}</p>`}
+    <h4 class="pt-h">${L2('Kos (Baucar Bayaran)','Costs (Payment Vouchers)')}</h4>${x.pv.length?`<div class="ftbl"><table><tbody>${x.pv.map(li).join('')}</tbody></table></div>`:`<p class="pt-empty">${L2('Tiada baucar dipautkan. Pilih projek ini dalam baucar bayaran untuk kira kos.','No linked vouchers. Choose this project on a payment voucher to count costs.')}</p>`}`,
+    `<button class="btn ghost" data-act="close">${L2('Tutup','Close')}</button>`, true);
+  $('mBody').onclick=e=>{ const r=e.target.closest('[data-fd]'); if(r){ const d=finDocs.find(z=>z.id===r.dataset.fd); if(d){ $('mBody').onclick=null; openDocView(d); } } };
+}
+
+/* ---------- Bayaran crew (bulanan) ---------- */
+let crewYM=null;
+function crewMonth(ym){
+  const pv=finDocs.filter(d=>d.type==='pv' && d.status!=='Batal' && (d.date||'').startsWith(ym));
+  const ev=events.filter(e=>(e.date||'').startsWith(ym));
+  const M=new Map(), get=n=>{ const k=nkey(n); if(!k) return null; if(!M.has(k)) M.set(k,{k, name:titleCase(n), jobs:[], pvs:[], paid:0, pending:0}); return M.get(k); };
+  ev.forEach(e=>(e.team||[]).forEach(n=>{ const r=get(typeof n==='string'?n:n?.name); if(r) r.jobs.push(e); }));
+  const toks=n=>nkey(n).split(' ').filter(Boolean);
+  const alias=n=>{ const k=nkey(n); if(M.has(k)) return n; const T=new Set(toks(n)); const hit=[...M.values()].filter(r=>r.jobs.length && toks(r.k).every(t=>T.has(t))); return hit.length===1 ? hit[0].name : n; };   // "Iyman" dalam Jadual = "Mohd Iyman Bin Sazali" dalam baucar
+  pv.forEach(d=>{ const full=d.payee?.name, r=get(alias(full)); if(!r) return; if(nkey(full)!==r.k) r.full=titleCase(full); r.pvs.push(d); const t=docCalc(d).total; if(d.status==='Dibayar') r.paid+=t; else r.pending+=t; });
+  return [...M.values()].sort((a,b)=>(b.paid+b.pending)-(a.paid+a.pending) || b.jobs.length-a.jobs.length || a.name.localeCompare(b.name));
+}
+function renderCrewPay(el){
+  const t=todayISO(); if(!crewYM) crewYM=t.slice(0,7);
+  const [y,m]=crewYM.split('-').map(Number), rows=crewMonth(crewYM);
+  const tot=rows.reduce((a,r)=>({jobs:a.jobs+r.jobs.length, paid:a.paid+r.paid, pending:a.pending+r.pending}),{jobs:0,paid:0,pending:0});
+  el.innerHTML=`<div class="pl-head"><div class="mnav" id="cpNav"><button type="button" class="btn sm" data-cp="-1" aria-label="${L2('Bulan sebelum','Previous month')}">‹</button><span>${(LANG==='en'?MON_EN_FULL:BULAN_PANJANG)[m-1]} ${y}</span><button type="button" class="btn sm" data-cp="1" aria-label="${L2('Bulan seterusnya','Next month')}">›</button></div>
+      <p class="pt-why" style="margin:0">${L2('Job dikira dari Jadual. Bayaran dari Baucar Bayaran (ikut nama penerima).','Jobs come from the Schedule. Payments come from Payment Vouchers (by payee name).')}</p></div>
+    ${rows.length?`<div class="ftbl"><table class="pl-tbl"><thead><tr><th>Crew</th><th class="r">Job</th><th class="r">${L2('Dibayar','Paid')}</th><th class="r">${L2('Belum dibayar','Unpaid')}</th><th class="r">${L2('Jumlah','Total')}</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr data-cpk="${esc(r.k)}"><td><span class="fw" translate="no">${esc(r.name)}</span><small>${r.full?`<span translate="no">${esc(r.full)}</span> · `:''}${esc(crew[r.k]?roleOf(crew[r.k].role)[1]:'')}${r.pvs.length?`${crew[r.k]?' · ':''}${r.pvs.length} ${L2("baucar",r.pvs.length===1?"voucher":"vouchers")}`:''}</small></td><td class="r mono">${r.jobs.length}</td><td class="r mono">${fmtRM(r.paid)}</td><td class="r mono ${r.pending?'neg':''}">${fmtRM(r.pending)}</td><td class="r mono"><b>${fmtRM(r.paid+r.pending)}</b></td></tr>`).join('')}
+      </tbody><tfoot><tr><td><b>${L2('Jumlah','Total')}</b></td><td class="r mono"><b>${tot.jobs}</b></td><td class="r mono"><b>${fmtRM(tot.paid)}</b></td><td class="r mono"><b>${fmtRM(tot.pending)}</b></td><td class="r mono"><b>${fmtRM(tot.paid+tot.pending)}</b></td></tr></tfoot></table></div>`
+    :`<div class="empty"><h3>${L2('Tiada job atau bayaran crew bulan ini','No crew jobs or payments this month')}</h3></div>`}`;
+}
+function openCrewPay(k){
+  const r=crewMonth(crewYM).find(x=>x.k===k); if(!r) return;
+  openModal(`${r.name} · ${(LANG==='en'?MON_EN_FULL:BULAN_PANJANG)[+crewYM.slice(5,7)-1]} ${crewYM.slice(0,4)}`, `
+    <div class="pl-kpi"><div><span>Job</span><b>${r.jobs.length}</b></div><div><span>${L2('Dibayar','Paid')}</span><b>${fmtRM(r.paid)}</b></div><div><span>${L2('Belum dibayar','Unpaid')}</span><b class="${r.pending?'neg':''}">${fmtRM(r.pending)}</b></div></div>
+    <h4 class="pt-h">Job</h4>${r.jobs.length?`<ul class="cp-list">${r.jobs.sort(evSort).map(e=>`<li><span class="nw">${fmtDate(e.date)}</span><span translate="no">${esc(e.title)}</span><small>${esc(e.time||'')}</small></li>`).join('')}</ul>`:`<p class="pt-empty">${L2('Tiada job dalam Jadual.','No jobs in the Schedule.')}</p>`}
+    <h4 class="pt-h">${L2('Baucar Bayaran','Payment Vouchers')}</h4>${r.pvs.length?`<div class="ftbl"><table><tbody>${r.pvs.map(d=>`<tr data-fd="${esc(d.id)}"><td class="mono nw">${esc(d.no||'-')}</td><td class="nw">${fmtDate(d.date)}</td><td translate="no">${esc(d.title||'')}</td><td class="r mono">${fmtRM(docCalc(d).total)}</td><td>${stChip(d)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="pt-empty">${L2('Tiada baucar untuk nama ini.','No vouchers for this name.')}</p>`}`,
+    `<button class="btn ghost" data-act="close">${L2('Tutup','Close')}</button>`, true);
+  $('mBody').onclick=e=>{ const x=e.target.closest('[data-fd]'); if(x){ const d=finDocs.find(z=>z.id===x.dataset.fd); if(d){ $('mBody').onclick=null; openDocView(d); } } };
+}
+
+/* ---------- Pertindihan crew & gear dalam Jadual ---------- */
+function evRange(e){
+  const t=String(e.time||'').toLowerCase().replace(/\s+/g,'').replace(/hingga|sampai|to/,'-').replace(/[–—]/,'-');
+  const st=timeInfo(e.time).start; if(st==null) return null;
+  const b=t.split('-')[1]; let end=null;
+  const m=b&&b.match(/^(\d{1,2})(?:[.:](\d{2}))?(am|pm|pg|ptg|mlm|tgh)?$/);
+  if(m){ let h=+m[1]%12; const mi=+(m[2]||0), sf=m[3]?(/am|pg/.test(m[3])?'am':'pm'):null;
+    if(sf==='pm') h+=12; else if(!sf && st>=720) h+=12;   // tiada am/pm: ikut separuh hari waktu mula
+    end=h*60+mi; if(end<=st) end+=720; if(end<=st) end=st+120; }
+  return {s:st, e:end??st+180};
+}
+const evPeople = e => new Set((e.team||[]).map(n=>nkey(typeof n==='string'?n:n?.name)).filter(Boolean));
+function evClashes(ev, pool){
+  const out=[], r1=evRange(ev), P=evPeople(ev), G=new Set(ev.gear||[]);
+  if(!ev.date || (!P.size && !G.size)) return out;
+  for(const o of (pool||events)){
+    if(o.id===ev.id || o.date!==ev.date) continue;
+    const r2=evRange(o); const overlap = r1&&r2 ? (r1.s<r2.e && r2.s<r1.e) : true;  // tanpa masa: anggap mungkin bertindih
+    if(!overlap) continue;
+    const people=[...evPeople(o)].filter(k=>P.has(k)), gear=(o.gear||[]).filter(g=>G.has(g));
+    if(people.length||gear.length) out.push({o, people, gear, sure:!!(r1&&r2)});
+  }
+  return out;
+}
+function clashSet(list){ const s=new Set(); (list||events).forEach(e=>{ if(evClashes(e).length) s.add(e.id); }); return s; }
+const clashText = cs => cs.map(c=>`${esc(c.o.title)} ${c.o.time?`(${esc(c.o.time)})`:''}: ${[...c.people.map(k=>esc(titleCase(k))), ...c.gear.map(g=>esc(gearName(g)))].join(', ')}${c.sure?'':' · '+L2('masa tidak jelas','time unclear')}`).join('<br>');
+
+/* ---------- Gear ---------- */
+let gear=[], gearOn=false;
+const gearName = id => gear.find(g=>g.id===id)?.name || L2('(gear dipadam)','(deleted gear)');
+function gearInit(){ if(gearOn || !db || !isAdmin) return; gearOn=true; const go=()=>db.collection('gear').onSnapshot(s=>{ gear=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.cat||'').localeCompare(b.cat||'')||(a.name||'').localeCompare(b.name||'')); renderSched(); }, ()=>setTimeout(go,10000)); go(); }
+const GEAR_CATS=['Kamera','Lensa','Drone','Audio','Lampu','Gimbal / Rig','Tripod','Storan','Lain-lain'];
+function openGear(){
+  const t=todayISO();
+  const draw=()=>{ const up=g=>events.filter(e=>e.date>=t && (e.gear||[]).includes(g.id)).sort(evSort);
+    $('gList').innerHTML = gear.length ? gear.map(g=>{ const u=up(g); return `<div class="g-row"><div class="g-m"><b translate="no">${esc(g.name)}</b><small>${esc(g.cat||'')}${g.serial?` · <span translate="no">${esc(g.serial)}</span>`:''}${g.note?` · <span translate="no">${esc(g.note)}</span>`:''}</small>
+      ${u.length?`<small class="g-up">${L2('Ditempah','Booked')}: ${u.slice(0,3).map(e=>`${fmtDate(e.date)} · <span translate="no">${esc(e.title)}</span>`).join(' | ')}${u.length>3?` +${u.length-3}`:''}</small>`:`<small class="g-free">${L2('Tiada tempahan akan datang','No upcoming bookings')}</small>`}</div>
+      <button class="iconbtn" data-ged="${esc(g.id)}" aria-label="${L2('Edit','Edit')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>`; }).join('')
+      : `<p class="pt-empty">${L2('Belum ada gear. Tambah kamera, lensa, drone dan lain-lain di bawah.','No gear yet. Add cameras, lenses, drones and more below.')}</p>`; };
+  const form=g=>`<div class="g-form"><input id="gN" placeholder="${L2('Nama gear (cth: Sony FX3 #1)','Gear name (e.g. Sony FX3 #1)')}" value="${esc(g?.name||'')}" translate="no"><select id="gC">${GEAR_CATS.map(c=>`<option ${g?.cat===c?'selected':''}>${c}</option>`).join('')}</select><input id="gS" placeholder="${L2('No. siri (pilihan)','Serial no. (optional)')}" value="${esc(g?.serial||'')}" translate="no"><input id="gO" placeholder="${L2('Nota (pilihan)','Note (optional)')}" value="${esc(g?.note||'')}" translate="no">
+    <div class="g-btns">${g?`<button class="btn danger" type="button" id="gDel">${L2('Padam','Delete')}</button><button class="btn ghost" type="button" id="gCancel">${L2('Batal','Cancel')}</button>`:''}<button class="btn primary" type="button" id="gSave">${g?L2('Simpan','Save'):L2('+ Tambah gear','+ Add gear')}</button></div></div>`;
+  openModal('Gear', `<p class="pt-why" style="margin-top:0">${L2('Senarai gear syarikat. Pilih gear dalam setiap acara Jadual untuk tempah, dan app akan beri amaran kalau gear sama digunakan pada masa yang bertindih.','Company gear list. Pick gear on each Schedule event to book it, and the app warns you if the same gear is used at overlapping times.')}</p>
+    <div id="gList" class="g-list"></div><h4 class="pt-h" id="gFH">${L2('Tambah gear','Add gear')}</h4><div id="gF">${form(null)}</div><div class="err" id="gErr"></div>`,
+    `<button class="btn ghost" data-act="close">${L2('Tutup','Close')}</button>`, true);
+  let editing=null;
+  const wire=()=>{
+    $('gSave').onclick=async()=>{ const name=$('gN').value.trim(); if(!name){ $('gErr').textContent=L2('Isi nama gear.','Enter the gear name.'); return; }
+      const d={name, cat:$('gC').value, serial:$('gS').value.trim(), note:$('gO').value.trim(), updatedAt:Date.now()}; $('gSave').disabled=true;
+      try{ if(editing) await db.collection('gear').doc(editing).update(d); else await db.collection('gear').doc().set({...d, createdAt:Date.now()}); toast(L2('Gear disimpan','Gear saved')); editing=null; $('gFH').textContent=L2('Tambah gear','Add gear'); $('gF').innerHTML=form(null); $('gErr').textContent=''; wire(); }
+      catch(err){ $('gSave').disabled=false; $('gErr').textContent=writeErr(err); } };
+    if($('gCancel')) $('gCancel').onclick=()=>{ editing=null; $('gFH').textContent=L2('Tambah gear','Add gear'); $('gF').innerHTML=form(null); wire(); };
+    if($('gDel')) $('gDel').onclick=async()=>{ const b=$('gDel'); if(!b.dataset.armed){ b.dataset.armed=1; b.textContent=L2('Tekan lagi untuk padam','Press again to delete'); b.classList.add('solid'); return; }
+      try{ await db.collection('gear').doc(editing).delete(); toast(L2('Gear dipadam','Gear deleted')); editing=null; $('gFH').textContent=L2('Tambah gear','Add gear'); $('gF').innerHTML=form(null); wire(); }catch(err){ $('gErr').textContent=writeErr(err); } };
+  };
+  $('gList').onclick=e=>{ const b=e.target.closest('[data-ged]'); if(!b) return; const g=gear.find(x=>x.id===b.dataset.ged); if(!g) return; editing=g.id; $('gFH').textContent=L2('Edit gear','Edit gear'); $('gF').innerHTML=form(g); wire(); $('gF').scrollIntoView({behavior:'smooth',block:'center'}); };
+  draw(); wire(); openGear._draw=draw;
+}
+
+/* ---------- Link untuk client (paparan baca sahaja) ---------- */
+const shareTokNew = () => Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const shareUrl = tok => location.origin+location.pathname+'?c='+tok;
+function canShare(p){ return !!p && (isAdmin || (role==='admin' && allowed.has(p.id))); }
+function shareSnapshot(p, list){
+  const cs=projCats(p), outKeys=['output','voutput','toutput','routput'];
+  const cats=cs.map(k=>{ const ents=list.filter(e=>entryCats(p,e).includes(k)).map(e=>({...e, status:statusOf(p,e,k)}));
+    const pr=progressOf(p, ents.map(e=>({...e, cats:[k], st:{[k]:e.status}})));
+    const units=ents.sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')||(a.order||0)-(b.order||0)).map(e=>{ const st=CATMAP[k].stages, i=st.findIndex(x=>String(x).toUpperCase()===String(e.status||'').toUpperCase());
+      return {n:String(e.name||[e.item,e.scene].filter(Boolean).join(' · ')||'-'), d:e.date||'', t:e.time||'', s:stLabel(e.status||''), c:isCancel(e.status)?'can':stageClass(k,e.status), i:i<0?0:i, n2:st.length, rev:+e.rev||0,
+        o:outKeys.map(x=>e[x]).filter(u=>/^https?:\/\//i.test(String(u||''))).slice(0,4)}; });
+    return {k, l:catLabel(k), u:catUnit(k), pct:pr.pct, done:pr.ok, can:pr.can, n:pr.n, units}; });
+  const all=progressOf(p, list);
+  return {pid:p.id, name:p.name, label:p.label||'', client:p.client?.name||'', pct:all.pct, cats, at:Date.now()};
+}
+const shareSig = s => JSON.stringify({...s, at:0});
+let shareLast={}, shareTimer=null;
+function shareAutoSync(){
+  const p=cur(); if(!p || !p.shareTok || !canShare(p) || !entriesLoaded) return;
+  clearTimeout(shareTimer); shareTimer=setTimeout(async()=>{
+    const q=cur(); if(!q || q.id!==p.id) return; const snap=shareSnapshot(q, entriesRaw), sig=shareSig(snap);
+    if(shareLast[q.shareTok]===sig) return;
+    try{ await db.collection('shares').doc(q.shareTok).set(snap); shareLast[q.shareTok]=sig; }catch(_){}
+  }, 4000);
+}
+function openShareLink(){
+  const p=cur(); if(!canShare(p)) return;
+  const draw=()=>{ const q=cur(), tok=q?.shareTok;
+    $('mBody').innerHTML = tok ? `<p style="margin:0 0 12px">${L2('Client boleh buka link ini tanpa log masuk untuk lihat progress dan output projek. Harga, kewangan, nota dalaman dan team tidak ditunjukkan.','Your client can open this link without signing in to see the project progress and outputs. Prices, finance, internal notes and the team are not shown.')}</p>
+      <div class="sh-link"><input id="shU" readonly value="${esc(shareUrl(tok))}"><button class="btn" id="shCopy">${L2('Salin','Copy')}</button><a class="btn" href="${esc(shareUrl(tok))}" target="_blank" rel="noopener">${L2('Buka','Open')}</a></div>
+      <p class="pt-why">${L2('Link dikemas kini automatik setiap kali projek berubah semasa app dibuka oleh admin projek.','The link updates automatically whenever the project changes while a project admin has the app open.')}</p>
+      <div class="sh-acts"><button class="btn" id="shSync">${L2('Kemas kini sekarang','Update now')}</button><button class="btn" id="shWA">${SHARE_ICON}${L2('Kongsi link','Share link')}</button><button class="btn danger" id="shOff">${L2('Matikan link','Turn off link')}</button></div><div class="err" id="shErr"></div>`
+      : `<p style="margin:0 0 12px">${L2('Cipta link baca-sahaja untuk client. Mereka boleh lihat progress setiap kategori dan link output yang sudah siap, tanpa log masuk.','Create a read-only link for your client. They can see progress for each category and finished output links, without signing in.')}</p>
+      <ul class="sh-li"><li>${L2('Ditunjukkan: nama projek, progress, senarai unit, status, tarikh, link output.','Shown: project name, progress, unit list, status, dates, output links.')}</li><li>${L2('Tidak ditunjukkan: harga, invois, nota dalaman, nama team, link footage.','Not shown: prices, invoices, internal notes, team names, footage links.')}</li></ul>
+      <button class="btn primary" id="shMake">${L2('Cipta link client','Create client link')}</button><div class="err" id="shErr"></div>`;
+    if($('shMake')) $('shMake').onclick=async()=>{ const b=$('shMake'); b.disabled=true; const tok=shareTokNew();
+      try{ await db.collection('shares').doc(tok).set(shareSnapshot(p, entriesRaw)); await db.collection('projects').doc(p.id).update({shareTok:tok, updatedAt:Date.now()}); p.shareTok=tok; toast(L2('Link client dicipta','Client link created')); draw(); }
+      catch(err){ b.disabled=false; $('shErr').textContent=writeErr(err); } };
+    if($('shCopy')) $('shCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('shU').value); }catch{ $('shU').select(); document.execCommand('copy'); } toast(L2('Link disalin','Link copied')); };
+    if($('shSync')) $('shSync').onclick=async()=>{ try{ const s=shareSnapshot(p, entriesRaw); await db.collection('shares').doc(tok).set(s); shareLast[tok]=shareSig(s); toast(L2('Link dikemas kini','Link updated')); }catch(err){ $('shErr').textContent=writeErr(err); } };
+    if($('shWA')) $('shWA').onclick=()=>{ const u=shareUrl(tok); closeModal(); openWA(L2('Kongsi link client','Share client link'), '', ()=>L2(`Salam, ini link untuk semak progress projek *${p.name}*:\n${u}\n\nLink ini dikemas kini secara automatik. Terima kasih.`,`Hi, here is the link to check the progress of *${p.name}*:\n${u}\n\nThis link updates automatically. Thank you.`)); };
+    if($('shOff')) $('shOff').onclick=async()=>{ const b=$('shOff'); if(!b.dataset.armed){ b.dataset.armed=1; b.textContent=L2('Tekan lagi untuk matikan','Press again to turn off'); b.classList.add('solid'); return; }
+      try{ await db.collection('shares').doc(tok).delete(); await db.collection('projects').doc(p.id).update({shareTok:'', updatedAt:Date.now()}); p.shareTok=''; toast(L2('Link dimatikan. Link lama tidak boleh dibuka lagi.','Link turned off. The old link no longer opens.')); draw(); }
+      catch(err){ $('shErr').textContent=writeErr(err); } };
+  };
+  openModal(L2('Link untuk client','Client link'), '<div></div>', `<button class="btn ghost" data-act="close">${L2('Tutup','Close')}</button>`);
+  draw();
+}
+async function showClientShare(tok){
+  let s=null, err='';
+  try{ const d=await window.ESC.fs.collection('shares').doc(tok).get(); s=d.exists?d.data():null; }catch(e){ err=e?.code||'error'; }
+  document.title = s ? `${s.name} · escMedia` : 'escMedia';
+  const pill=(c,l)=>`<span class="cs-pill c-${c}">${esc(l)}</span>`;
+  const body = !s ? `<div class="cs-empty"><h1>${L2('Link tidak sah','Link not valid')}</h1><p>${L2('Link ini sudah dimatikan atau salah. Sila minta link baru daripada escMedia.','This link has been turned off or is incorrect. Please ask escMedia for a new link.')}</p></div>`
+    : `<header class="cs-h"><div class="cs-brand"><span class="logo">e</span><span><b>esc</b>Media</span></div><div class="cs-lang"><button type="button" data-l="ms" aria-pressed="${LANG!=='en'}">BM</button><button type="button" data-l="en" aria-pressed="${LANG==='en'}">EN</button></div></header>
+      <section class="cs-hero"><span class="cs-k">${L2('Progress Projek','Project Progress')}</span><h1 translate="no">${esc(s.name)}</h1>${s.client||s.label?`<p translate="no">${esc([s.client,s.label].filter(Boolean).join(' · '))}</p>`:''}
+        <div class="cs-big"><div class="cs-bar"><i style="width:${s.pct}%"></i></div><b>${s.pct}%</b></div><small>${L2('Dikemas kini','Updated')} ${new Date(s.at).toLocaleString(LANG==='en'?'en-GB':'ms-MY',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</small></section>
+      ${s.cats.map(c=>`<section class="cs-cat"><div class="cs-ch"><h2>${esc(c.l)}</h2><span>${c.done}/${c.n-c.can} ${L2('siap','done')}${c.can?` · ${c.can} ${L2('batal','cancelled')}`:''}</span><b>${c.pct}%</b></div><div class="cs-bar sm"><i style="width:${c.pct}%"></i></div>
+        <ul class="cs-units">${c.units.map(u=>`<li class="${u.c}"><div class="cs-um"><b translate="no">${esc(u.n)}</b><small>${[u.d?fmtDate(u.d):'', u.t, u.rev?'Rev '+u.rev:''].filter(Boolean).map(esc).join(' · ')}</small></div>
+          <div class="cs-us">${pill(u.c,u.s)}<div class="cs-steps">${Array.from({length:u.n2},(_,i)=>`<i class="${u.c==='ok'||u.c==='can'||i<u.i?'on':i===u.i?'cur':''}"></i>`).join('')}</div></div>
+          ${u.o.length?`<div class="cs-out">${u.o.map((l,i)=>`<a href="${esc(l)}" target="_blank" rel="noopener">${L2('Lihat output','View output')}${u.o.length>1?' '+(i+1):''} ↗</a>`).join('')}</div>`:''}</li>`).join('')||`<li class="cs-none">${L2('Belum ada item.','No items yet.')}</li>`}</ul></section>`).join('')}
+      <footer class="cs-f">© ${new Date().getFullYear()} escMedia</footer>`;
+  document.body.className='cs-body'; document.body.innerHTML=`<main class="cs-wrap">${body}</main>`;
+  document.querySelectorAll('.cs-lang [data-l]').forEach(b=>b.onclick=()=>{ LANG=b.dataset.l; try{ store.set('je.lang',LANG); }catch(_){} showClientShare(tok); });
+}
+
+/* ---------- Backup data ---------- */
+async function backupAll(){
+  if(!isAdmin) return; const b=$('uBackup'); if(b){ b.disabled=true; b.textContent=L2('Menyediakan…','Preparing…'); }
+  try{
+    const cols=['projects','events','crew','members','fin_docs','fin_clients','fin_tx','fin_settings','pitches','gear'], data={};
+    for(const c of cols){ try{ const s=await db.collection(c).get(); data[c]=s.docs.map(d=>({id:d.id, ...d.data()})); }catch(_){ data[c]={error:'tiada akses'}; } }
+    data.entries={}; for(const p of (Array.isArray(data.projects)?data.projects:[])){ try{ const s=await db.collection(`projects/${p.id}/entries`).get(); data.entries[p.id]=s.docs.map(d=>({id:d.id,...d.data()})); }catch(_){} }
+    const out={app:'escMedia Work Record', exportedAt:new Date().toISOString(), by:window.ESC?.user?.email||'', counts:Object.fromEntries(Object.entries(data).map(([k,v])=>[k, Array.isArray(v)?v.length:Object.keys(v).length])), data};
+    const ok=await saveFile(`escMedia-backup-${todayISO()}.json`, new Blob([JSON.stringify(out)],{type:'application/json'}), L2('Backup disimpan','Backup saved'));
+    if(ok){ try{ localStorage.setItem('je.lastBackup', String(Date.now())); }catch(_){} renderUser(); }
+  }catch(err){ toast(L2('Backup gagal: ','Backup failed: ')+(err?.message||err)); }
+  finally{ if(b){ b.disabled=false; b.textContent='Backup'; } }
+}
+const lastBackupTxt = () => { let t=0; try{ t=+localStorage.getItem('je.lastBackup')||0; }catch(_){} if(!t) return L2('Belum pernah backup dari peranti ini','Never backed up from this device'); const d=Math.floor((Date.now()-t)/864e5); return L2(`Backup terakhir: ${d?d+' hari lalu':'hari ini'}`,`Last backup: ${d?d+' day'+(d===1?'':'s')+' ago':'today'}`); };
+
+/* ---------- Sejarah perubahan (audit) ---------- */
+const AUD_COL={projects:['Projek','Project'],entries:['Unit projek','Project unit'],events:['Jadual','Schedule'],crew:['Crew','Crew'],members:['Akses','Access'],fin_docs:['Dokumen kewangan','Finance document'],fin_clients:['Pelanggan','Client'],fin_tx:['Akaun','Ledger'],fin_settings:['Tetapan kewangan','Finance settings'],pitches:['Pitch','Pitch'],gear:['Gear','Gear'],shares:['Link client','Client link']};
+const AUD_ACT={set:['Cipta / simpan','Create / save'],update:['Ubah','Update'],delete:['Padam','Delete'],tx:['Cipta (Add to Project)','Create (Add to Project)']};
+function audColOf(path){ const seg=String(path||'').split('/'); return seg.length>=4 && seg[2]==='entries' ? 'entries' : seg[0]; }
+function audTarget(path){
+  const seg=String(path||'').split('/'), c=audColOf(path), id=seg[seg.length-1];
+  if(c==='projects') return projects.find(p=>p.id===id)?.name || id;
+  if(c==='entries'){ const p=projects.find(x=>x.id===seg[1]); const e=(allEnt[seg[1]]||[]).find(x=>x.id===id); return (p?p.name+' · ':'')+(e?(e.name||e.item||id):id); }
+  if(c==='events') return events.find(e=>e.id===id)?.title || id;
+  if(c==='fin_docs'){ const d=finDocs.find(x=>x.id===id); return d?`${d.no||'(draf)'} ${d.title||d.client?.name||d.payee?.name||''}`:id; }
+  if(c==='pitches') return pitches.find(x=>x.id===id)?.title || id;
+  if(c==='gear') return gear.find(x=>x.id===id)?.name || id;
+  return id;
+}
+async function openAudit(){
+  openModal(L2('Sejarah perubahan','Change history'), `<div class="aud-tools"><select id="audC" class="sel"><option value="">${L2('Semua bahagian','All sections')}</option>${Object.entries(AUD_COL).map(([k,v])=>`<option value="${k}">${L2(v[0],v[1])}</option>`).join('')}</select><input id="audQ" type="search" placeholder="${L2('Cari email, nama…','Search email, name…')}"></div><div id="audL" class="aud-list"><p class="pt-empty">${L2('Memuatkan…','Loading…')}</p></div>`,
+    `<button class="btn ghost" data-act="close">${L2('Tutup','Close')}</button>`, true);
+  let rows=[];
+  try{ const c=db.collection('audit'); const s = c.orderBy ? await c.orderBy('at','desc').limit(400).get() : await c.get(); rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at).slice(0,400); }
+  catch(err){ $('audL').innerHTML=`<p class="err">${L2('Tidak dapat baca sejarah. Pastikan peraturan Firestore baru (bahagian audit) sudah di-Publish.','Could not read the history. Make sure the new Firestore rules (audit section) are published.')}</p>`; return; }
+  const draw=()=>{ const c=$('audC').value, q=$('audQ').value.trim().toLowerCase(); let day='';
+    const l=rows.filter(r=>(!c||audColOf(r.path)===c) && (!q||[r.by,audTarget(r.path),r.sum].join(' ').toLowerCase().includes(q)));
+    $('audL').innerHTML = l.length ? l.map(r=>{ const d=new Date(r.at), iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; const h=iso!==day?`<div class="dday">${fmtDate(iso,true)}</div>`:''; day=iso;
+      const col=AUD_COL[audColOf(r.path)], act=AUD_ACT[r.act]||[r.act,r.act];
+      return h+`<div class="aud-r a-${esc(r.act)}"><span class="aud-t">${d.toLocaleTimeString(LANG==='en'?'en-GB':'ms-MY',{hour:'2-digit',minute:'2-digit'})}</span><div><b>${esc(L2(act[0],act[1]))} · ${esc(col?L2(col[0],col[1]):audColOf(r.path))}</b><span translate="no">${esc(audTarget(r.path))}</span>${r.sum?`<small translate="no">${esc(r.sum)}</small>`:''}<small>${esc(r.by||'')}</small></div></div>`; }).join('')
+      : `<p class="pt-empty">${L2('Tiada rekod.','No records.')}</p>`; };
+  $('audC').onchange=draw; $('audQ').oninput=draw; draw();
+}
+
+/* ---------- Install app (PWA) ---------- */
+let pwaPrompt=null;
+addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); pwaPrompt=e; try{ renderUser(); }catch(_){} });
+addEventListener('appinstalled', ()=>{ pwaPrompt=null; toast(L2('App dipasang','App installed')); try{ renderUser(); }catch(_){} });
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+function installApp(){
+  if(pwaPrompt){ pwaPrompt.prompt(); pwaPrompt.userChoice.finally(()=>{ pwaPrompt=null; renderUser(); }); return; }
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  openModal(L2('Pasang app di telefon','Install the app on your phone'), ios
+    ? `<ol class="sh-li"><li>${L2('Buka laman ini dalam <b>Safari</b>.','Open this page in <b>Safari</b>.')}</li><li>${L2('Tekan butang <b>Share</b> (kotak dengan anak panah ke atas).','Tap the <b>Share</b> button (the box with an up arrow).')}</li><li>${L2('Pilih <b>Add to Home Screen</b>, kemudian <b>Add</b>.','Choose <b>Add to Home Screen</b>, then <b>Add</b>.')}</li></ol>`
+    : `<ol class="sh-li"><li>${L2('Buka laman ini dalam <b>Chrome</b>.','Open this page in <b>Chrome</b>.')}</li><li>${L2('Tekan menu <b>⋮</b> di atas kanan.','Tap the <b>⋮</b> menu at the top right.')}</li><li>${L2('Pilih <b>Install app</b> atau <b>Add to Home screen</b>.','Choose <b>Install app</b> or <b>Add to Home screen</b>.')}</li></ol>`,
+    `<button class="btn primary" data-act="close">OK</button>`);
+}
+if('serviceWorker' in navigator && location.protocol==='https:' && /github\.io$|escmedia/i.test(location.hostname)){ addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+
+/* =====================================================================
+   EMAIL TUGASAN & PERINGATAN PAGI (Google Apps Script, percuma)
+   Tetapan disimpan dalam fin_settings/email (Super Admin sahaja).
+   ===================================================================== */
+let emailCfg={};
+const emailReady = () => !!(emailCfg.url && emailCfg.key);
+const mailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
+async function gasCall(body){
+  if(!emailReady()) throw new Error(L2('Email belum disediakan. Buka Avatar → Email & Peringatan.','Email is not set up yet. Open Avatar → Email & Reminders.'));
+  const r=await fetch(emailCfg.url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({key:emailCfg.key, ...body})});
+  let j=null; try{ j=await r.json(); }catch(_){ throw new Error(L2('Apps Script tidak memberi jawapan yang betul. Semak URL dan pastikan akses "Anyone".','Apps Script did not answer correctly. Check the URL and make sure access is "Anyone".')); }
+  if(!j.ok) throw new Error(j.error||'ralat'); return j;
+}
+const mailWrap = (title, inner) => `<div style="max-width:640px;margin:0 auto;font:14px Arial;color:#111"><div style="background:#111;color:#fff;padding:18px 20px;border-radius:12px 12px 0 0"><b style="font-size:18px">esc</b>Media · ${esc(title)}</div><div style="border:1px solid #eee;border-top:0;padding:6px 20px 20px;border-radius:0 0 12px 12px">${inner}</div></div>`;
+const mailEvRows = list => `<table style="width:100%;border-collapse:collapse;font:13px Arial">${list.map(e=>`<tr><td style="padding:8px;border-bottom:1px solid #eee;white-space:nowrap;color:#555;vertical-align:top">${esc(fmtDate(e.date,true))}<br><b style="color:#111">${esc(e.time||'—')}</b></td><td style="padding:8px;border-bottom:1px solid #eee;vertical-align:top"><b>${esc(e.title)}</b>${e.location?`<br><span style="color:#666">${esc(e.location)}</span>`:''}${(e.team||[]).length?`<br><span style="color:#666">Team: ${esc(e.team.join(', '))}</span>`:''}${(e.gear||[]).length?`<br><span style="color:#666">Gear: ${esc(e.gear.map(gearName).join(', '))}</span>`:''}${e.notes?`<br><i style="color:#666">${esc(e.notes)}</i>`:''}</td></tr>`).join('')}</table>`;
+
+/* ---------- hantar email tugasan kepada crew ---------- */
+function openEmailTasks(){
+  finInit();
+  if(!emailReady()){ openEmailSettings(); toast(L2('Sediakan email dahulu (sekali sahaja).','Set up email first (one time only).')); return; }
+  const t=todayISO();
+  const rangeOf=v=>{ if(v==='tmr'){ const d=addDays(t,1); return [d,d]; } if(v==='today') return [t,t]; if(v==='week') return [t, addDays(t,6)]; const m=(sMonth||t).slice(0,7), [yy,mm]=m.split('-').map(Number); return [m+'-01', m+'-'+String(new Date(yy,mm,0).getDate()).padStart(2,'0')]; };
+  openModal(L2('Email tugasan kepada crew','Email assignments to crew'), `
+    <div class="grid2"><div class="f"><label for="emR">${L2('Julat','Range')}</label><select id="emR"><option value="tmr">${L2('Esok','Tomorrow')}</option><option value="today">${L2('Hari ini','Today')}</option><option value="week" selected>${L2('Hari ini & 7 hari akan datang','Today & next 7 days')}</option><option value="month">${L2('Bulan dipaparkan','Displayed month')}</option></select></div>
+      <div class="f"><label for="emNote">${L2('Nota tambahan (pilihan)','Extra note (optional)')}</label><input id="emNote" placeholder="${L2('Cth: Sila sampai 30 minit awal.','e.g. Please arrive 30 minutes early.')}"></div></div>
+    <div class="f"><label>${L2('Penerima','Recipients')} <em class="pf-opt">${L2('setiap orang terima tugasan dia sahaja','each person only gets their own assignments')}</em></label><div id="emList" class="em-list"></div></div>
+    <label class="radio"><input type="checkbox" id="emMe" ${mailOk(window.ESC?.user?.email)?'checked':''}><span>${L2('Hantar salinan ringkasan penuh kepada saya','Send me a copy of the full summary')}</span></label>
+    <div class="hint" id="emInfo"></div><div class="err" id="emErr"></div>`,
+    `<div class="left"><button class="btn ghost" id="emCrew">${L2('Urus email crew','Manage crew emails')}</button></div><button class="btn ghost" data-act="close">${L2('Batal','Cancel')}</button><button class="btn primary" id="emGo">${L2('Hantar email','Send emails')}</button>`, true);
+  const build=()=>{
+    const [a,b]=rangeOf($('emR').value), list=events.filter(e=>e.date>=a && e.date<=b).sort(evSort);
+    const per=new Map(); list.forEach(e=>(e.team||[]).forEach(n=>{ const k=nkey(n); if(!per.has(k)) per.set(k,{k, name:titleCase(n), evs:[]}); per.get(k).evs.push(e); }));
+    const rows=[...per.values()].sort((x,y)=>x.name.localeCompare(y.name));
+    $('emList').innerHTML = rows.length ? rows.map(r=>{ const em=crew[r.k]?.email||''; return `<label class="em-row${em?'':' nomail'}"><input type="checkbox" data-em="${esc(r.k)}" ${em?'checked':'disabled'}><span class="em-n" translate="no">${esc(r.name)}</span><span class="em-e" translate="no">${em?esc(em):L2('tiada email','no email')}</span><span class="em-c">${r.evs.length} ${L2('tugasan','task'+(r.evs.length===1?'':'s'))}</span></label>`; }).join('')
+      : `<p class="pt-empty">${L2('Tiada tugasan dalam julat ini.','No assignments in this range.')}</p>`;
+    const noMail=rows.filter(r=>!crew[r.k]?.email).length;
+    $('emInfo').textContent = list.length ? L2(`${list.length} acara · ${rows.length} orang${noMail?` · ${noMail} belum ada email (tekan Urus email crew)`:''}`,`${list.length} events · ${rows.length} people${noMail?` · ${noMail} without email (press Manage crew emails)`:''}`) : '';
+    return {a,b,list,rows};
+  };
+  $('emR').onchange=build; let cur=build();
+  $('emCrew').onclick=()=>{ closeModal(); openCrew(); };
+  $('emGo').onclick=async()=>{
+    const L0=LANG; LANG='ms';   // email sentiasa dalam BM
+    cur=build(); const pick=new Set([...$('emList').querySelectorAll('input[data-em]:checked')].map(i=>i.dataset.em)), note=$('emNote').value.trim();
+    const range = cur.a===cur.b ? fmtDate(cur.a,true) : `${fmtDate(cur.a)} – ${fmtDate(cur.b)}`;
+    const msgs=cur.rows.filter(r=>pick.has(r.k)).map(r=>({to:crew[r.k].email, subject:`Tugasan escMedia · ${range}`,
+      html:mailWrap('Tugasan Anda', `<p style="margin:16px 0 10px">Salam ${esc(r.name)}, ini tugasan anda untuk <b>${esc(range)}</b>:</p>${mailEvRows(r.evs)}${note?`<p style="margin:16px 0 0"><b>Nota:</b> ${esc(note)}</p>`:''}<p style="color:#666;margin-top:16px">Sila maklumkan segera jika ada perubahan. Terima kasih.</p>`),
+      text:`Tugasan ${range}\n`+r.evs.map(e=>`${e.date} ${e.time||''} ${e.title} ${e.location||''}`).join('\n')}));
+    if($('emMe').checked && mailOk(window.ESC?.user?.email) && cur.list.length) msgs.push({to:window.ESC.user.email, subject:`Ringkasan tugasan · ${range}`, html:mailWrap('Ringkasan Tugasan', `<p style="margin:16px 0 10px">Semua tugasan untuk <b>${esc(range)}</b>${msgs.length?` · dihantar kepada ${msgs.length} orang`:''}:</p>${mailEvRows(cur.list)}`)});
+    LANG=L0;
+    if(!msgs.length){ $('emErr').textContent=L2('Tiada penerima dipilih.','No recipients selected.'); return; }
+    const b=$('emGo'); b.disabled=true; b.textContent=L2('Menghantar…','Sending…'); $('emErr').textContent='';
+    try{ const j=await gasCall({action:'send', messages:msgs}); closeModal();
+      toast(L2(`${j.sent} email dihantar`,`${j.sent} email${j.sent===1?'':'s'} sent`)+(j.fails?.length?L2(` · ${j.fails.length} gagal`,` · ${j.fails.length} failed`):''));
+      try{ window.ESC?.audit?.('email','events/_email',{penerima:j.sent, julat:range}); }catch(_){} }
+    catch(err){ b.disabled=false; b.textContent=L2('Hantar email','Send emails'); $('emErr').textContent=err.message; }
+  };
+}
+
+/* ---------- tetapan & panduan pemasangan ---------- */
+function openEmailSettings(){
+  finInit(); const c=emailCfg||{}, me=window.ESC?.user?.email||'';
+  const key=c.key || Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+  const tg=(id,on,l,sub)=>`<label class="pf-toggle"><input type="checkbox" id="${id}" ${on?'checked':''}><span class="pf-sw" aria-hidden="true"></span><span>${l}${sub?`<small>${sub}</small>`:''}</span></label>`;
+  openModal(L2('Email & Peringatan','Email & Reminders'), `<div class="pt-form pf">
+    <section class="pf-sec"><h4 class="pf-h"><span>1</span>${L2('Pasang Google Apps Script (sekali sahaja, percuma)','Install Google Apps Script (one time, free)')}</h4>
+      <ol class="sh-li gas-steps">
+        <li>${L2(`Pastikan anda log masuk Google sebagai <b>${esc(me||'pemilik Firebase')}</b>, kemudian buka`,`Make sure you are signed in to Google as <b>${esc(me||'the Firebase owner')}</b>, then open`)} <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com → New project</a>.</li>
+        <li>${L2('Padam kod asal dalam <b>Code.gs</b>, tampal kod ini:','Delete the starter code in <b>Code.gs</b> and paste this code:')} <button type="button" class="btn sm" id="gasCopy">${L2('Salin Code.gs','Copy Code.gs')}</button></li>
+        <li>${L2('Klik ⚙ <b>Project Settings</b> → tanda <b>Show "appsscript.json"</b>. Buka fail itu dan gantikan isinya dengan:','Click ⚙ <b>Project Settings</b> → tick <b>Show "appsscript.json"</b>. Open that file and replace its content with:')} <button type="button" class="btn sm" id="gasMan">${L2('Salin appsscript.json','Copy appsscript.json')}</button></li>
+        <li>${L2('Simpan (Ctrl+S). Di bahagian fungsi atas, pilih <b>setup</b> → <b>Run</b> → benarkan akses (Advanced → Go to project → Allow).','Save (Ctrl+S). In the function list at the top, choose <b>setup</b> → <b>Run</b> → allow access (Advanced → Go to project → Allow).')}</li>
+        <li>${L2('Klik <b>Deploy → New deployment</b> → jenis <b>Web app</b> → Execute as: <b>Me</b>, Who has access: <b>Anyone</b> → <b>Deploy</b>. Salin <b>Web app URL</b> dan tampal di bawah.','Click <b>Deploy → New deployment</b> → type <b>Web app</b> → Execute as: <b>Me</b>, Who has access: <b>Anyone</b> → <b>Deploy</b>. Copy the <b>Web app URL</b> and paste it below.')}</li>
+      </ol></section>
+    <section class="pf-sec"><h4 class="pf-h"><span>2</span>${L2('Sambungkan ke app','Connect to the app')}</h4>
+      <div class="f"><label for="esU">Web app URL</label><input id="esU" type="url" value="${esc(c.url||'')}" placeholder="https://script.google.com/macros/s/…/exec"></div>
+      <div class="pf-g2"><div class="f"><label for="esN">${L2('Nama pengirim','Sender name')}</label><input id="esN" value="${esc(c.fromName||'escMedia')}"></div><div class="f"><label for="esR">${L2('Balas kepada (pilihan)','Reply-to (optional)')}</label><input id="esR" type="email" value="${esc(c.replyTo||'')}" placeholder="${esc(me)}"></div></div>
+      <div class="f"><label>${L2('Kunci rahsia','Secret key')} <em class="pf-opt">${L2('dijana automatik, jangan kongsi','generated automatically, do not share')}</em></label><input readonly value="${esc(key)}" class="mono"></div></section>
+    <section class="pf-sec"><h4 class="pf-h"><span>3</span>${L2('Peringatan pagi automatik','Automatic morning reminder')}</h4>
+      ${tg('esOn', c.digestOn!==false, L2('Hantar ringkasan setiap pagi','Send a summary every morning'), L2('Acara hari ini & esok, follow-up pitch, invois lewat / hampir tempoh, deadline projek 3 hari','Today & tomorrow’s events, pitch follow-ups, overdue / due-soon invoices, project deadlines within 3 days'))}
+      <div class="pf-g2"><div class="f"><label for="esTo">${L2('Penerima ringkasan','Summary recipients')}</label><input id="esTo" value="${esc((c.digestTo||[me]).filter(Boolean).join(', '))}" placeholder="email1@…, email2@…"></div>
+        <div class="f"><label for="esH">${L2('Waktu','Time')}</label><select id="esH">${[6,7,8,9,10].map(h=>`<option value="${h}" ${(c.hour??8)==h?'selected':''}>${h}:00 ${L2('pagi','am')}</option>`).join('')}</select></div></div>
+      ${tg('esCrew', c.crewTomorrow!==false, L2('Email setiap crew tugasan esok mereka','Email each crew member their tasks for tomorrow'), L2('Hanya crew yang ada email dalam Peranan crew','Only crew with an email in Crew roles'))}
+      ${tg('esSkip', c.skipEmpty!==false, L2('Jangan hantar ringkasan bila tiada apa-apa','Skip the summary when there is nothing to report'))}
+      <p class="pt-why">${L2('Tukar waktu? Simpan di sini, kemudian jalankan <b>setup</b> sekali lagi dalam Apps Script.','Changed the time? Save here, then run <b>setup</b> again in Apps Script.')}</p></section>
+    <div class="err" id="esErr"></div></div>`,
+    `<div class="left"><button class="btn ghost" id="esTest">${L2('Hantar email ujian','Send a test email')}</button></div><button class="btn ghost" data-act="close">${L2('Tutup','Close')}</button><button class="btn primary" id="esSave">${L2('Simpan','Save')}</button>`, true);
+  const cp=async(txt,msg)=>{ try{ await navigator.clipboard.writeText(txt); }catch(_){ const ta=document.createElement('textarea'); ta.value=txt; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); } toast(msg); };
+  $('gasCopy').onclick=()=>cp(GAS_CODE, L2('Code.gs disalin','Code.gs copied'));
+  $('gasMan').onclick=()=>cp(GAS_MANIFEST, L2('appsscript.json disalin','appsscript.json copied'));
+  const read=()=>({url:$('esU').value.trim(), key, fromName:$('esN').value.trim()||'escMedia', replyTo:$('esR').value.trim(), digestOn:$('esOn').checked,
+    digestTo:$('esTo').value.split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean), hour:+$('esH').value, crewTomorrow:$('esCrew').checked, skipEmpty:$('esSkip').checked, appUrl:location.origin+location.pathname, updatedAt:Date.now()});
+  const valid=d=>{ if(d.url && !/^https:\/\/script\.google(usercontent)?\.com\//.test(d.url)) return L2('URL mesti bermula dengan https://script.google.com/','The URL must start with https://script.google.com/');
+    if(d.replyTo && !mailOk(d.replyTo)) return L2('Email "Balas kepada" tidak sah.','The reply-to email is not valid.');
+    const bad=d.digestTo.filter(x=>!mailOk(x)); if(bad.length) return L2('Email tidak sah: ','Invalid email: ')+bad.join(', '); return ''; };
+  const save=async()=>{ const d=read(), v=valid(d); if(v){ $('esErr').textContent=v; return null; } await db.collection('fin_settings').doc('email').set(d); emailCfg=d; return d; };
+  $('esSave').onclick=async()=>{ $('esSave').disabled=true; $('esErr').textContent=''; try{ if(await save()){ closeModal(); toast(L2('Tetapan email disimpan','Email settings saved')); } }catch(err){ $('esErr').textContent=writeErr(err); } finally{ if($('esSave')) $('esSave').disabled=false; } };
+  $('esTest').onclick=async()=>{ const b=$('esTest'); $('esErr').textContent='';
+    if(!$('esU').value.trim()){ $('esErr').textContent=L2('Tampal Web app URL dahulu.','Paste the Web app URL first.'); return; }
+    b.disabled=true; b.textContent=L2('Menguji…','Testing…');
+    try{ if(!await save()) return; const to=mailOk(me)?me:read().digestTo[0];
+      const j=await gasCall({action:'send', messages:[{to, subject:'Ujian email escMedia Rekod Kerja', html:mailWrap('Email Ujian', `<p style="margin:16px 0 0">Tahniah, sambungan email berjaya. Butang <b>Email tugasan</b> dan peringatan pagi sedia digunakan.</p>`)}]});
+      toast(j.sent?L2(`Email ujian dihantar ke ${to}`,`Test email sent to ${to}`):L2('Email ujian gagal','Test email failed')); if(j.fails?.length) $('esErr').textContent=j.fails.join('; '); }
+    catch(err){ $('esErr').textContent=err.message; }
+    finally{ if($('esTest')){ b.disabled=false; b.textContent=L2('Hantar email ujian','Send a test email'); } } };
+}
+
+const GAS_CODE = "/**\n * escMedia Rekod Kerja \u2014 Email & Peringatan (Google Apps Script, percuma)\n * ----------------------------------------------------------------------\n * 1) Butang \"Email tugasan\" dalam app \u2192 doPost() hantar email dari Gmail anda.\n * 2) Peringatan pagi (setiap hari) \u2192 dailyDigest() baca Firestore dan email ringkasan:\n *      - acara hari ini & esok (dan email setiap crew tugasan esok mereka)\n *      - follow-up pitch yang lewat / hari ini\n *      - invois lewat tempoh & invois yang perlu dibayar dalam 3 hari\n *      - deadline projek dalam 3 hari\n * Tetapan (kunci rahsia, penerima, waktu) disimpan dalam app: Avatar \u2192 Email & Peringatan.\n * Fail ini tidak menyimpan sebarang kata laluan.\n */\nconst PROJECT_ID = 'escmedia-work-record';\nconst FS = 'https://firestore.googleapis.com/v1/projects/' + PROJECT_ID + '/databases/(default)/documents';\nconst TZ = 'Asia/Kuala_Lumpur';\n\n/* ---------- Firestore (REST, guna akses akaun Google anda) ---------- */\nfunction fsVal_(v) {\n  if (v == null) return null;\n  if ('stringValue' in v) return v.stringValue;\n  if ('integerValue' in v) return Number(v.integerValue);\n  if ('doubleValue' in v) return v.doubleValue;\n  if ('booleanValue' in v) return v.booleanValue;\n  if ('nullValue' in v) return null;\n  if ('timestampValue' in v) return v.timestampValue;\n  if ('arrayValue' in v) return (v.arrayValue.values || []).map(fsVal_);\n  if ('mapValue' in v) { const o = {}; const f = v.mapValue.fields || {}; Object.keys(f).forEach(k => o[k] = fsVal_(f[k])); return o; }\n  return null;\n}\nfunction fsDoc_(d) { const o = { id: d.name.split('/').pop() }; const f = d.fields || {}; Object.keys(f).forEach(k => o[k] = fsVal_(f[k])); return o; }\nfunction fsGet_(path) {\n  const r = UrlFetchApp.fetch(FS + '/' + path, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });\n  if (r.getResponseCode() === 404) return null;\n  if (r.getResponseCode() !== 200) throw new Error('Firestore ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));\n  return fsDoc_(JSON.parse(r.getContentText()));\n}\nfunction fsList_(col) {\n  const out = []; let token = '';\n  do {\n    const r = UrlFetchApp.fetch(FS + '/' + col + '?pageSize=300' + (token ? '&pageToken=' + encodeURIComponent(token) : ''), { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });\n    if (r.getResponseCode() !== 200) throw new Error('Firestore ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));\n    const j = JSON.parse(r.getContentText()); (j.documents || []).forEach(d => out.push(fsDoc_(d))); token = j.nextPageToken || '';\n  } while (token);\n  return out;\n}\nfunction settings_() { return fsGet_('fin_settings/email') || {}; }\n\n/* ---------- 1) Hantar email dari app ---------- */\nfunction doPost(e) {\n  const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n  try {\n    const b = JSON.parse(e.postData.contents || '{}'), s = settings_();\n    if (!s.key || b.key !== s.key) return out({ ok: false, error: 'Kunci tidak sah. Semak tetapan Email & Peringatan dalam app.' });\n    if (b.action === 'ping') return out({ ok: true, quota: MailApp.getRemainingDailyQuota() });\n    if (b.action !== 'send') return out({ ok: false, error: 'Tindakan tidak dikenali' });\n    const msgs = (b.messages || []).slice(0, 60); let sent = 0; const fails = [];\n    msgs.forEach(m => {\n      try {\n        if (!m.to || !/@/.test(m.to)) throw new Error('email tiada');\n        MailApp.sendEmail({ to: m.to, cc: m.cc || '', replyTo: s.replyTo || '', subject: m.subject, htmlBody: m.html, body: m.text || '', name: s.fromName || 'escMedia' });\n        sent++;\n      } catch (err) { fails.push((m.to || '?') + ': ' + err.message); }\n    });\n    return out({ ok: true, sent: sent, fails: fails, quota: MailApp.getRemainingDailyQuota() });\n  } catch (err) { return out({ ok: false, error: String(err.message || err) }); }\n}\nfunction doGet() { return ContentService.createTextOutput('escMedia Email & Peringatan aktif.'); }\n\n/* ---------- 2) Peringatan pagi ---------- */\nfunction iso_(d) { return Utilities.formatDate(d, TZ, 'yyyy-MM-dd'); }\nfunction addDays_(iso, n) { const p = iso.split('-').map(Number); return iso_(new Date(p[0], p[1] - 1, p[2] + n, 12)); }\nfunction fmt_(iso) { if (!iso) return '-'; const p = iso.split('-').map(Number); const B = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']; const H = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu']; const d = new Date(p[0], p[1] - 1, p[2], 12); return H[d.getDay()] + ', ' + p[2] + ' ' + B[p[1] - 1] + ' ' + p[0]; }\nfunction rm_(n) { return 'RM ' + (Math.round((+n || 0) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }\nfunction esc_(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c])); }\nfunction nkey_(n) { return String(n || '').trim().replace(/\\s+/g, ' ').toLowerCase(); }\nfunction docTotal_(d) {\n  const sub = (d.items || []).reduce((a, it) => a + (+it.qty || 0) * (+it.price || 0), 0) - (+d.discount || 0);\n  const tax = d.taxOn ? sub * (+d.taxRate || 0) / 100 : 0; const total = d.total != null ? +d.total : sub + tax;\n  const paid = (d.payments || []).reduce((a, p) => a + (+p.amount || 0), 0); return { total: total, bal: total - paid };\n}\nfunction section_(title, rows) {\n  if (!rows.length) return '';\n  return '<h3 style=\"margin:22px 0 8px;font:700 14px Arial;color:#111\">' + title + '<\/h3><table style=\"width:100%;border-collapse:collapse;font:13px Arial\">' +\n    rows.map(r => '<tr>' + r.map((c, i) => '<td style=\"padding:7px 8px;border-bottom:1px solid #eee;vertical-align:top;' + (i === 0 ? 'white-space:nowrap;color:#555;width:130px;' : '') + '\">' + c + '<\/td>').join('') + '<\/tr>').join('') + '<\/table>';\n}\nfunction wrap_(title, inner, appUrl) {\n  return '<div style=\"max-width:640px;margin:0 auto;font:14px Arial;color:#111\"><div style=\"background:#111;color:#fff;padding:18px 20px;border-radius:12px 12px 0 0\"><b style=\"font-size:18px\">esc<\/b>Media \u00b7 ' + esc_(title) + '<\/div>' +\n    '<div style=\"border:1px solid #eee;border-top:0;padding:6px 20px 20px;border-radius:0 0 12px 12px\">' + inner +\n    (appUrl ? '<p style=\"margin:22px 0 0\"><a href=\"' + appUrl + '\" style=\"background:#111;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:bold\">Buka Rekod Kerja<\/a><\/p>' : '') + '<\/div><\/div>';\n}\nfunction dailyDigest() {\n  const s = settings_();\n  if (s.digestOn === false) return;\n  const today = iso_(new Date()), tmr = addDays_(today, 1), in3 = addDays_(today, 3), app = s.appUrl || 'https://iymaaannn.github.io/shedulerecord/';\n  const events = fsList_('events'), crew = fsList_('crew'), pitches = fsList_('pitches'), docs = fsList_('fin_docs'), projects = fsList_('projects');\n  const evRow = e => [esc_(e.time || '\u2014'), '<b>' + esc_(e.title) + '<\/b>' + (e.location ? '<br><span style=\"color:#666\">' + esc_(e.location) + '<\/span>' : '') + ((e.team || []).length ? '<br><span style=\"color:#666\">Team: ' + esc_((e.team || []).join(', ')) + '<\/span>' : '')];\n  const evToday = events.filter(e => e.date === today).sort((a, b) => (a.start || 0) - (b.start || 0));\n  const evTmr = events.filter(e => e.date === tmr).sort((a, b) => (a.start || 0) - (b.start || 0));\n  const ptLate = pitches.filter(p => ['sent', 'nego'].indexOf(p.status) >= 0 && p.followUp && p.followUp <= today);\n  const invs = docs.filter(d => d.type === 'inv' && ['Dibayar', 'Batal', 'Draf'].indexOf(d.status) < 0).map(d => Object.assign(d, docTotal_(d))).filter(d => d.bal > 0.004);\n  const invLate = invs.filter(d => d.due && d.due < today), invSoon = invs.filter(d => d.due && d.due >= today && d.due <= in3);\n  const prjSoon = projects.filter(p => !p.archived && !p.cancelled && p.deadline && p.deadline >= today && p.deadline <= in3);\n  let html = '<p style=\"margin:16px 0 0\">Ringkasan untuk <b>' + fmt_(today) + '<\/b>.<\/p>';\n  html += section_('Acara hari ini (' + evToday.length + ')', evToday.map(evRow));\n  html += section_('Acara esok (' + evTmr.length + ')', evTmr.map(evRow));\n  html += section_('Follow-up pitch (' + ptLate.length + ')', ptLate.map(p => [p.followUp < today ? '<b style=\"color:#c92a2a\">Lewat<\/b>' : 'Hari ini', '<b>' + esc_(p.title) + '<\/b><br><span style=\"color:#666\">' + esc_((p.client || {}).name || '') + (p.budget ? ' \u00b7 ' + rm_(p.budget) : '') + '<\/span>']));\n  html += section_('Invois lewat tempoh (' + invLate.length + ')', invLate.map(d => [esc_(d.no || '-'), esc_((d.client || {}).name || '') + ' \u00b7 baki <b>' + rm_(d.bal) + '<\/b><br><span style=\"color:#c92a2a\">Tarikh akhir ' + fmt_(d.due) + '<\/span>']));\n  html += section_('Invois perlu dibayar dalam 3 hari (' + invSoon.length + ')', invSoon.map(d => [esc_(d.no || '-'), esc_((d.client || {}).name || '') + ' \u00b7 baki <b>' + rm_(d.bal) + '<\/b><br><span style=\"color:#666\">' + fmt_(d.due) + '<\/span>']));\n  html += section_('Deadline projek dalam 3 hari (' + prjSoon.length + ')', prjSoon.map(p => [fmt_(p.deadline), '<b>' + esc_(p.name) + '<\/b>']));\n  const nothing = !evToday.length && !evTmr.length && !ptLate.length && !invLate.length && !invSoon.length && !prjSoon.length;\n  const to = (s.digestTo || []).filter(x => /@/.test(x));\n  if (to.length && !(nothing && s.skipEmpty !== false)) {\n    MailApp.sendEmail({ to: to.join(','), subject: 'Ringkasan pagi escMedia \u00b7 ' + fmt_(today), htmlBody: wrap_('Ringkasan Pagi', html + (nothing ? '<p>Tiada perkara untuk hari ini.<\/p>' : ''), app), name: s.fromName || 'escMedia', replyTo: s.replyTo || '' });\n  }\n  // Email setiap crew tugasan esok mereka (crew yang ada email dalam Peranan crew)\n  if (s.crewTomorrow !== false && evTmr.length) {\n    const mail = {}; crew.forEach(c => { if (c.email && /@/.test(c.email)) mail[nkey_(c.name)] = c; });\n    const per = {}; evTmr.forEach(e => (e.team || []).forEach(n => { const k = nkey_(n); if (mail[k]) (per[k] = per[k] || []).push(e); }));\n    Object.keys(per).forEach(k => {\n      const c = mail[k], list = per[k];\n      const inner = '<p style=\"margin:16px 0 0\">Salam ' + esc_(c.name) + ', ini tugasan anda untuk <b>' + fmt_(tmr) + '<\/b>:<\/p>' + section_('Tugasan esok', list.map(evRow)) + '<p style=\"color:#666;margin-top:16px\">Sila maklumkan segera jika ada perubahan. Terima kasih.<\/p>';\n      try { MailApp.sendEmail({ to: c.email, subject: 'Tugasan esok \u00b7 ' + fmt_(tmr), htmlBody: wrap_('Tugasan Esok', inner, ''), name: s.fromName || 'escMedia', replyTo: s.replyTo || '' }); } catch (err) { console.log(err); }\n    });\n  }\n}\n\n/* ---------- Pasang jadual harian (jalankan SEKALI) ---------- */\nfunction setup() {\n  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'dailyDigest').forEach(t => ScriptApp.deleteTrigger(t));\n  let hour = 8; try { const s = settings_(); if (s.hour != null) hour = +s.hour; } catch (e) {}\n  ScriptApp.newTrigger('dailyDigest').timeBased().everyDays(1).atHour(hour).nearMinute(0).inTimezone(TZ).create();\n  fsList_('crew'); // semak akses Firestore\n  return 'Siap: ringkasan pagi akan dihantar setiap hari sekitar jam ' + hour + ':00.';\n}\n";
+const GAS_MANIFEST = "{\n  \"timeZone\": \"Asia/Kuala_Lumpur\",\n  \"exceptionLogging\": \"STACKDRIVER\",\n  \"runtimeVersion\": \"V8\",\n  \"oauthScopes\": [\n    \"https://www.googleapis.com/auth/script.send_mail\",\n    \"https://www.googleapis.com/auth/script.external_request\",\n    \"https://www.googleapis.com/auth/script.scriptapp\",\n    \"https://www.googleapis.com/auth/datastore\"\n  ],\n  \"webapp\": {\n    \"executeAs\": \"USER_DEPLOYING\",\n    \"access\": \"ANYONE_ANONYMOUS\"\n  }\n}\n";
+
 /* ---------- data ---------- */
 function finInit(){
   if(finOn || !db || !isAdmin) return; finOn=true;
@@ -5628,12 +6140,12 @@ function finInit(){
   const sub=(col,fn)=>{ const go=()=>db.collection(col).onSnapshot(s=>{ finErr=false; fn(s); renderFin(); }, ()=>{ finErr=true; renderFin(); setTimeout(go,10000); }); go(); };
   sub('fin_docs', s=>{ finDocs=s.docs.map(x=>({id:x.id,...x.data()})); schedAutoRc(); });
   sub('fin_clients', s=>{ finClients=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||'')); });
-  sub('fin_settings', s=>{ const d=s.docs.find(x=>x.id==='company'); finCo=d?d.data():{}; const l=s.docs.find(x=>x.id==='ledger'); finLed=l?l.data():{}; });
+  sub('fin_settings', s=>{ const d=s.docs.find(x=>x.id==='company'); finCo=d?d.data():{}; const l=s.docs.find(x=>x.id==='ledger'); finLed=l?l.data():{}; const em=s.docs.find(x=>x.id==='email'); emailCfg=em?em.data():{}; });
   sub('fin_tx', s=>{ finTx=s.docs.map(x=>({id:x.id,...x.data()})); });
 }
 /* ---------- views ---------- */
 const FTABS=[['dash','Ringkasan'],['quo','Sebut Harga'],['inv','Invois'],['pv','Baucar Bayaran'],['cli','Pelanggan'],['set','Tetapan']];
-function stChip(d){ const [l,c]=stShow(d); return `<span class="pill s-${c==='rev'?'rev':c}">${esc(l)}</span>`; }
+function stChip(d){ const [l,c]=stReal(d); return `<span class="pill s-${c==='rev'?'rev':c}">${esc(l)}</span>${isOverdue(d)?` <span class="pt-late">${tr('Lewat Tempoh')}</span>`:''}`; }
 function docRow(d){
   const c=docCalc(d), who = d.type==='pv' ? d.payee?.name : d.client?.name;
   return `<tr data-fd="${esc(d.id)}"><td class="mono nw"><b>${esc(d.no||'-')}</b><small class="t-${d.type}">${FT[d.type].bm}${d.auto?' · Auto':''}<span class="fdm"> · ${fmtDate(d.date)}</span></small></td><td class="nw fdc">${fmtDate(d.date)}</td>
@@ -5678,10 +6190,12 @@ function renderFin(){
   }
   if(finTab==='set'){ renderFinSettings(el); return; }
   if(finTab==='acc'){ renderLedger(el); return; }
+  if(finTab==='pl'){ renderPL(el); return; }
+  if(finTab==='crew'){ renderCrewPay(el); return; }
   const T=finTab; let list=sorted.filter(d=>d.type===T);
-  const counts={ALL:list.length}; list.forEach(d=>{ const s=stShow(d)[0]; counts[s]=(counts[s]||0)+1; });
+  const counts={ALL:list.length}; list.forEach(d=>{ const s=stReal(d)[0]; counts[s]=(counts[s]||0)+1; if(isOverdue(d)) counts['Lewat Tempoh']=(counts['Lewat Tempoh']||0)+1; });
   const sts=[...FST[T].map(s=>s[0]), ...(T==='inv'?['Lewat Tempoh']:[])];
-  if(finSt!=='ALL') list=list.filter(d=>stShow(d)[0]===finSt);
+  if(finSt!=='ALL') list=list.filter(d=>finSt==='Lewat Tempoh' ? isOverdue(d) : stReal(d)[0]===finSt);
   if(finQ) list=list.filter(d=>[d.no,d.title,d.client?.name,d.payee?.name].join(' ').toLowerCase().includes(finQ.toLowerCase()));
   const sumAll=list.reduce((s,d)=>s+docCalc(d).total,0);
   el.innerHTML=`<div class="ftools"><input class="fsearch" id="finQ" placeholder="Cari no., pelanggan, perkara…" value="${esc(finQ)}">
@@ -5827,11 +6341,21 @@ function openDocEditor(seed){
 }
 function closeDocEditor(){ $('finEd').hidden=true; document.body.classList.remove('noscroll'); $('feForm').innerHTML=''; $('fePrev').innerHTML=''; }
 function fitPrev(){ const wrap=$('fePrevWrap'), doc=$('fePrev').querySelector('.doc'); if(!wrap||!doc) return; const k=Math.min(1,(wrap.clientWidth-32)/doc.offsetWidth); doc.style.transform=`scale(${k})`; $('fePrev').style.height=(doc.offsetHeight*k)+'px'; $('fePrev').style.width=(doc.offsetWidth*k)+'px'; }
-addEventListener('resize',()=>{ if(!$('finEd').hidden) fitPrev(); });
+addEventListener('resize',()=>{ if($('finEd') && !$('finEd').hidden) fitPrev(); });
 /* view-only document modal */
 function openDocView(d, sample){
   openModal(`${FT[d.type].bm} ${d.no||''}`, `<div class="dview"><div class="dview-in" id="dvIn"><style>${docCss()}</style>${docHTML(d)}</div></div>`,
-    `<button class="btn ghost" data-act="close">Tutup</button>${sample?'':`<button class="btn" id="dvEdit">Edit</button>`}<button class="btn" id="dvPrint">Cetak</button><button class="btn primary" id="dvPdf">Download PDF</button>`, true);
+    `${sample||!FST[d.type]||d.type==='rcpt'?'':`<div class="left dv-st"><label for="dvSt">Status</label><select id="dvSt" class="sel">${FST[d.type].map(([v])=>`<option value="${esc(v)}" ${d.status===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`}<button class="btn ghost" data-act="close">Tutup</button>${sample?'':`<button class="btn" id="dvEdit">Edit</button>`}<button class="btn" id="dvPrint">Cetak</button><button class="btn primary" id="dvPdf">Download PDF</button>`, true);
+  if($('dvSt')) $('dvSt').onchange=async()=>{
+    const v=$('dvSt').value, c=docCalc(d);
+    // tanda dibayar / separa bayar melalui Rekod Bayaran supaya baki dan resit kekal betul
+    if(d.type==='inv' && (v==='Dibayar'||v==='Separa Bayar') && c.bal>0.004){ closeModal(); openPayment(d); toast(tr('Rekod bayaran dahulu untuk tukar status ke ')+tr(v)); return; }
+    const patch={status:v, updatedAt:Date.now()}; if(!d.no && v!=='Draf') patch.no=nextNo(d.type, d.date||todayISO());
+    $('dvSt').disabled=true;
+    try{ await db.collection('fin_docs').doc(d.id).update(patch); Object.assign(d, patch); toast(tr('Status dikemas kini: ')+tr(v)); if(patch.no) $('mTitle').textContent=`${FT[d.type].bm} ${patch.no}`; }
+    catch(err){ toast(writeErr(err)); $('dvSt').value=d.status; }
+    finally{ if($('dvSt')) $('dvSt').disabled=false; }
+  };
   const fit=()=>{ const w=$('mBody').querySelector('.dview'), doc=$('dvIn')?.querySelector('.doc'); if(!w||!doc) return; const k=Math.min(1,(w.clientWidth)/doc.offsetWidth); $('dvIn').style.transform=`scale(${k})`; w.style.height=(doc.offsetHeight*k)+'px'; };
   requestAnimationFrame(fit);
   $('dvPrint').onclick=()=>printDoc(d);
@@ -6238,6 +6762,9 @@ $('finBody').onclick=e=>{
   const tx=e.target.closest('[data-tx]'); if(tx && !e.target.closest('a')){ openTx(tx.dataset.tx); return; }
   const m=e.target.closest('[data-fmenu]'); if(m){ e.stopPropagation(); const d=finDocs.find(x=>x.id===m.dataset.fmenu); if(d) finMenu(m,d); return; }
   const ch=e.target.closest('[data-fst]'); if(ch){ finSt=ch.dataset.fst; renderFin(); return; }
+  const pl=e.target.closest('[data-pl]'); if(pl){ openPL(pl.dataset.pl); return; }
+  const cpn=e.target.closest('[data-cp]'); if(cpn){ let [y,m]=crewYM.split('-').map(Number); m+=+cpn.dataset.cp; if(m<1){m=12;y--;} if(m>12){m=1;y++;} crewYM=`${y}-${String(m).padStart(2,'0')}`; renderFin(); return; }
+  const cpk=e.target.closest('[data-cpk]'); if(cpk){ openCrewPay(cpk.dataset.cpk); return; }
   const ce=e.target.closest('[data-fcli-edit],[data-fcli]'); if(ce){ openClient(ce.dataset.fcliEdit||ce.dataset.fcli); return; }
   const r=e.target.closest('[data-fd]'); if(r){ const d=finDocs.find(x=>x.id===r.dataset.fd); if(d) openDocView(d); }
 };
